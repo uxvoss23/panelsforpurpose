@@ -1,0 +1,5842 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>O3 Solar & Service | The Panels for Purpose Tour</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --black: #1a1816;
+      --charcoal: #2d2a26;
+      --cream: #f7f4ef;
+      --warm-white: #fffdf9;
+      --solar-orange: #e76151;
+      --solar-orange-dark: #c94d3f;
+      --amber: #d4a24c;
+      --forest: #2d4a3e;
+      --forest-light: #3d5f4f;
+      --dusty-sage: #7a9a8a;
+      --road-gray: #5c5650;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--cream);
+      color: var(--charcoal);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    /* Grain overlay */
+    body::before {
+      content: '';
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+      opacity: 0.03;
+      pointer-events: none;
+      z-index: 1000;
+    }
+
+    /* Navigation */
+    nav {
+      position: sticky;
+      top: 0;
+      left: 0;
+      right: 0;
+      padding: 1rem 3rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      z-index: 100;
+      background: rgba(247,244,239,0.97);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid rgba(0,0,0,0.05);
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      text-decoration: none;
+    }
+
+    .logo-mark {
+      width: 44px;
+      height: 44px;
+      background: var(--forest);
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.4rem;
+      color: var(--warm-white);
+      letter-spacing: 0.05em;
+    }
+
+    .logo-text {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.1rem;
+      letter-spacing: 0.1em;
+      color: var(--black);
+      line-height: 1.1;
+    }
+
+    .logo-text span {
+      display: block;
+      font-size: 0.65rem;
+      color: var(--road-gray);
+      letter-spacing: 0.15em;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2rem;
+      list-style: none;
+      align-items: center;
+    }
+
+    .nav-links a {
+      font-size: 0.8rem;
+      font-weight: 600;
+      text-decoration: none;
+      color: var(--charcoal);
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      transition: color 0.3s;
+    }
+
+    .nav-links a:hover {
+      color: var(--solar-orange);
+    }
+
+    .nav-cta {
+      background: var(--solar-orange) !important;
+      color: var(--warm-white) !important;
+      padding: 0.75rem 1.25rem;
+      border-radius: 4px;
+      transition: background 0.3s !important;
+    }
+
+    .nav-cta:hover {
+      background: var(--solar-orange-dark) !important;
+      color: var(--warm-white) !important;
+    }
+
+    /* Hero Section */
+    .hero {
+      min-height: 100vh;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      align-items: center;
+      padding: 8rem 3rem 4rem;
+      position: relative;
+      background: 
+        radial-gradient(ellipse at 90% 10%, rgba(45,74,62,0.08) 0%, transparent 50%),
+        radial-gradient(ellipse at 10% 90%, rgba(231,97,81,0.06) 0%, transparent 50%),
+        var(--cream);
+    }
+
+    .hero.hero-single {
+      grid-template-columns: 1fr;
+      text-align: center;
+    }
+
+    .hero-content.hero-centered {
+      max-width: 800px;
+      margin: 0 auto;
+    }
+
+    .hero-centered .hero-description {
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .hero-centered .hero-ctas {
+      justify-content: center;
+    }
+
+    .hero-trust-bar {
+      display: flex;
+      justify-content: center;
+      gap: 2.5rem;
+      margin-top: 3rem;
+      padding-top: 2rem;
+      border-top: 1px solid rgba(0,0,0,0.08);
+    }
+
+    .hero-trust-item {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.8rem;
+      font-weight: 500;
+      color: var(--road-gray);
+    }
+
+    .hero-trust-item svg {
+      width: 18px;
+      height: 18px;
+      stroke: var(--forest);
+    }
+
+    /* Road Updates Ticker Bar - Top of Page */
+    .road-updates-bar {
+      background: var(--charcoal);
+      padding: 0.6rem 3rem;
+      display: flex;
+      align-items: center;
+      gap: 1.5rem;
+      overflow: hidden;
+    }
+
+    .updates-label {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.65rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--cream);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .live-dot {
+      width: 6px;
+      height: 6px;
+      background: var(--solar-orange);
+      border-radius: 50%;
+      animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.4; }
+    }
+
+    .updates-ticker-wrap {
+      flex: 1;
+      overflow: hidden;
+    }
+
+    .updates-ticker {
+      display: flex;
+      gap: 3rem;
+      animation: ticker 35s linear infinite;
+      width: max-content;
+    }
+
+    .updates-ticker:hover {
+      animation-play-state: paused;
+    }
+
+    @keyframes ticker {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+
+    .update-item {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      white-space: nowrap;
+      color: var(--cream);
+      font-size: 0.8rem;
+    }
+
+    .update-icon {
+      font-size: 0.9rem;
+    }
+
+    /* Urgency Banner */
+    .urgency-banner {
+      background: var(--solar-orange);
+      color: var(--warm-white);
+      padding: 0.65rem 2rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.75rem;
+      font-size: 0.85rem;
+      flex-wrap: wrap;
+    }
+
+    .urgency-pulse {
+      width: 8px;
+      height: 8px;
+      background: var(--warm-white);
+      border-radius: 50%;
+      animation: pulse 2s infinite;
+    }
+
+    .urgency-link {
+      color: var(--warm-white);
+      font-weight: 600;
+      text-decoration: none;
+      margin-left: 0.5rem;
+    }
+
+    .urgency-link:hover {
+      text-decoration: underline;
+    }
+
+    /* Adventure Section */
+    .adventure-section {
+      background: var(--warm-white);
+      padding: 5rem 3rem;
+    }
+
+    .adventure-header {
+      text-align: center;
+      max-width: 600px;
+      margin: 0 auto 4rem;
+    }
+
+    .adventure-header .section-subtitle {
+      margin-top: 1rem;
+    }
+
+    /* Featured Story */
+    .adventure-featured {
+      display: grid;
+      grid-template-columns: 1.2fr 1fr;
+      gap: 3rem;
+      margin-bottom: 3rem;
+      background: var(--cream);
+      border-radius: 16px;
+      overflow: hidden;
+    }
+
+    .featured-image {
+      position: relative;
+      min-height: 400px;
+      background: linear-gradient(135deg, var(--forest) 0%, var(--forest-light) 100%);
+    }
+
+    .featured-image-placeholder {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.85rem;
+      color: rgba(255,255,255,0.5);
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+    }
+
+    .featured-badge {
+      position: absolute;
+      top: 1.5rem;
+      left: 1.5rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: var(--black);
+      color: var(--cream);
+      padding: 0.5rem 1rem;
+      border-radius: 100px;
+      font-size: 0.7rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+    }
+
+    .featured-content {
+      padding: 3rem 3rem 3rem 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .featured-location {
+      font-size: 0.75rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--solar-orange);
+      margin-bottom: 0.75rem;
+    }
+
+    .featured-title {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 2rem;
+      letter-spacing: 0.02em;
+      color: var(--black);
+      margin-bottom: 1rem;
+      line-height: 1.1;
+    }
+
+    .featured-text {
+      font-family: 'Source Serif 4', serif;
+      font-size: 1.05rem;
+      line-height: 1.7;
+      color: var(--road-gray);
+      margin-bottom: 1.5rem;
+    }
+
+    .featured-stats {
+      display: flex;
+      gap: 2rem;
+      padding-top: 1.5rem;
+      border-top: 1px solid rgba(0,0,0,0.08);
+    }
+
+    .featured-stat {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .featured-stat strong {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.75rem;
+      color: var(--forest);
+      line-height: 1;
+    }
+
+    .featured-stat span {
+      font-size: 0.75rem;
+      color: var(--road-gray);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    /* Photo Stories Grid */
+    .adventure-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      grid-auto-rows: minmax(280px, auto);
+      gap: 1.5rem;
+      margin-bottom: 4rem;
+    }
+
+    .adventure-card {
+      background: var(--cream);
+      border-radius: 12px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: all 0.3s ease;
+    }
+
+    .adventure-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+    }
+
+    .adventure-card-tall {
+      grid-row: span 2;
+    }
+
+    .adventure-card-wide {
+      grid-column: span 2;
+    }
+
+    .adventure-card-image {
+      flex: 1;
+      min-height: 160px;
+      position: relative;
+      background: var(--charcoal);
+    }
+
+    .adventure-card-tall .adventure-card-image {
+      min-height: 300px;
+    }
+
+    .adventure-img-placeholder {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .adventure-img-placeholder svg {
+      width: 40px;
+      height: 40px;
+      stroke: rgba(255,255,255,0.2);
+    }
+
+    .adventure-img-1 { background: linear-gradient(135deg, #2d4a3e 0%, #4a7c6b 100%); }
+    .adventure-img-2 { background: linear-gradient(135deg, #5c4a3e 0%, #8a7262 100%); }
+    .adventure-img-3 { background: linear-gradient(135deg, #3e4a5c 0%, #627a8a 100%); }
+    .adventure-img-4 { background: linear-gradient(135deg, #e76151 0%, #d4a24c 100%); }
+    .adventure-img-5 { background: linear-gradient(135deg, #4a3e5c 0%, #7a628a 100%); }
+    .adventure-img-6 { background: linear-gradient(135deg, #5c5650 0%, #8a827a 100%); }
+
+    .adventure-card-content {
+      padding: 1.25rem;
+    }
+
+    .adventure-card-date {
+      font-size: 0.7rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--road-gray);
+      margin-bottom: 0.5rem;
+      display: block;
+    }
+
+    .adventure-card-text {
+      font-size: 0.9rem;
+      line-height: 1.6;
+      color: var(--charcoal);
+      margin-bottom: 0.75rem;
+    }
+
+    .adventure-card-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      font-size: 0.75rem;
+      font-weight: 500;
+      color: var(--forest);
+      background: rgba(45,74,62,0.1);
+      padding: 0.35rem 0.75rem;
+      border-radius: 100px;
+    }
+
+    .adventure-card-tag svg {
+      width: 14px;
+      height: 14px;
+    }
+
+    .adventure-tag-donation {
+      color: var(--solar-orange);
+      background: rgba(231,97,81,0.1);
+    }
+
+    /* Social Feed Integration */
+    .adventure-social {
+      background: var(--black);
+      border-radius: 16px;
+      padding: 3rem;
+    }
+
+    .social-header {
+      text-align: center;
+      margin-bottom: 2rem;
+    }
+
+    .social-title {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.5rem;
+      letter-spacing: 0.1em;
+      color: var(--cream);
+      margin-bottom: 0.5rem;
+    }
+
+    .social-subtitle {
+      font-size: 0.9rem;
+      color: rgba(255,255,255,0.6);
+    }
+
+    .social-feeds {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1rem;
+      margin-bottom: 2rem;
+    }
+
+    .social-feed-card {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      padding: 1.25rem;
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 12px;
+      text-decoration: none;
+      color: var(--cream);
+      transition: all 0.3s ease;
+    }
+
+    .social-feed-card:hover {
+      background: rgba(255,255,255,0.1);
+      transform: translateY(-2px);
+    }
+
+    .social-feed-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .social-feed-icon svg {
+      width: 22px;
+      height: 22px;
+      fill: white;
+    }
+
+    .instagram .social-feed-icon {
+      background: linear-gradient(135deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%);
+    }
+
+    .tiktok .social-feed-icon {
+      background: #000;
+      border: 1px solid rgba(255,255,255,0.2);
+    }
+
+    .youtube .social-feed-icon {
+      background: #ff0000;
+    }
+
+    .social-feed-info {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .social-feed-handle {
+      font-weight: 600;
+      font-size: 0.95rem;
+    }
+
+    .social-feed-desc {
+      font-size: 0.75rem;
+      opacity: 0.6;
+    }
+
+    .social-feed-cta {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--solar-orange);
+    }
+
+    /* Social Preview Posts */
+    .social-preview {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.5rem;
+    }
+
+    .social-post {
+      background: rgba(255,255,255,0.03);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 12px;
+      padding: 1.25rem;
+    }
+
+    .social-post-header {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      margin-bottom: 1rem;
+    }
+
+    .social-post-avatar {
+      width: 36px;
+      height: 36px;
+      background: var(--forest);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--cream);
+    }
+
+    .social-post-meta {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .social-post-name {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--cream);
+    }
+
+    .social-post-time {
+      font-size: 0.7rem;
+      color: rgba(255,255,255,0.4);
+    }
+
+    .social-post-platform {
+      width: 16px;
+      height: 16px;
+      fill: rgba(255,255,255,0.3);
+    }
+
+    .social-post-text {
+      font-size: 0.9rem;
+      line-height: 1.6;
+      color: rgba(255,255,255,0.85);
+      margin-bottom: 1rem;
+    }
+
+    .social-post-image {
+      height: 120px;
+      background: linear-gradient(135deg, var(--forest) 0%, var(--charcoal) 100%);
+      border-radius: 8px;
+      margin-bottom: 1rem;
+    }
+
+    .social-post-engagement {
+      display: flex;
+      gap: 1rem;
+      font-size: 0.8rem;
+      color: rgba(255,255,255,0.5);
+    }
+
+    .hero-content {
+      max-width: 600px;
+    }
+
+    .tour-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.75rem;
+      background: var(--forest);
+      color: var(--warm-white);
+      padding: 0.5rem 1rem;
+      border-radius: 100px;
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      margin-bottom: 1.5rem;
+    }
+
+    .badge-live {
+      width: 8px;
+      height: 8px;
+      background: var(--solar-orange);
+      border-radius: 50%;
+      animation: pulse 2s infinite;
+    }
+
+    .badge-spots {
+      background: rgba(255,255,255,0.2);
+      padding: 0.25rem 0.5rem;
+      border-radius: 100px;
+      font-size: 0.6rem;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.5; transform: scale(1.2); }
+    }
+
+    .hero h1 {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(2.75rem, 6vw, 4.5rem);
+      line-height: 0.95;
+      letter-spacing: -0.01em;
+      color: var(--black);
+      margin-bottom: 1.25rem;
+    }
+
+    .hero h1 .highlight {
+      color: var(--solar-orange);
+    }
+
+    .hero h1 .highlight-green {
+      color: var(--forest);
+    }
+
+    .hero-description {
+      font-family: 'Source Serif 4', serif;
+      font-size: 1.15rem;
+      line-height: 1.7;
+      color: var(--road-gray);
+      margin-bottom: 2rem;
+      max-width: 600px;
+    }
+
+    .hero-service-includes {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1rem;
+      max-width: 700px;
+      margin: 0 auto 2rem;
+      text-align: left;
+    }
+
+    .service-include-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.75rem;
+      padding: 1rem;
+      background: var(--warm-white);
+      border: 1px solid rgba(0,0,0,0.06);
+      border-radius: 8px;
+    }
+
+    .service-include-item svg {
+      width: 24px;
+      height: 24px;
+      stroke: var(--forest);
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    .service-include-item div {
+      display: flex;
+      flex-direction: column;
+      gap: 0.15rem;
+    }
+
+    .service-include-item strong {
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--charcoal);
+    }
+
+    .service-include-item span {
+      font-size: 0.8rem;
+      color: var(--road-gray);
+      line-height: 1.4;
+    }
+
+    .hero-urgency {
+      font-size: 0.85rem;
+      color: var(--solar-orange);
+      font-weight: 500;
+      margin-top: 1rem;
+      margin-bottom: 0;
+    }
+
+    .hero-ctas {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 1rem 1.75rem;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.85rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      text-decoration: none;
+      border: none;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      border-radius: 4px;
+    }
+
+    .btn-primary {
+      background: var(--solar-orange);
+      color: var(--warm-white);
+    }
+
+    .btn-primary:hover {
+      background: var(--solar-orange-dark);
+      transform: translateY(-2px);
+      box-shadow: 0 10px 30px rgba(231,97,81,0.3);
+    }
+
+    .btn-secondary {
+      background: transparent;
+      color: var(--charcoal);
+      border: 2px solid var(--charcoal);
+    }
+
+    .btn-secondary:hover {
+      background: var(--charcoal);
+      color: var(--cream);
+    }
+
+    .btn-forest {
+      background: var(--forest);
+      color: var(--warm-white);
+    }
+
+    .btn-forest:hover {
+      background: var(--forest-light);
+    }
+
+    /* Hero Thermometer */
+    .hero-thermometer {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 2rem;
+    }
+
+    .thermometer-container {
+      background: var(--black);
+      border-radius: 16px;
+      padding: 2.5rem 2rem;
+      width: 100%;
+      max-width: 340px;
+      text-align: center;
+    }
+
+    .thermometer-title {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.1rem;
+      letter-spacing: 0.15em;
+      color: var(--cream);
+      margin-bottom: 0.5rem;
+    }
+
+    .thermometer-subtitle {
+      font-size: 0.75rem;
+      color: rgba(255,255,255,0.5);
+      margin-bottom: 2rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+    }
+
+    .thermometer {
+      position: relative;
+      width: 80px;
+      height: 320px;
+      margin: 0 auto 1.5rem;
+    }
+
+    .thermometer-tube {
+      position: absolute;
+      bottom: 40px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 40px;
+      height: 260px;
+      background: var(--charcoal);
+      border-radius: 20px 20px 0 0;
+      overflow: hidden;
+    }
+
+    .thermometer-fill {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: 0%;
+      background: linear-gradient(to top, var(--solar-orange), var(--solar-orange-dark));
+      border-radius: 20px 20px 0 0;
+      transition: height 2s ease-out;
+    }
+
+    .thermometer-bulb {
+      position: absolute;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 70px;
+      height: 70px;
+      background: var(--solar-orange);
+      border-radius: 50%;
+      box-shadow: 0 0 30px rgba(231,97,81,0.4);
+    }
+
+    .thermometer-goal {
+      position: absolute;
+      top: 0;
+      right: -80px;
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 0.9rem;
+      color: var(--cream);
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .thermometer-goal::before {
+      content: '';
+      width: 30px;
+      height: 2px;
+      background: rgba(255,255,255,0.3);
+    }
+
+    .thermometer-current {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 2.5rem;
+      color: var(--solar-orange);
+      margin-bottom: 0.25rem;
+    }
+
+    .thermometer-of-goal {
+      font-size: 0.85rem;
+      color: rgba(255,255,255,0.6);
+    }
+
+    .thermometer-percent {
+      display: inline-block;
+      background: var(--forest);
+      color: var(--warm-white);
+      padding: 0.35rem 0.75rem;
+      border-radius: 100px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      margin-top: 1rem;
+    }
+
+    .donation-trust {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      margin-top: 1.5rem;
+      font-size: 0.7rem;
+      color: rgba(255,255,255,0.5);
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+    }
+
+    .donation-trust svg {
+      width: 14px;
+      height: 14px;
+      fill: var(--dusty-sage);
+    }
+
+    .donation-trust a {
+      color: rgba(255,255,255,0.5);
+      text-decoration: none;
+      transition: color 0.3s;
+    }
+
+    .donation-trust a:hover {
+      color: var(--cream);
+    }
+
+    /* Section Styles */
+    section {
+      padding: 5rem 3rem;
+    }
+
+    .section-header {
+      margin-bottom: 3rem;
+    }
+
+    .section-tag {
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--solar-orange);
+      margin-bottom: 0.75rem;
+      display: block;
+    }
+
+    .section-title {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(1.75rem, 4vw, 2.5rem);
+      line-height: 1.05;
+      color: var(--black);
+      letter-spacing: 0.02em;
+    }
+
+    .section-subtitle {
+      font-family: 'Source Serif 4', serif;
+      font-size: 1.05rem;
+      color: var(--road-gray);
+      margin-top: 1rem;
+      max-width: 600px;
+      line-height: 1.6;
+    }
+
+    .section-header {
+      text-align: center;
+      max-width: 650px;
+      margin: 0 auto 3rem;
+    }
+
+    .section-header .section-subtitle {
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    /* Services Section */
+    .services-section {
+      background: var(--warm-white);
+    }
+
+    .services-intro {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      margin-bottom: 4rem;
+    }
+
+    .services-intro p {
+      font-family: 'Source Serif 4', serif;
+      font-size: 1.1rem;
+      line-height: 1.8;
+      color: var(--road-gray);
+    }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .service-card {
+      background: var(--cream);
+      padding: 2rem;
+      border: 1px solid rgba(0,0,0,0.05);
+      transition: all 0.4s ease;
+      position: relative;
+    }
+
+    .service-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 4px;
+      background: var(--forest);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.4s ease;
+    }
+
+    .service-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 20px 40px rgba(0,0,0,0.08);
+    }
+
+    .service-card:hover::before {
+      transform: scaleX(1);
+    }
+
+    .service-icon {
+      width: 40px;
+      height: 40px;
+      margin-bottom: 1.25rem;
+      color: var(--forest);
+    }
+
+    .service-title {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.3rem;
+      letter-spacing: 0.05em;
+      margin-bottom: 0.75rem;
+    }
+
+    .service-description {
+      font-size: 0.9rem;
+      color: var(--road-gray);
+      line-height: 1.6;
+    }
+
+    .service-included {
+      margin-top: 1.25rem;
+      padding-top: 1.25rem;
+      border-top: 1px solid rgba(0,0,0,0.08);
+    }
+
+    .service-included-title {
+      font-size: 0.7rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--road-gray);
+      margin-bottom: 0.75rem;
+    }
+
+    .service-included ul {
+      list-style: none;
+    }
+
+    .service-included li {
+      font-size: 0.85rem;
+      color: var(--charcoal);
+      padding: 0.3rem 0;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .service-included li::before {
+      content: '✓';
+      color: var(--forest);
+      font-weight: 700;
+    }
+
+    /* Story Section */
+    .story-section {
+      background: var(--forest);
+      color: var(--cream);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .story-section::before {
+      content: '';
+      position: absolute;
+      top: -50%;
+      right: -20%;
+      width: 600px;
+      height: 600px;
+      background: radial-gradient(circle, rgba(255,255,255,0.03) 0%, transparent 70%);
+      border-radius: 50%;
+    }
+
+    .story-content {
+      display: grid;
+      grid-template-columns: 1fr 1.2fr;
+      gap: 4rem;
+      align-items: center;
+      position: relative;
+      z-index: 1;
+    }
+
+    .story-image {
+      aspect-ratio: 4/5;
+      background: rgba(0,0,0,0.2);
+      border-radius: 8px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .story-image-placeholder {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 2rem;
+      background: linear-gradient(135deg, rgba(0,0,0,0.3), rgba(0,0,0,0.1));
+    }
+
+    .story-image-placeholder svg {
+      width: 60px;
+      height: 60px;
+      margin-bottom: 1rem;
+      opacity: 0.5;
+    }
+
+    .story-image-placeholder span {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.15em;
+      opacity: 0.6;
+    }
+
+    .story-text .section-tag {
+      color: var(--amber);
+    }
+
+    .story-text .section-title {
+      color: var(--cream);
+      margin-bottom: 1.5rem;
+    }
+
+    .story-text p {
+      font-family: 'Source Serif 4', serif;
+      font-size: 1.1rem;
+      line-height: 1.8;
+      margin-bottom: 1.5rem;
+      opacity: 0.9;
+    }
+
+    .story-text p:first-of-type::first-letter {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 3.5rem;
+      float: left;
+      line-height: 1;
+      margin-right: 0.5rem;
+      margin-top: 0.1rem;
+      color: var(--solar-orange);
+    }
+
+    .story-quote {
+      border-left: 3px solid var(--solar-orange);
+      padding-left: 1.5rem;
+      margin: 2rem 0;
+      font-family: 'Source Serif 4', serif;
+      font-size: 1.25rem;
+      font-style: italic;
+      color: var(--amber);
+    }
+
+    /* Trust Section */
+    .trust-section {
+      background: var(--cream);
+    }
+
+    /* Cause Section */
+    .cause-section {
+      background: var(--warm-white);
+      padding: 5rem 3rem;
+    }
+
+    .cause-container {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      align-items: center;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .cause-content .section-title {
+      margin-bottom: 1.5rem;
+    }
+
+    .cause-content p {
+      font-family: 'Source Serif 4', serif;
+      font-size: 1.1rem;
+      line-height: 1.7;
+      color: var(--road-gray);
+      margin-bottom: 1rem;
+    }
+
+    .cause-content p strong {
+      color: var(--charcoal);
+    }
+
+    .cause-features {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.5rem;
+      margin-top: 1.5rem;
+    }
+
+    .cause-feature {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.85rem;
+      font-weight: 500;
+      color: var(--forest);
+    }
+
+    .cause-feature svg {
+      width: 18px;
+      height: 18px;
+      stroke: var(--forest);
+    }
+
+    .cause-link {
+      color: var(--forest);
+      font-weight: 600;
+      text-decoration: underline;
+      text-underline-offset: 2px;
+    }
+
+    .cause-link:hover {
+      color: var(--solar-orange);
+    }
+
+    .btn-outline-dark {
+      background: transparent;
+      color: var(--charcoal);
+      border: 2px solid var(--charcoal);
+    }
+
+    .btn-outline-dark:hover {
+      background: var(--charcoal);
+      color: var(--cream);
+    }
+
+    .cause-thermometer {
+      display: flex;
+      justify-content: center;
+    }
+
+    .trust-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 2rem;
+    }
+
+    .trust-item {
+      text-align: center;
+      padding: 2rem 1rem;
+    }
+
+    .trust-icon {
+      width: 50px;
+      height: 50px;
+      margin: 0 auto 1rem;
+      background: var(--forest);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .trust-icon svg {
+      width: 24px;
+      height: 24px;
+      stroke: var(--cream);
+      fill: none;
+    }
+
+    .trust-title {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.1rem;
+      letter-spacing: 0.05em;
+      margin-bottom: 0.5rem;
+    }
+
+    .trust-description {
+      font-size: 0.85rem;
+      color: var(--road-gray);
+      line-height: 1.5;
+    }
+
+    /* Booking Section */
+    .booking-section {
+      background: var(--forest);
+      color: var(--cream);
+      padding: 5rem 3rem;
+    }
+
+    .booking-container {
+      display: grid;
+      grid-template-columns: 1fr 1.1fr;
+      gap: 4rem;
+      align-items: start;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .booking-info .section-tag {
+      color: var(--amber);
+    }
+
+    .booking-info .section-title {
+      color: var(--cream);
+      margin-bottom: 1rem;
+    }
+
+    .booking-info > p {
+      font-family: 'Source Serif 4', serif;
+      font-size: 1.05rem;
+      line-height: 1.7;
+      opacity: 0.85;
+      margin-bottom: 2rem;
+    }
+
+    .booking-trust-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.25rem;
+    }
+
+    .booking-trust-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.75rem;
+      padding: 1rem;
+      background: rgba(255,255,255,0.05);
+      border-radius: 8px;
+      border: 1px solid rgba(255,255,255,0.08);
+    }
+
+    .booking-trust-item svg {
+      width: 20px;
+      height: 20px;
+      stroke: var(--amber);
+      flex-shrink: 0;
+      margin-top: 0.1rem;
+    }
+
+    .booking-trust-item div strong {
+      display: block;
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-bottom: 0.2rem;
+    }
+
+    .booking-trust-item div span {
+      font-size: 0.8rem;
+      opacity: 0.65;
+      line-height: 1.4;
+    }
+
+    /* Form Styles */
+    .booking-form {
+      background: var(--warm-white);
+      border-radius: 12px;
+      padding: 2rem;
+      color: var(--charcoal);
+    }
+
+    .form-title {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.35rem;
+      letter-spacing: 0.05em;
+      color: var(--black);
+      margin-bottom: 0.35rem;
+    }
+
+    .form-subtitle {
+      font-size: 0.85rem;
+      color: var(--road-gray);
+      margin-bottom: 1.5rem;
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+    }
+
+    .form-row-address {
+      grid-template-columns: 2fr 1fr 1fr;
+    }
+
+    .form-group-city {
+      flex: 2;
+    }
+
+    .form-group-state {
+      flex: 1;
+    }
+
+    .form-group-zip {
+      flex: 1;
+    }
+
+    .form-group {
+      margin-bottom: 1rem;
+    }
+
+    .form-group.full-width {
+      grid-column: 1 / -1;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 0.75rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin-bottom: 0.4rem;
+      color: var(--charcoal);
+    }
+
+    .form-group label .required {
+      color: var(--solar-orange);
+    }
+
+    .form-group label .optional {
+      color: var(--road-gray);
+      font-weight: 400;
+    }
+
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      width: 100%;
+      padding: 0.75rem 1rem;
+      background: var(--cream);
+      border: 1px solid rgba(0,0,0,0.12);
+      border-radius: 6px;
+      color: var(--charcoal);
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.95rem;
+      transition: all 0.3s;
+    }
+
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus {
+      outline: none;
+      border-color: var(--forest);
+      background: var(--warm-white);
+    }
+
+    .form-group input::placeholder,
+    .form-group textarea::placeholder {
+      color: rgba(0,0,0,0.35);
+    }
+
+    .form-group select {
+      cursor: pointer;
+      appearance: none;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='rgba(0,0,0,0.4)' stroke-width='2'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 1rem center;
+      background-color: var(--cream);
+    }
+
+    .form-group select option {
+      background: var(--warm-white);
+      color: var(--charcoal);
+    }
+
+    .date-inputs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0.75rem;
+    }
+
+    .date-inputs input {
+      text-align: center;
+    }
+
+    .form-hint {
+      font-size: 0.7rem;
+      color: var(--road-gray);
+      margin-top: 0.35rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .form-hint-small {
+      font-size: 0.75rem;
+      color: var(--road-gray);
+      margin-top: 0.5rem;
+      display: flex;
+      align-items: center;
+      gap: 0.35rem;
+    }
+
+    .form-hint-small::before {
+      content: '📍';
+      font-size: 0.7rem;
+    }
+
+    .time-options {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.75rem;
+    }
+
+    .time-option {
+      position: relative;
+    }
+
+    .time-option input {
+      position: absolute;
+      opacity: 0;
+      cursor: pointer;
+    }
+
+    .time-option label {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 0.875rem;
+      background: var(--cream);
+      border: 1px solid rgba(0,0,0,0.12);
+      border-radius: 6px;
+      cursor: pointer;
+      transition: all 0.3s;
+      text-transform: none;
+      letter-spacing: normal;
+    }
+
+    .time-option input:checked + label {
+      border-color: var(--forest);
+      background: rgba(45,74,62,0.08);
+    }
+
+    .time-option label .time-label {
+      font-weight: 600;
+      font-size: 0.85rem;
+      color: var(--charcoal);
+    }
+
+    .time-option label .time-range {
+      font-size: 0.75rem;
+      color: var(--road-gray);
+      margin-top: 0.2rem;
+    }
+
+    .form-submit {
+      margin-top: 1.25rem;
+    }
+
+    .form-submit .btn {
+      width: 100%;
+      justify-content: center;
+      padding: 1rem;
+      font-size: 0.9rem;
+    }
+
+    .form-donation-note {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      margin-top: 1rem;
+      font-size: 0.75rem;
+      color: var(--road-gray);
+    }
+
+    .form-donation-note svg {
+      width: 14px;
+      height: 14px;
+      stroke: var(--solar-orange);
+      fill: none;
+    }
+
+    /* Journey Section */
+    .journey-section {
+      background: var(--warm-white);
+    }
+
+    .journey-header {
+      text-align: center;
+      max-width: 700px;
+      margin: 0 auto 4rem;
+    }
+
+    .journey-header .section-subtitle {
+      margin: 1rem auto 0;
+    }
+
+    .journey-radius-note {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      margin-top: 1rem;
+      padding: 0.75rem 1.25rem;
+      background: rgba(45,74,62,0.08);
+      border-radius: 100px;
+      font-size: 0.85rem;
+      color: var(--forest);
+    }
+
+    .journey-radius-note svg {
+      width: 18px;
+      height: 18px;
+      stroke: var(--forest);
+    }
+
+    .journey-radius-note strong {
+      color: var(--forest);
+    }
+
+    .journey-route {
+      background: var(--charcoal);
+      border-radius: 12px;
+      padding: 3rem;
+      margin-bottom: 3rem;
+    }
+
+    .route-title {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1rem;
+      letter-spacing: 0.15em;
+      color: var(--cream);
+      text-align: center;
+      margin-bottom: 2rem;
+      opacity: 0.7;
+    }
+
+    .route-visual {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+      padding: 1rem 0;
+    }
+
+    .route-city {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .route-dot {
+      width: 14px;
+      height: 14px;
+      background: var(--road-gray);
+      border-radius: 50%;
+      position: relative;
+    }
+
+    .route-dot.completed {
+      background: var(--dusty-sage);
+    }
+
+    .route-dot.current {
+      background: var(--solar-orange);
+      box-shadow: 0 0 0 4px rgba(231,97,81,0.3);
+    }
+
+    .route-dot.current::after {
+      content: '';
+      position: absolute;
+      inset: -6px;
+      border: 2px solid var(--solar-orange);
+      border-radius: 50%;
+      animation: pulse 2s infinite;
+    }
+
+    .route-city-name {
+      font-size: 0.65rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--cream);
+      opacity: 0.6;
+    }
+
+    .route-city.current .route-city-name {
+      opacity: 1;
+      color: var(--solar-orange);
+    }
+
+    .route-connector {
+      width: 40px;
+      height: 2px;
+      background: linear-gradient(90deg, var(--road-gray), rgba(92,86,80,0.3));
+    }
+
+    .route-connector.completed {
+      background: var(--dusty-sage);
+    }
+
+    .journey-stats {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1.5rem;
+      text-align: center;
+    }
+
+    .journey-cities {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.25rem;
+      margin-bottom: 3rem;
+    }
+
+    .city-card {
+      background: var(--cream);
+      border: 1px solid rgba(0,0,0,0.06);
+      border-radius: 12px;
+      padding: 1.5rem;
+      position: relative;
+      transition: all 0.3s ease;
+    }
+
+    .city-card.completed {
+      opacity: 0.7;
+    }
+
+    .city-card.current {
+      border-color: var(--solar-orange);
+      box-shadow: 0 4px 20px rgba(231,97,81,0.15);
+    }
+
+    .city-card.upcoming {
+      background: rgba(0,0,0,0.02);
+    }
+
+    .city-status {
+      font-size: 0.65rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      margin-bottom: 0.5rem;
+      color: var(--road-gray);
+    }
+
+    .city-card.current .city-status {
+      color: var(--solar-orange);
+    }
+
+    .city-card.completed .city-status {
+      color: var(--dusty-sage);
+    }
+
+    .city-name {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.5rem;
+      letter-spacing: 0.02em;
+      color: var(--black);
+      margin-bottom: 0.25rem;
+    }
+
+    .city-dates {
+      font-size: 0.85rem;
+      color: var(--road-gray);
+      margin-bottom: 0.75rem;
+    }
+
+    .city-stats {
+      font-size: 0.8rem;
+      color: var(--forest);
+      display: flex;
+      gap: 0.5rem;
+    }
+
+    .city-spots {
+      display: inline-block;
+      background: rgba(231,97,81,0.1);
+      color: var(--solar-orange);
+      font-size: 0.75rem;
+      font-weight: 600;
+      padding: 0.35rem 0.75rem;
+      border-radius: 100px;
+      margin-bottom: 1rem;
+    }
+
+    .city-countdown {
+      font-size: 0.85rem;
+      color: var(--road-gray);
+      margin-bottom: 1rem;
+    }
+
+    .city-countdown strong {
+      color: var(--forest);
+    }
+
+    .btn-small {
+      padding: 0.6rem 1.25rem;
+      font-size: 0.75rem;
+    }
+
+    /* Request Your City Section */
+    .request-city-section {
+      margin-top: 2rem;
+      padding-top: 2rem;
+      border-top: 1px solid rgba(0,0,0,0.08);
+    }
+
+    .request-city-content {
+      display: flex;
+      align-items: center;
+      gap: 1.5rem;
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 2rem;
+      background: var(--cream);
+      border-radius: 12px;
+      border: 1px dashed rgba(0,0,0,0.15);
+    }
+
+    .request-city-icon {
+      width: 56px;
+      height: 56px;
+      background: var(--forest);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .request-city-icon svg {
+      width: 26px;
+      height: 26px;
+      stroke: var(--cream);
+    }
+
+    .request-city-text {
+      flex: 1;
+    }
+
+    .request-city-text h3 {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.25rem;
+      letter-spacing: 0.02em;
+      color: var(--black);
+      margin-bottom: 0.35rem;
+    }
+
+    .request-city-text p {
+      font-size: 0.9rem;
+      color: var(--road-gray);
+      line-height: 1.5;
+    }
+
+    .journey-follow {
+      text-align: center;
+      margin-top: 3rem;
+      padding-top: 2rem;
+      border-top: 1px solid rgba(0,0,0,0.08);
+    }
+
+    .journey-follow p {
+      font-size: 0.85rem;
+      color: var(--road-gray);
+      margin-bottom: 1rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+    }
+
+    .social-links {
+      display: flex;
+      justify-content: center;
+      gap: 1rem;
+    }
+
+    .social-link {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.75rem 1.25rem;
+      background: var(--cream);
+      border: 1px solid rgba(0,0,0,0.08);
+      border-radius: 100px;
+      text-decoration: none;
+      color: var(--charcoal);
+      font-size: 0.8rem;
+      font-weight: 500;
+      transition: all 0.3s ease;
+    }
+
+    .social-link:hover {
+      background: var(--forest);
+      color: var(--cream);
+      border-color: var(--forest);
+    }
+
+    .social-link:hover svg {
+      fill: var(--cream);
+    }
+
+    .social-link svg {
+      width: 16px;
+      height: 16px;
+      fill: var(--charcoal);
+      transition: fill 0.3s ease;
+    }
+
+    .journey-stat {
+      padding: 1.5rem;
+      background: var(--cream);
+      border-radius: 8px;
+    }
+
+    .journey-stat-number {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 2.5rem;
+      color: var(--forest);
+      line-height: 1;
+    }
+
+    .journey-stat-label {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--road-gray);
+      margin-top: 0.5rem;
+    }
+
+    /* Press Section */
+    .press-section {
+      background: var(--charcoal);
+      padding: 5rem 3rem;
+    }
+
+    .press-container {
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .press-section .section-tag {
+      color: var(--amber);
+    }
+
+    .press-section .section-title {
+      color: var(--cream);
+    }
+
+    .press-section .section-subtitle {
+      color: rgba(255,255,255,0.7);
+    }
+
+    .press-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1.25rem;
+      margin-top: 3rem;
+    }
+
+    .press-card {
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 12px;
+      padding: 1.5rem;
+      transition: all 0.3s ease;
+    }
+
+    .press-card:hover {
+      background: rgba(255,255,255,0.08);
+      transform: translateY(-3px);
+    }
+
+    .press-card.featured {
+      border-color: var(--amber);
+      background: rgba(212,175,55,0.08);
+    }
+
+    .press-logo {
+      margin-bottom: 1rem;
+    }
+
+    .press-outlet {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1rem;
+      letter-spacing: 0.05em;
+      color: var(--cream);
+    }
+
+    .press-card.featured .press-outlet {
+      color: var(--amber);
+    }
+
+    .press-quote {
+      font-family: 'Source Serif 4', serif;
+      font-style: italic;
+      font-size: 0.9rem;
+      color: rgba(255,255,255,0.8);
+      line-height: 1.6;
+      margin-bottom: 1rem;
+    }
+
+    .press-date {
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: rgba(255,255,255,0.4);
+    }
+
+    .press-cta {
+      text-align: center;
+      margin-top: 3rem;
+      padding-top: 2rem;
+      border-top: 1px solid rgba(255,255,255,0.1);
+    }
+
+    .press-cta p {
+      font-size: 0.9rem;
+      color: rgba(255,255,255,0.7);
+      margin-bottom: 1rem;
+    }
+
+    /* FAQ Section */
+    .faq-section {
+      background: var(--cream);
+      padding: 5rem 3rem;
+    }
+
+    .faq-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.5fr;
+      gap: 4rem;
+      max-width: 1100px;
+      margin: 0 auto;
+      align-items: start;
+    }
+
+    .faq-intro {
+      position: sticky;
+      top: 100px;
+    }
+
+    .faq-intro .section-subtitle {
+      margin-top: 1rem;
+      line-height: 1.6;
+    }
+
+    .faq-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+
+    .faq-item {
+      background: var(--warm-white);
+      border: 1px solid rgba(0,0,0,0.05);
+      border-radius: 8px;
+      overflow: hidden;
+    }
+
+    .faq-question {
+      width: 100%;
+      padding: 1.25rem 1.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: none;
+      border: none;
+      cursor: pointer;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.95rem;
+      font-weight: 500;
+      color: var(--charcoal);
+      text-align: left;
+      transition: background 0.3s;
+    }
+
+    .faq-question:hover {
+      background: rgba(0,0,0,0.02);
+    }
+
+    .faq-question svg {
+      width: 18px;
+      height: 18px;
+      stroke: var(--road-gray);
+      transition: transform 0.3s;
+      flex-shrink: 0;
+      margin-left: 1rem;
+    }
+
+    .faq-item.active .faq-question svg {
+      transform: rotate(180deg);
+    }
+
+    .faq-answer {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.3s ease;
+    }
+
+    .faq-item.active .faq-answer {
+      max-height: 400px;
+    }
+
+    .faq-answer-content {
+      padding: 0 1.5rem 1.5rem;
+      font-size: 0.9rem;
+      color: var(--road-gray);
+      line-height: 1.7;
+    }
+
+    .faq-answer-content a {
+      color: var(--solar-orange);
+      text-decoration: none;
+    }
+
+    .faq-answer-content a:hover {
+      text-decoration: underline;
+    }
+
+    /* CTA Section */
+    .cta-section {
+      background: var(--solar-orange);
+      color: var(--warm-white);
+      text-align: center;
+      padding: 5rem 3rem;
+    }
+
+    .cta-section .section-title {
+      color: var(--warm-white);
+      margin-bottom: 1rem;
+    }
+
+    .cta-description {
+      font-family: 'Source Serif 4', serif;
+      font-size: 1.15rem;
+      max-width: 550px;
+      margin: 0 auto 2rem;
+      opacity: 0.9;
+    }
+
+    .cta-buttons {
+      display: flex;
+      gap: 1rem;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    /* Vision Section */
+    .vision-section {
+      background: var(--charcoal);
+      padding: 5rem 3rem;
+      text-align: center;
+    }
+
+    .vision-content {
+      max-width: 700px;
+      margin: 0 auto;
+    }
+
+    .vision-badge {
+      display: inline-block;
+      font-size: 0.65rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.15em;
+      color: var(--amber);
+      margin-bottom: 1rem;
+    }
+
+    .vision-title {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.75rem;
+      letter-spacing: 0.05em;
+      color: var(--cream);
+      margin-bottom: 1rem;
+    }
+
+    .vision-text {
+      font-size: 0.95rem;
+      line-height: 1.7;
+      color: rgba(255,255,255,0.7);
+      margin-bottom: 1.5rem;
+    }
+
+    .vision-links {
+      display: flex;
+      justify-content: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+      font-size: 0.8rem;
+    }
+
+    .vision-links a {
+      color: var(--cream);
+      text-decoration: none;
+      opacity: 0.6;
+      transition: opacity 0.3s;
+    }
+
+    .vision-links a:hover {
+      opacity: 1;
+    }
+
+    .vision-links span {
+      color: rgba(255,255,255,0.3);
+    }
+
+    /* Blog Section */
+    .blog-section {
+      background: var(--cream);
+      padding: 5rem 3rem;
+    }
+
+    .blog-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .blog-card {
+      background: var(--warm-white);
+      border: 1px solid rgba(0,0,0,0.06);
+      border-radius: 12px;
+      overflow: hidden;
+      text-decoration: none;
+      color: inherit;
+      transition: all 0.3s ease;
+    }
+
+    .blog-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 20px 40px rgba(0,0,0,0.08);
+    }
+
+    .blog-image {
+      height: 160px;
+      background: var(--charcoal);
+      position: relative;
+    }
+
+    .blog-image-solar {
+      background: linear-gradient(135deg, var(--forest) 0%, var(--forest-light) 100%);
+    }
+
+    .blog-image-road {
+      background: linear-gradient(135deg, var(--charcoal) 0%, var(--road-gray) 100%);
+    }
+
+    .blog-image-health {
+      background: linear-gradient(135deg, #6b4c7a 0%, #8b6c9b 100%);
+    }
+
+    .blog-image-tips {
+      background: linear-gradient(135deg, var(--solar-orange) 0%, var(--amber) 100%);
+    }
+
+    .blog-content {
+      padding: 1.5rem;
+    }
+
+    .blog-category {
+      font-size: 0.65rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--solar-orange);
+      margin-bottom: 0.5rem;
+      display: block;
+    }
+
+    .blog-title {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.25rem;
+      letter-spacing: 0.02em;
+      color: var(--black);
+      margin-bottom: 0.5rem;
+      line-height: 1.2;
+    }
+
+    .blog-excerpt {
+      font-size: 0.9rem;
+      color: var(--road-gray);
+      line-height: 1.5;
+      margin-bottom: 1rem;
+    }
+
+    .blog-read {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--forest);
+      transition: color 0.3s;
+    }
+
+    .blog-card:hover .blog-read {
+      color: var(--solar-orange);
+    }
+
+    /* FAQ Link */
+    .faq-link {
+      color: var(--forest);
+      font-weight: 500;
+    }
+
+    .faq-link:hover {
+      color: var(--solar-orange);
+    }
+
+    /* Optional Label */
+    .form-group label .optional {
+      font-weight: 400;
+      color: rgba(255,255,255,0.4);
+      font-size: 0.9em;
+    }
+
+    /* Mobile Sticky CTA */
+    .mobile-sticky-cta {
+      display: none;
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: var(--solar-orange);
+      padding: 1rem;
+      z-index: 99;
+      box-shadow: 0 -4px 20px rgba(0,0,0,0.15);
+    }
+
+    .mobile-sticky-cta a {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      color: var(--warm-white);
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.9rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .mobile-sticky-cta svg {
+      width: 18px;
+      height: 18px;
+    }
+
+    .mobile-sticky-cta .urgency {
+      display: block;
+      font-size: 0.7rem;
+      font-weight: 400;
+      opacity: 0.8;
+      margin-top: 0.25rem;
+      text-transform: none;
+      letter-spacing: normal;
+    }
+
+    /* Exit Intent Popup */
+    .exit-popup {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 1000;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .exit-popup.active {
+      display: flex;
+    }
+
+    .exit-popup-overlay {
+      position: absolute;
+      inset: 0;
+      background: rgba(0,0,0,0.7);
+      backdrop-filter: blur(4px);
+    }
+
+    .exit-popup-content {
+      position: relative;
+      background: var(--warm-white);
+      padding: 3rem 2.5rem;
+      border-radius: 16px;
+      max-width: 420px;
+      width: 90%;
+      text-align: center;
+      animation: popupSlide 0.3s ease;
+    }
+
+    @keyframes popupSlide {
+      from {
+        opacity: 0;
+        transform: translateY(-20px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .exit-popup-close {
+      position: absolute;
+      top: 1rem;
+      right: 1rem;
+      width: 32px;
+      height: 32px;
+      background: none;
+      border: none;
+      font-size: 1.5rem;
+      color: var(--road-gray);
+      cursor: pointer;
+      transition: color 0.3s;
+    }
+
+    .exit-popup-close:hover {
+      color: var(--black);
+    }
+
+    .exit-popup-icon {
+      width: 60px;
+      height: 60px;
+      background: var(--forest);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 1.5rem;
+    }
+
+    .exit-popup-icon svg {
+      width: 28px;
+      height: 28px;
+      stroke: var(--cream);
+    }
+
+    .exit-popup-title {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.75rem;
+      letter-spacing: 0.05em;
+      color: var(--black);
+      margin-bottom: 0.75rem;
+    }
+
+    .exit-popup-text {
+      font-size: 0.95rem;
+      color: var(--road-gray);
+      line-height: 1.6;
+      margin-bottom: 1.5rem;
+    }
+
+    .exit-popup-form {
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+
+    .exit-popup-form input,
+    .exit-popup-form select {
+      width: 100%;
+      padding: 0.875rem 1rem;
+      background: var(--cream);
+      border: 1px solid rgba(0,0,0,0.1);
+      border-radius: 6px;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.95rem;
+      transition: border-color 0.3s;
+    }
+
+    .exit-popup-form input:focus,
+    .exit-popup-form select:focus {
+      outline: none;
+      border-color: var(--forest);
+    }
+
+    .exit-popup-form .btn {
+      width: 100%;
+      justify-content: center;
+    }
+
+    .exit-popup-note {
+      font-size: 0.75rem;
+      color: var(--road-gray);
+      margin-top: 1rem;
+      opacity: 0.7;
+    }
+
+    .btn-white {
+      background: var(--warm-white);
+      color: var(--solar-orange);
+    }
+
+    .btn-white:hover {
+      background: var(--black);
+      color: var(--warm-white);
+    }
+
+    .btn-outline-white {
+      background: transparent;
+      color: var(--warm-white);
+      border: 2px solid var(--warm-white);
+    }
+
+    .btn-outline-white:hover {
+      background: var(--warm-white);
+      color: var(--solar-orange);
+    }
+
+    /* Footer */
+    footer {
+      background: var(--black);
+      color: var(--cream);
+      padding: 4rem 3rem 2rem;
+    }
+
+    .footer-top {
+      display: grid;
+      grid-template-columns: 1.5fr 1fr 1fr 1fr;
+      gap: 3rem;
+      margin-bottom: 3rem;
+    }
+
+    .footer-brand p {
+      font-size: 0.9rem;
+      opacity: 0.6;
+      line-height: 1.6;
+      margin: 1rem 0;
+    }
+
+    .footer-social {
+      display: flex;
+      gap: 0.75rem;
+    }
+
+    .footer-social a {
+      width: 36px;
+      height: 36px;
+      background: rgba(255,255,255,0.1);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.3s;
+    }
+
+    .footer-social a:hover {
+      background: var(--solar-orange);
+    }
+
+    .footer-social svg {
+      width: 16px;
+      height: 16px;
+      fill: var(--cream);
+    }
+
+    .footer-column h5 {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 0.9rem;
+      letter-spacing: 0.1em;
+      margin-bottom: 1rem;
+    }
+
+    .footer-column ul {
+      list-style: none;
+    }
+
+    .footer-column a {
+      font-size: 0.85rem;
+      color: var(--cream);
+      text-decoration: none;
+      opacity: 0.6;
+      transition: opacity 0.3s;
+      display: block;
+      padding: 0.35rem 0;
+    }
+
+    .footer-column a:hover {
+      opacity: 1;
+    }
+
+    .footer-bottom {
+      padding-top: 2rem;
+      border-top: 1px solid rgba(255,255,255,0.1);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+      font-size: 0.8rem;
+      opacity: 0.5;
+    }
+
+    .charity-badge {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: rgba(255,255,255,0.05);
+      padding: 0.5rem 1rem;
+      border-radius: 100px;
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+    }
+
+    .charity-badge svg {
+      width: 14px;
+      height: 14px;
+      stroke: var(--dusty-sage);
+      fill: none;
+    }
+
+    /* Mobile Menu */
+    .mobile-menu-btn {
+      display: none;
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: 0.5rem;
+    }
+
+    .mobile-menu-btn span {
+      display: block;
+      width: 24px;
+      height: 2px;
+      background: var(--charcoal);
+      margin: 5px 0;
+      transition: all 0.3s;
+    }
+
+    /* Responsive */
+    @media (max-width: 1024px) {
+      .hero {
+        grid-template-columns: 1fr;
+        gap: 3rem;
+      }
+      
+      .hero-thermometer {
+        order: -1;
+      }
+      
+      .thermometer-container {
+        max-width: 100%;
+      }
+      
+      .thermometer {
+        height: 200px;
+      }
+      
+      .thermometer-tube {
+        height: 160px;
+      }
+      
+      .story-content,
+      .booking-container,
+      .faq-grid,
+      .cause-container {
+        grid-template-columns: 1fr;
+        gap: 3rem;
+      }
+      
+      .services-intro {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+      }
+      
+      .trust-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      
+      .journey-stats {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      
+      .footer-top {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .hero-trust-bar {
+        flex-wrap: wrap;
+        gap: 1.5rem;
+      }
+
+      .adventure-featured {
+        grid-template-columns: 1fr;
+      }
+
+      .featured-content {
+        padding: 2rem;
+      }
+
+      .adventure-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .adventure-card-wide {
+        grid-column: span 1;
+      }
+
+      .adventure-card-tall {
+        grid-row: span 1;
+      }
+
+      .social-feeds {
+        grid-template-columns: 1fr;
+      }
+
+      .social-preview {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 768px) {
+      nav {
+        padding: 1rem 1.5rem;
+      }
+      
+      .nav-links {
+        display: none;
+      }
+      
+      .mobile-menu-btn {
+        display: block;
+      }
+      
+      section {
+        padding: 4rem 1.5rem;
+      }
+      
+      .form-row {
+        grid-template-columns: 1fr;
+      }
+
+      .form-row-address {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .form-row-address .form-group-city {
+        grid-column: 1 / -1;
+      }
+      
+      .hero-service-includes {
+        grid-template-columns: 1fr;
+      }
+      
+      .journey-cities {
+        grid-template-columns: 1fr;
+      }
+      
+      .blog-grid {
+        grid-template-columns: 1fr;
+      }
+      
+      .road-updates-bar {
+        padding: 1rem 1.5rem;
+      }
+      
+      .updates-ticker {
+        animation: none;
+        flex-direction: column;
+        gap: 0.75rem;
+        width: 100%;
+      }
+      
+      .update-item {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.35rem;
+        white-space: normal;
+      }
+
+      .adventure-section {
+        padding: 4rem 1.5rem;
+      }
+
+      .adventure-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .adventure-card-wide,
+      .adventure-card-tall {
+        grid-column: span 1;
+        grid-row: span 1;
+      }
+
+      .featured-stats {
+        flex-wrap: wrap;
+        gap: 1.5rem;
+      }
+
+      .adventure-social {
+        padding: 2rem 1.5rem;
+      }
+
+      .social-feed-card {
+        padding: 1rem;
+      }
+
+      .social-feed-cta {
+        display: none;
+      }
+      
+      .mobile-sticky-cta {
+        display: block;
+      }
+      
+      footer {
+        padding-bottom: 5rem;
+      }
+      
+      .footer-top {
+        grid-template-columns: 1fr;
+        text-align: center;
+      }
+      
+      .footer-social {
+        justify-content: center;
+      }
+      
+      .social-links {
+        flex-direction: column;
+        align-items: center;
+      }
+      
+      .exit-popup-content {
+        padding: 2rem 1.5rem;
+        margin: 1rem;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .hero-ctas {
+        flex-direction: column;
+      }
+      
+      .btn {
+        width: 100%;
+        justify-content: center;
+      }
+      
+      .trust-grid {
+        grid-template-columns: 1fr;
+      }
+      
+      .journey-stats {
+        grid-template-columns: 1fr;
+      }
+      
+      .time-options {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* ===== NEW BRIEF-ALIGNED STYLES ===== */
+
+    /* Hero with Impact Stats */
+    .hero {
+      padding: 4rem 3rem 5rem;
+      background: var(--cream);
+      text-align: center;
+    }
+
+    .hero-content {
+      max-width: 950px;
+      margin: 0 auto;
+    }
+
+    .hero h1 {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(2rem, 4.5vw, 3rem);
+      line-height: 1.08;
+      letter-spacing: 0.02em;
+      color: var(--black);
+      margin-bottom: 1rem;
+    }
+
+    .hero .highlight {
+      color: var(--solar-orange);
+    }
+
+    .hero-subtitle {
+      font-family: 'Source Serif 4', serif;
+      font-size: 1.05rem;
+      color: var(--road-gray);
+      max-width: 550px;
+      margin: 0 auto 2rem;
+      line-height: 1.6;
+    }
+
+    /* Hero Services Grid */
+    .hero-services-wrapper {
+      max-width: 700px;
+      margin: 0 auto 2rem;
+    }
+
+    .hero-services-title {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--road-gray);
+      margin-bottom: 1rem;
+      text-align: center;
+    }
+
+    .hero-services {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1rem;
+      text-align: left;
+    }
+
+    .hero-service-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.75rem;
+      padding: 1rem;
+      background: var(--warm-white);
+      border-radius: 10px;
+      border: 1px solid rgba(0,0,0,0.05);
+    }
+
+    .hero-service-item svg {
+      width: 24px;
+      height: 24px;
+      stroke: var(--forest);
+      flex-shrink: 0;
+      margin-top: 0.1rem;
+    }
+
+    .hero-service-item div {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .hero-service-item strong {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--black);
+      margin-bottom: 0.15rem;
+    }
+
+    .hero-service-item span {
+      font-size: 0.75rem;
+      color: var(--road-gray);
+      line-height: 1.4;
+    }
+
+    .hero-ctas {
+      display: flex;
+      gap: 1rem;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin-bottom: 2.5rem;
+    }
+
+    /* Live Impact Stats */
+    .live-impact {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 1.5rem;
+      background: var(--warm-white);
+      padding: 1.5rem 2rem;
+      border-radius: 12px;
+      border: 1px solid rgba(0,0,0,0.06);
+    }
+
+    .impact-stat {
+      text-align: center;
+      padding: 0 0.5rem;
+    }
+
+    .impact-stat:not(:last-child) {
+      border-right: 1px solid rgba(0,0,0,0.08);
+    }
+
+    .impact-number {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.85rem;
+      color: var(--forest);
+      line-height: 1;
+    }
+
+    .impact-stat.highlight-stat .impact-number {
+      color: var(--solar-orange);
+    }
+
+    .impact-label {
+      font-size: 0.6rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--road-gray);
+      margin-top: 0.35rem;
+    }
+
+    .impact-city {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.15rem;
+      color: var(--black);
+      line-height: 1.1;
+    }
+
+    .impact-city.current {
+      color: var(--solar-orange);
+    }
+
+    /* Adventure Section */
+    .adventure-section {
+      padding: 5rem 3rem;
+      background: var(--warm-white);
+    }
+
+    .adventure-header {
+      text-align: center;
+      max-width: 700px;
+      margin: 0 auto 3rem;
+    }
+
+    .adventure-grid {
+      display: grid;
+      grid-template-columns: 1.5fr 1fr 1fr;
+      grid-template-rows: auto auto;
+      gap: 1.25rem;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .adventure-card {
+      border-radius: 12px;
+      overflow: hidden;
+      background: var(--cream);
+    }
+
+    .adventure-card-large {
+      grid-row: span 2;
+    }
+
+    .adventure-image {
+      height: 200px;
+      position: relative;
+    }
+
+    .adventure-card-large .adventure-image {
+      height: 100%;
+      min-height: 350px;
+    }
+
+    .image-placeholder {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+    }
+
+    .image-placeholder svg {
+      width: 40px;
+      height: 40px;
+      stroke: rgba(255,255,255,0.4);
+    }
+
+    .image-placeholder span {
+      font-size: 0.7rem;
+      color: rgba(255,255,255,0.5);
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+    }
+
+    .adventure-caption {
+      padding: 1rem;
+      font-size: 0.85rem;
+      color: var(--road-gray);
+    }
+
+    .adventure-cta {
+      text-align: center;
+      margin-top: 2rem;
+    }
+
+    /* Adventure Social Section */
+    .adventure-social {
+      margin-top: 3rem;
+      padding-top: 3rem;
+      border-top: 1px solid rgba(0,0,0,0.08);
+    }
+
+    .social-intro {
+      text-align: center;
+      margin-bottom: 1.5rem;
+    }
+
+    .social-intro h3 {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.25rem;
+      letter-spacing: 0.1em;
+      color: var(--black);
+      margin-bottom: 0.35rem;
+    }
+
+    .social-intro p {
+      font-size: 0.9rem;
+      color: var(--road-gray);
+    }
+
+    .social-links {
+      display: flex;
+      justify-content: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .social-card {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      padding: 1rem 1.5rem;
+      background: var(--cream);
+      border-radius: 10px;
+      text-decoration: none;
+      transition: transform 0.3s, box-shadow 0.3s;
+      border: 1px solid rgba(0,0,0,0.05);
+    }
+
+    .social-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+    }
+
+    .social-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .social-icon svg {
+      width: 20px;
+      height: 20px;
+      fill: white;
+    }
+
+    .social-icon.instagram {
+      background: linear-gradient(45deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%);
+    }
+
+    .social-icon.tiktok {
+      background: #000000;
+    }
+
+    .social-icon.youtube {
+      background: #FF0000;
+    }
+
+    .social-info {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .social-handle {
+      font-weight: 600;
+      font-size: 0.9rem;
+      color: var(--black);
+    }
+
+    .social-desc {
+      font-size: 0.75rem;
+      color: var(--road-gray);
+    }
+
+    /* Trust Section */
+    .trust-section {
+      padding: 5rem 3rem;
+      background: var(--cream);
+    }
+
+    .trust-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 2rem;
+      max-width: 1000px;
+      margin: 0 auto 2rem;
+    }
+
+    .trust-item {
+      text-align: center;
+    }
+
+    .trust-icon {
+      width: 56px;
+      height: 56px;
+      background: var(--forest);
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 1rem;
+    }
+
+    .trust-icon svg {
+      width: 28px;
+      height: 28px;
+      stroke: var(--cream);
+    }
+
+    .trust-title {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1rem;
+      letter-spacing: 0.05em;
+      margin-bottom: 0.5rem;
+    }
+
+    .trust-description {
+      font-size: 0.85rem;
+      color: var(--road-gray);
+      line-height: 1.5;
+    }
+
+    .trust-badges {
+      display: flex;
+      justify-content: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .trust-badges .badge {
+      background: var(--warm-white);
+      padding: 0.5rem 1rem;
+      border-radius: 100px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--forest);
+      border: 1px solid rgba(45,74,62,0.2);
+    }
+
+    /* Services Section */
+    .services-section {
+      padding: 5rem 3rem;
+      background: var(--warm-white);
+    }
+
+    .services-container {
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .services-section .section-header {
+      margin-bottom: 3rem;
+    }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1.5rem;
+      margin-bottom: 3rem;
+    }
+
+    .service-card {
+      background: var(--cream);
+      padding: 1.75rem;
+      border-radius: 12px;
+      border: 1px solid rgba(0,0,0,0.06);
+      transition: all 0.3s ease;
+    }
+
+    .service-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 16px 32px rgba(0,0,0,0.08);
+      border-color: var(--forest);
+    }
+
+    .service-icon {
+      width: 44px;
+      height: 44px;
+      background: var(--forest);
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 1.25rem;
+    }
+
+    .service-icon svg {
+      width: 22px;
+      height: 22px;
+      stroke: var(--cream);
+    }
+
+    .service-card h3 {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.1rem;
+      letter-spacing: 0.03em;
+      color: var(--black);
+      margin-bottom: 0.5rem;
+    }
+
+    .service-card p {
+      font-size: 0.85rem;
+      color: var(--road-gray);
+      line-height: 1.55;
+    }
+
+    .services-bottom {
+      background: var(--forest);
+      border-radius: 12px;
+      padding: 2rem 3rem;
+    }
+
+    .services-stats {
+      display: flex;
+      justify-content: center;
+      gap: 4rem;
+    }
+
+    .stat-item {
+      text-align: center;
+    }
+
+    .stat-number {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 2rem;
+      color: var(--amber);
+      display: block;
+      line-height: 1;
+    }
+
+    .stat-label {
+      font-size: 0.75rem;
+      color: rgba(255,255,255,0.7);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin-top: 0.35rem;
+      display: block;
+    }
+
+    /* Cause Transparency */
+    .cause-transparency {
+      margin-top: 1.5rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+
+    .transparency-item {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      font-size: 0.85rem;
+    }
+
+    .transparency-item svg {
+      width: 18px;
+      height: 18px;
+      stroke: var(--forest);
+      flex-shrink: 0;
+    }
+
+    /* Vision Section */
+    .vision-section {
+      padding: 5rem 3rem;
+      background: var(--charcoal);
+      color: var(--cream);
+    }
+
+    .vision-content {
+      max-width: 700px;
+      margin: 0 auto;
+      text-align: center;
+    }
+
+    .vision-section .section-tag {
+      color: var(--amber);
+    }
+
+    .vision-section .section-title {
+      color: var(--cream);
+      margin-bottom: 1.5rem;
+    }
+
+    .vision-content p {
+      font-family: 'Source Serif 4', serif;
+      font-size: 1.05rem;
+      line-height: 1.7;
+      margin-bottom: 1rem;
+      opacity: 0.85;
+    }
+
+    .vision-links {
+      display: flex;
+      justify-content: center;
+      gap: 2rem;
+      margin-top: 2rem;
+      flex-wrap: wrap;
+    }
+
+    .vision-links a {
+      color: var(--amber);
+      font-size: 0.85rem;
+      text-decoration: none;
+    }
+
+    .vision-links a:hover {
+      text-decoration: underline;
+    }
+
+    /* Blog Section */
+    .blog-section {
+      padding: 5rem 3rem;
+      background: var(--cream);
+    }
+
+    .blog-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2rem;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .blog-card {
+      background: var(--warm-white);
+      border-radius: 12px;
+      overflow: hidden;
+      text-decoration: none;
+      color: inherit;
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+
+    .blog-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 20px 40px rgba(0,0,0,0.08);
+    }
+
+    .blog-image {
+      height: 160px;
+      position: relative;
+    }
+
+    .blog-category {
+      position: absolute;
+      top: 1rem;
+      left: 1rem;
+      background: var(--black);
+      color: var(--cream);
+      padding: 0.35rem 0.75rem;
+      border-radius: 100px;
+      font-size: 0.65rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+    }
+
+    .blog-content {
+      padding: 1.5rem;
+    }
+
+    .blog-content h3 {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.15rem;
+      letter-spacing: 0.02em;
+      margin-bottom: 0.5rem;
+      line-height: 1.2;
+    }
+
+    .blog-content p {
+      font-size: 0.85rem;
+      color: var(--road-gray);
+      line-height: 1.5;
+      margin-bottom: 0.75rem;
+    }
+
+    .blog-link {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--forest);
+    }
+
+    .blog-cta {
+      text-align: center;
+      margin-top: 2rem;
+    }
+
+    /* Footer Updates */
+    footer {
+      background: var(--black);
+      color: var(--cream);
+      padding: 4rem 3rem 2rem;
+    }
+
+    .footer-main {
+      display: grid;
+      grid-template-columns: 1.5fr 2fr;
+      gap: 4rem;
+      max-width: 1100px;
+      margin: 0 auto 3rem;
+    }
+
+    .footer-brand p {
+      margin-top: 1rem;
+      font-size: 0.9rem;
+      opacity: 0.7;
+      line-height: 1.6;
+    }
+
+    .footer-social {
+      display: flex;
+      gap: 0.75rem;
+      margin-top: 1.5rem;
+    }
+
+    .footer-social a {
+      width: 40px;
+      height: 40px;
+      background: rgba(255,255,255,0.1);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.3s;
+    }
+
+    .footer-social a:hover {
+      background: var(--solar-orange);
+    }
+
+    .footer-social svg {
+      width: 18px;
+      height: 18px;
+      fill: var(--cream);
+    }
+
+    .footer-links {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2rem;
+    }
+
+    .footer-column h4 {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 0.85rem;
+      letter-spacing: 0.1em;
+      margin-bottom: 1rem;
+      color: var(--amber);
+    }
+
+    .footer-column ul {
+      list-style: none;
+    }
+
+    .footer-column li {
+      margin-bottom: 0.5rem;
+    }
+
+    .footer-column a {
+      color: rgba(255,255,255,0.7);
+      text-decoration: none;
+      font-size: 0.85rem;
+      transition: color 0.3s;
+    }
+
+    .footer-column a:hover {
+      color: var(--cream);
+    }
+
+    .footer-bottom {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-top: 2rem;
+      border-top: 1px solid rgba(255,255,255,0.1);
+      max-width: 1100px;
+      margin: 0 auto;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .footer-bottom p {
+      font-size: 0.8rem;
+      opacity: 0.5;
+    }
+
+    .footer-charity {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.8rem;
+      opacity: 0.7;
+    }
+
+    .footer-charity svg {
+      width: 16px;
+      height: 16px;
+      fill: var(--solar-orange);
+    }
+
+    .footer-charity a {
+      color: var(--solar-orange);
+      text-decoration: none;
+    }
+
+    /* Exit Popup */
+    .exit-popup {
+      position: fixed;
+      inset: 0;
+      z-index: 1000;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      visibility: hidden;
+      transition: all 0.3s;
+    }
+
+    .exit-popup.active {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .exit-overlay {
+      position: absolute;
+      inset: 0;
+      background: rgba(0,0,0,0.7);
+    }
+
+    .exit-content {
+      position: relative;
+      background: var(--warm-white);
+      padding: 3rem;
+      border-radius: 16px;
+      max-width: 420px;
+      text-align: center;
+      margin: 1rem;
+    }
+
+    .exit-close {
+      position: absolute;
+      top: 1rem;
+      right: 1rem;
+      background: none;
+      border: none;
+      font-size: 1.5rem;
+      cursor: pointer;
+      color: var(--road-gray);
+    }
+
+    .exit-icon {
+      width: 60px;
+      height: 60px;
+      background: var(--forest);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 1.5rem;
+    }
+
+    .exit-icon svg {
+      width: 28px;
+      height: 28px;
+      stroke: var(--cream);
+    }
+
+    .exit-content h3 {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.5rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .exit-content > p {
+      font-size: 0.9rem;
+      color: var(--road-gray);
+      margin-bottom: 1.5rem;
+    }
+
+    .exit-form {
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+
+    .exit-form input,
+    .exit-form select {
+      padding: 0.875rem 1rem;
+      border: 1px solid rgba(0,0,0,0.1);
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 0.95rem;
+    }
+
+    .exit-note {
+      font-size: 0.75rem;
+      color: var(--road-gray);
+      margin-top: 1rem;
+    }
+
+    /* Modal Popups (Mission, Contact, Coming Soon) */
+    .modal-popup {
+      position: fixed;
+      inset: 0;
+      z-index: 1000;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      visibility: hidden;
+      transition: all 0.3s;
+    }
+
+    .modal-popup.active {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .modal-overlay {
+      position: absolute;
+      inset: 0;
+      background: rgba(0,0,0,0.7);
+    }
+
+    .modal-content {
+      position: relative;
+      background: var(--warm-white);
+      padding: 2.5rem;
+      border-radius: 16px;
+      max-width: 480px;
+      text-align: center;
+      margin: 1rem;
+      max-height: 90vh;
+      overflow-y: auto;
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 1rem;
+      right: 1rem;
+      background: none;
+      border: none;
+      font-size: 1.5rem;
+      cursor: pointer;
+      color: var(--road-gray);
+      transition: color 0.2s;
+    }
+
+    .modal-close:hover {
+      color: var(--black);
+    }
+
+    .modal-icon {
+      width: 56px;
+      height: 56px;
+      background: var(--solar-orange);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 1.25rem;
+    }
+
+    .modal-icon svg {
+      width: 26px;
+      height: 26px;
+      stroke: var(--warm-white);
+    }
+
+    .modal-content h3 {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.5rem;
+      letter-spacing: 0.02em;
+      margin-bottom: 1rem;
+      color: var(--black);
+    }
+
+    .modal-content > p {
+      font-size: 0.9rem;
+      color: var(--road-gray);
+      line-height: 1.6;
+      margin-bottom: 1rem;
+    }
+
+    .modal-content a {
+      color: var(--solar-orange);
+      text-decoration: none;
+    }
+
+    .modal-content a:hover {
+      text-decoration: underline;
+    }
+
+    .modal-stats {
+      display: flex;
+      justify-content: center;
+      gap: 2rem;
+      margin: 1.5rem 0;
+      padding: 1.25rem;
+      background: var(--cream);
+      border-radius: 10px;
+    }
+
+    .modal-stat {
+      text-align: center;
+    }
+
+    .modal-stat .stat-value {
+      display: block;
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.5rem;
+      color: var(--forest);
+    }
+
+    .modal-stat .stat-desc {
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--road-gray);
+    }
+
+    .modal-cta {
+      display: inline-flex;
+      margin-top: 0.5rem;
+    }
+
+    .contact-details {
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+      margin: 1.5rem 0;
+      padding: 1.25rem;
+      background: var(--cream);
+      border-radius: 10px;
+    }
+
+    .contact-item {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.75rem;
+    }
+
+    .contact-item svg {
+      width: 20px;
+      height: 20px;
+      stroke: var(--forest);
+    }
+
+    .contact-item a {
+      font-weight: 500;
+      color: var(--black);
+    }
+
+    .contact-note {
+      font-size: 0.8rem !important;
+      font-style: italic;
+    }
+
+    .modal-form {
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+      margin-top: 1rem;
+    }
+
+    .modal-form input {
+      padding: 0.875rem 1rem;
+      border: 1px solid rgba(0,0,0,0.1);
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 0.95rem;
+      text-align: center;
+    }
+
+    .modal-note {
+      font-size: 0.75rem;
+      color: var(--road-gray);
+      margin-top: 1rem;
+    }
+
+    /* Form Field Validation */
+    .form-field-wrapper {
+      position: relative;
+    }
+
+    .field-error {
+      display: none;
+      font-size: 0.75rem;
+      color: #dc3545;
+      margin-top: 0.35rem;
+      text-align: left;
+    }
+
+    .modal-form input.invalid {
+      border-color: #dc3545;
+      background: rgba(220, 53, 69, 0.05);
+    }
+
+    /* Form Notice */
+    .form-notice {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.75rem;
+      padding: 1rem;
+      background: rgba(45,74,62,0.08);
+      border-radius: 8px;
+      margin-bottom: 1.25rem;
+      border: 1px solid rgba(45,74,62,0.15);
+    }
+
+    .form-notice svg {
+      width: 18px;
+      height: 18px;
+      stroke: var(--forest);
+      flex-shrink: 0;
+      margin-top: 0.1rem;
+    }
+
+    .form-notice span {
+      font-size: 0.85rem;
+      color: var(--forest);
+      line-height: 1.4;
+    }
+
+    /* City Dates Display */
+    .form-city-dates {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.75rem;
+      padding: 1rem;
+      background: rgba(231,97,81,0.08);
+      border-radius: 8px;
+      margin-bottom: 1.25rem;
+      border: 1px solid rgba(231,97,81,0.2);
+    }
+
+    .form-city-dates svg {
+      width: 18px;
+      height: 18px;
+      stroke: var(--solar-orange);
+      flex-shrink: 0;
+      margin-top: 0.1rem;
+    }
+
+    .form-city-dates span {
+      font-size: 0.85rem;
+      color: var(--charcoal);
+      line-height: 1.4;
+    }
+
+    .form-city-dates strong {
+      color: var(--solar-orange);
+    }
+
+    /* Mobile Sticky CTA */
+    .mobile-sticky-cta {
+      display: none;
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      z-index: 90;
+      padding: 0.75rem 1rem;
+      background: var(--solar-orange);
+    }
+
+    .mobile-cta-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      width: 100%;
+      padding: 0.875rem;
+      background: var(--warm-white);
+      color: var(--solar-orange);
+      border-radius: 8px;
+      font-weight: 600;
+      text-decoration: none;
+      font-size: 0.9rem;
+    }
+
+    .mobile-cta-btn svg {
+      width: 18px;
+      height: 18px;
+    }
+
+    /* Responsive Updates */
+    @media (max-width: 1024px) {
+      .live-impact {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 1.25rem;
+      }
+
+      .impact-stat:not(:last-child) {
+        border-right: none;
+      }
+
+      .impact-stat:nth-child(-n+3) {
+        border-bottom: 1px solid rgba(0,0,0,0.08);
+        padding-bottom: 1rem;
+      }
+
+      .hero-services-wrapper {
+        max-width: 600px;
+      }
+
+      .adventure-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .adventure-card-large {
+        grid-row: span 1;
+        grid-column: span 2;
+      }
+
+      .trust-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .services-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .services-stats {
+        gap: 2.5rem;
+      }
+
+      .blog-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .booking-container {
+        grid-template-columns: 1fr;
+        gap: 2.5rem;
+      }
+
+      .booking-trust-grid {
+        grid-template-columns: repeat(4, 1fr);
+      }
+
+      .press-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .footer-main {
+        grid-template-columns: 1fr;
+        gap: 3rem;
+      }
+
+      .footer-links {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    @media (max-width: 768px) {
+      nav {
+        padding: 0.875rem 1.5rem;
+      }
+
+      .hero {
+        padding: 3rem 1.5rem 4rem;
+      }
+
+      .hero h1 {
+        font-size: 1.6rem;
+      }
+
+      .hero-services {
+        grid-template-columns: 1fr;
+        gap: 0.75rem;
+      }
+
+      .hero-service-item {
+        padding: 0.875rem;
+      }
+
+      .live-impact {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 1rem;
+        padding: 1.25rem;
+      }
+
+      .impact-stat:nth-child(-n+3) {
+        border-bottom: none;
+      }
+
+      .impact-number {
+        font-size: 1.5rem;
+      }
+
+      .impact-city {
+        font-size: 1rem;
+      }
+
+      .urgency-banner {
+        padding: 0.75rem 1rem;
+        font-size: 0.8rem;
+        text-align: center;
+        flex-direction: column;
+        gap: 0.5rem;
+      }
+
+      .road-updates-bar {
+        flex-direction: column;
+        gap: 0.75rem;
+        padding: 0.75rem 1rem;
+      }
+
+      .updates-ticker {
+        animation: none;
+        flex-direction: column;
+        gap: 0.5rem;
+      }
+
+      .update-item {
+        white-space: normal;
+      }
+
+      .adventure-section,
+      .trust-section,
+      .services-section,
+      .cause-section,
+      .story-section,
+      .journey-section,
+      .booking-section,
+      .faq-section,
+      .vision-section,
+      .blog-section,
+      .press-section {
+        padding: 3rem 1.5rem;
+      }
+
+      .press-grid {
+        grid-template-columns: 1fr;
+        gap: 1rem;
+      }
+
+      .request-city-content {
+        flex-direction: column;
+        text-align: center;
+        gap: 1rem;
+      }
+
+      .journey-radius-note {
+        font-size: 0.8rem;
+        padding: 0.6rem 1rem;
+      }
+
+      .faq-grid {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+      }
+
+      .faq-intro {
+        position: static;
+        text-align: center;
+      }
+
+      .faq-intro .section-subtitle {
+        max-width: 100%;
+      }
+
+      .social-links {
+        flex-direction: column;
+        align-items: center;
+      }
+
+      .social-card {
+        width: 100%;
+        max-width: 280px;
+        justify-content: center;
+      }
+
+      .booking-trust-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .adventure-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .adventure-card-large {
+        grid-column: span 1;
+      }
+
+      .trust-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .services-grid {
+        grid-template-columns: 1fr;
+        gap: 1rem;
+      }
+
+      .services-bottom {
+        padding: 1.5rem;
+      }
+
+      .services-stats {
+        flex-direction: column;
+        gap: 1.25rem;
+      }
+
+      .stat-number {
+        font-size: 1.5rem;
+      }
+
+      .blog-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .footer-links {
+        grid-template-columns: 1fr;
+        text-align: center;
+      }
+
+      .footer-bottom {
+        flex-direction: column;
+        text-align: center;
+      }
+
+      .mobile-sticky-cta {
+        display: block;
+      }
+
+      footer {
+        padding-bottom: 5rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Live Road Updates Bar - Top of Page -->
+  <div class="road-updates-bar">
+    <div class="updates-label">
+      <span class="live-dot"></span>
+      Live from the Road
+    </div>
+    <div class="updates-ticker-wrap">
+      <div class="updates-ticker">
+        <div class="update-item">
+          <span class="update-icon">☀️</span>
+          <span>Cleaned 18 panels for the Martinez family in Austin today</span>
+        </div>
+        <div class="update-item">
+          <span class="update-icon">💰</span>
+          <span>$12,847 raised so far for Alzheimer's research</span>
+        </div>
+        <div class="update-item">
+          <span class="update-icon">📍</span>
+          <span>Next stop: Houston, TX (April 16)</span>
+        </div>
+        <div class="update-item">
+          <span class="update-icon">🔧</span>
+          <span>Found a bird nest under panels yesterday — cleared safely!</span>
+        </div>
+        <!-- Duplicate for seamless loop -->
+        <div class="update-item">
+          <span class="update-icon">☀️</span>
+          <span>Cleaned 18 panels for the Martinez family in Austin today</span>
+        </div>
+        <div class="update-item">
+          <span class="update-icon">💰</span>
+          <span>$12,847 raised so far for Alzheimer's research</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Urgency / Availability Banner -->
+  <div class="urgency-banner">
+    <span class="urgency-pulse"></span>
+    <span class="urgency-text">Now Booking: <strong>Austin, TX</strong> · March 16 – April 15 · <strong>7 spots remaining</strong></span>
+    <a href="#booking" class="urgency-link">Book Your Spot →</a>
+  </div>
+
+  <!-- 1. Navigation -->
+  <nav>
+    <a href="#" class="logo">
+      <div class="logo-mark">O3</div>
+      <div class="logo-text">
+        SOLAR & SERVICE
+        <span>Panels for Purpose Tour</span>
+      </div>
+    </a>
+    <ul class="nav-links">
+      <li><a href="#services">Services</a></li>
+      <li><a href="#adventure">Adventure</a></li>
+      <li><a href="#cause">The Cause</a></li>
+      <li><a href="#journey">Tour Schedule</a></li>
+      <li><a href="#faq">FAQ</a></li>
+      <li><a href="#booking" class="nav-cta">Book Now</a></li>
+    </ul>
+    <button class="mobile-menu-btn" aria-label="Menu">
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+  </nav>
+
+  <!-- Hero Section with Live Impact -->
+  <section class="hero">
+    <div class="hero-content">
+      <h1>WE'RE TRAVELING THE COUNTRY<br>CLEANING SOLAR PANELS —<br><span class="highlight">AND RAISING MONEY FOR<br>ALZHEIMER'S RESEARCH.</span></h1>
+      <p class="hero-subtitle">Professional solar panel cleaning, city by city. A portion of every job supports Alzheimer's research.</p>
+      
+      <!-- What You'll Get -->
+      <div class="hero-services-wrapper">
+        <h3 class="hero-services-title">What You'll Get</h3>
+        <div class="hero-services">
+          <div class="hero-service-item">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="3" y1="15" x2="21" y2="15"/><line x1="9" y1="3" x2="9" y2="21"/><line x1="15" y1="3" x2="15" y2="21"/></svg>
+            <div>
+              <strong>Professional Panel Cleaning</strong>
+              <span>Trade-grade equipment & industry best practices</span>
+            </div>
+          </div>
+          <div class="hero-service-item">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>
+            <div>
+              <strong>Before & After Photos</strong>
+              <span>High-resolution visual proof of our work</span>
+            </div>
+          </div>
+          <div class="hero-service-item">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+            <div>
+              <strong>Wildlife & Nesting Inspection</strong>
+              <span>Check for critters that cause damage & safety risks</span>
+            </div>
+          </div>
+          <div class="hero-service-item">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14,2 14,8 20,8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+            <div>
+              <strong>Full System Evaluation</strong>
+              <span>Tailored recommendations for peak performance</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-ctas">
+        <a href="#booking" class="btn btn-primary">
+          <span>Book Your Spot</span>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </a>
+        <a href="#journey" class="btn btn-secondary">
+          <span>See the Tour Schedule</span>
+        </a>
+      </div>
+
+      <!-- Live Impact Stats -->
+      <div class="live-impact">
+        <div class="impact-stat">
+          <div class="impact-number" id="citiesCount">4</div>
+          <div class="impact-label">Cities Visited</div>
+        </div>
+        <div class="impact-stat">
+          <div class="impact-number" id="panelsCount">2,847</div>
+          <div class="impact-label">Panels Cleaned</div>
+        </div>
+        <div class="impact-stat highlight-stat">
+          <div class="impact-number" id="raisedCount">$12,847</div>
+          <div class="impact-label">Raised for Research</div>
+        </div>
+        <div class="impact-stat">
+          <div class="impact-label">Currently In</div>
+          <div class="impact-city current">Austin, TX</div>
+        </div>
+        <div class="impact-stat">
+          <div class="impact-label">Next Stop</div>
+          <div class="impact-city">Houston, TX</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. Adventure + Proof of Work Section -->
+  <section class="adventure-section" id="adventure">
+    <div class="adventure-header">
+      <div class="section-tag">Proof of Work</div>
+      <h2 class="section-title">THIS ISN'T A MARKETING STUNT</h2>
+      <p class="section-subtitle">It's real work, real miles, and real impact. Follow along as we clean panels and cross the country.</p>
+    </div>
+
+    <div class="adventure-grid">
+      <div class="adventure-card adventure-card-large">
+        <div class="adventure-image" style="background: linear-gradient(135deg, var(--forest) 0%, var(--forest-light) 100%);">
+          <div class="image-placeholder">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>
+            <span>Van wrap photo</span>
+          </div>
+        </div>
+        <div class="adventure-caption">The O3 van, wrapped and ready for 10,000+ miles</div>
+      </div>
+
+      <div class="adventure-card">
+        <div class="adventure-image" style="background: linear-gradient(135deg, var(--solar-orange) 0%, var(--amber) 100%);">
+          <div class="image-placeholder">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>
+            <span>On-roof photo</span>
+          </div>
+        </div>
+        <div class="adventure-caption">On the roof in Phoenix — 32 panels cleaned</div>
+      </div>
+
+      <div class="adventure-card">
+        <div class="adventure-image" style="background: linear-gradient(135deg, var(--charcoal) 0%, var(--road-gray) 100%);">
+          <div class="image-placeholder">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>
+            <span>Equipment photo</span>
+          </div>
+        </div>
+        <div class="adventure-caption">Professional-grade equipment, every job</div>
+      </div>
+
+      <div class="adventure-card">
+        <div class="adventure-image" style="background: linear-gradient(135deg, #4a5c6b 0%, #6b8c9b 100%);">
+          <div class="image-placeholder">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>
+            <span>Road photo</span>
+          </div>
+        </div>
+        <div class="adventure-caption">287 miles between El Paso and Austin</div>
+      </div>
+
+      <div class="adventure-card">
+        <div class="adventure-image" style="background: linear-gradient(135deg, #5c4a3e 0%, #8a7262 100%);">
+          <div class="image-placeholder">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>
+            <span>Before/after photo</span>
+          </div>
+        </div>
+        <div class="adventure-caption">Before & after — the difference is real</div>
+      </div>
+    </div>
+
+    <!-- Social Follow Section -->
+    <div class="adventure-social">
+      <div class="social-intro">
+        <h3>FOLLOW THE JOURNEY</h3>
+        <p>Daily updates, behind-the-scenes, and real stories from the road</p>
+      </div>
+      <div class="social-links">
+        <a href="#" class="social-card">
+          <div class="social-icon instagram">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069z"/></svg>
+          </div>
+          <div class="social-info">
+            <span class="social-handle">@o3solar</span>
+            <span class="social-desc">Daily photos & stories</span>
+          </div>
+        </a>
+        <a href="#" class="social-card">
+          <div class="social-icon tiktok">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/></svg>
+          </div>
+          <div class="social-info">
+            <span class="social-handle">@o3solar</span>
+            <span class="social-desc">Quick clips & timelapses</span>
+          </div>
+        </a>
+        <a href="#" class="social-card">
+          <div class="social-icon youtube">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M19.615 3.184c-3.604-.246-11.631-.245-15.23 0-3.897.266-4.356 2.62-4.385 8.816.029 6.185.484 8.549 4.385 8.816 3.6.245 11.626.246 15.23 0 3.897-.266 4.356-2.62 4.385-8.816-.029-6.185-.484-8.549-4.385-8.816zm-10.615 12.816v-8l8 3.993-8 4.007z"/></svg>
+          </div>
+          <div class="social-info">
+            <span class="social-handle">O3 Solar</span>
+            <span class="social-desc">Full vlogs & deep dives</span>
+          </div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. Trust Section -->
+  <section class="trust-section" id="trust">
+    <div class="section-header">
+      <div class="section-tag">Why Choose Us</div>
+      <h2 class="section-title">PROFESSIONAL SERVICE,<br>HONEST APPROACH</h2>
+    </div>
+    
+    <div class="trust-grid">
+      <div class="trust-item">
+        <div class="trust-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+            <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/>
+          </svg>
+        </div>
+        <h3 class="trust-title">Professional Equipment</h3>
+        <p class="trust-description">Trade-grade tools and proven cleaning methods. No shortcuts, no damage to your system.</p>
+      </div>
+      
+      <div class="trust-item">
+        <div class="trust-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+            <line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/>
+          </svg>
+        </div>
+        <h3 class="trust-title">Upfront Pricing</h3>
+        <p class="trust-description">The quote I give is the price you pay. No hidden fees, no upsells, no surprises.</p>
+      </div>
+      
+      <div class="trust-item">
+        <div class="trust-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+            <rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/>
+          </svg>
+        </div>
+        <h3 class="trust-title">Easy Self-Booking</h3>
+        <p class="trust-description">Pick your dates, get confirmation within 24 hours. Simple scheduling, no phone tag.</p>
+      </div>
+      
+      <div class="trust-item">
+        <div class="trust-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+            <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
+          </svg>
+        </div>
+        <h3 class="trust-title">Real Communication</h3>
+        <p class="trust-description">Direct contact with me — the person doing the work. Questions answered, updates provided.</p>
+      </div>
+    </div>
+
+    <div class="trust-badges">
+      <div class="badge">Fully Insured</div>
+      <div class="badge">All Major Brands</div>
+      <div class="badge">Warranty Safe</div>
+    </div>
+  </section>
+
+  <!-- 6. Services Section -->
+  <section class="services-section" id="services">
+    <div class="services-container">
+      <div class="section-header">
+        <div class="section-tag">What We Do</div>
+        <h2 class="section-title">PROFESSIONAL SOLAR PANEL CLEANING</h2>
+        <p class="section-subtitle">Your panels work hard. Let's make sure they're performing at their best.</p>
+      </div>
+      
+      <div class="services-grid">
+        <div class="service-card">
+          <div class="service-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+              <rect x="3" y="3" width="18" height="18" rx="2"/>
+              <line x1="3" y1="9" x2="21" y2="9"/>
+              <line x1="9" y1="3" x2="9" y2="21"/>
+            </svg>
+          </div>
+          <h3>Complete Panel Cleaning</h3>
+          <p>Trade-grade equipment removes dust, pollen, bird droppings, and environmental buildup that blocks sunlight from your cells.</p>
+        </div>
+        
+        <div class="service-card">
+          <div class="service-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+              <rect x="3" y="3" width="18" height="18" rx="2"/>
+              <circle cx="8.5" cy="8.5" r="1.5"/>
+              <path d="M21 15l-5-5L5 21"/>
+            </svg>
+          </div>
+          <h3>Before & After Photos</h3>
+          <p>High-resolution documentation so you can see exactly what was cleaned and the difference it makes.</p>
+        </div>
+        
+        <div class="service-card">
+          <div class="service-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+            </svg>
+          </div>
+          <h3>System Inspection</h3>
+          <p>Visual check for damage, hot spots, wildlife nesting, and anything that could affect your system's performance.</p>
+        </div>
+        
+        <div class="service-card">
+          <div class="service-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+              <polyline points="14,2 14,8 20,8"/>
+              <line x1="16" y1="13" x2="8" y2="13"/>
+              <line x1="16" y1="17" x2="8" y2="17"/>
+            </svg>
+          </div>
+          <h3>Detailed Report</h3>
+          <p>Tailored recommendations for your specific system, plus guidance on optimal cleaning frequency.</p>
+        </div>
+      </div>
+
+      <div class="services-bottom">
+        <div class="services-stats">
+          <div class="stat-item">
+            <span class="stat-number">11–25%</span>
+            <span class="stat-label">Typical efficiency improvement</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-number">1–2 hrs</span>
+            <span class="stat-label">Average service time</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-number">100%</span>
+            <span class="stat-label">Warranty safe methods</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. The Cause Section -->
+  <section class="cause-section" id="cause">
+    <div class="cause-container">
+      <div class="cause-content">
+        <div class="section-tag">The Bigger Mission</div>
+        <h2 class="section-title">MORE THAN JUST<br>A CLEANING SERVICE</h2>
+        
+        <p>While I'm delivering quality work across the country, I'm also raising money for something deeply personal: <strong>Alzheimer's research</strong>.</p>
+        
+        <p><strong>Why Alzheimer's?</strong> 6.7 million Americans currently live with Alzheimer's disease. It's the 7th leading cause of death in the United States, and there's still no cure. Research funding is critical.</p>
+        
+        <p><strong>Why it's personal:</strong> My dad was recently diagnosed with early-onset Alzheimer's. This tour is my way of doing something meaningful about it.</p>
+        
+        <p>A portion of every job goes directly to the <a href="https://www.alz.org/" target="_blank" rel="noopener" class="cause-link">Alzheimer's Association</a>. You get clean panels. Researchers get funding. It's built into how I operate — not an afterthought.</p>
+        
+        <div class="cause-transparency">
+          <div class="transparency-item">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+            <span>Donations verified by Alzheimer's Association</span>
+          </div>
+          <div class="transparency-item">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22,4 12,14.01 9,11.01"/></svg>
+            <span>Monthly donation reports published</span>
+          </div>
+          <div class="transparency-item">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+            <span>100% of donations go to research</span>
+          </div>
+        </div>
+        
+        <a href="https://www.alz.org/" target="_blank" rel="noopener" class="btn btn-outline-dark">
+          <span>Learn About the Cause</span>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15,3 21,3 21,9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+        </a>
+      </div>
+      
+      <div class="cause-thermometer">
+        <div class="thermometer-container">
+          <div class="thermometer-title">ALZHEIMER'S RESEARCH FUND</div>
+          <div class="thermometer-subtitle">The Panels for Purpose Tour</div>
+          
+          <div class="thermometer">
+            <div class="thermometer-tube">
+              <div class="thermometer-fill" id="thermometerFill"></div>
+            </div>
+            <div class="thermometer-bulb"></div>
+            <div class="thermometer-goal">$50,000</div>
+          </div>
+          
+          <div class="thermometer-current" id="currentAmount">$0</div>
+          <div class="thermometer-of-goal">raised of $50,000 goal</div>
+          <div class="thermometer-percent" id="percentComplete">0% Complete</div>
+          
+          <div class="donation-trust">
+            <svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+            <a href="https://www.alz.org/" target="_blank" rel="noopener">Verified by Alzheimer's Association</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 8. Story Section -->
+  <section class="story-section" id="story">
+    <div class="story-content">
+      <div class="story-image">
+        <div class="story-image-placeholder">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1">
+            <rect x="3" y="3" width="18" height="18" rx="2"/>
+            <circle cx="8.5" cy="8.5" r="1.5"/>
+            <path d="M21 15l-5-5L5 21"/>
+          </svg>
+          <span>Founder photo</span>
+        </div>
+      </div>
+      
+      <div class="story-text">
+        <div class="section-tag">The Real Story</div>
+        <h2 class="section-title">WHY I HIT THE ROAD</h2>
+        
+        <p>I'm 32, and I hit what you might call a quarter-life crisis. I needed adventure. I needed purpose. I needed to build something that actually meant something.</p>
+        
+        <p>Then my dad was diagnosed with early-onset Alzheimer's. It came out of nowhere — the kind of news that makes you rethink everything.</p>
+        
+        <p>So I wrapped my work van, loaded up my equipment, and set out on a cross-country tour — cleaning panels in every city I reach, meeting customers face-to-face, and raising money for Alzheimer's research along the way.</p>
+        
+        <p>Every city teaches me something new. Every customer conversation makes me better at this work. And every job puts us closer to the $50,000 goal.</p>
+        
+        <div class="story-quote">"This isn't a gimmick. I care about doing the job right, earning your trust, and making every job count for something bigger."</div>
+        
+        <a href="#journey" class="btn btn-primary">
+          <span>See Where I'm Headed</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 9. Journey / Tour Schedule Section -->
+  <section class="journey-section" id="journey">
+    <div class="journey-header">
+      <div class="section-tag">The Panels for Purpose Tour</div>
+      <h2 class="section-title">TOUR SCHEDULE</h2>
+      <p class="section-subtitle">I stay in each city for about a month. Find your city and book before spots fill up.</p>
+      <p class="journey-radius-note">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="10" r="3"/><path d="M12 21.7C17.3 17 20 13 20 10a8 8 0 1 0-16 0c0 3 2.7 7 8 11.7z"/></svg>
+        We service within a <strong>30-mile radius</strong> of each city center
+      </p>
+    </div>
+    
+    <div class="journey-cities">
+      <div class="city-card completed">
+        <div class="city-status">✓ Completed</div>
+        <h3 class="city-name">Phoenix, AZ</h3>
+        <p class="city-dates">Jan 5 – Feb 2</p>
+        <div class="city-stats">32 jobs · $4,200 raised</div>
+      </div>
+      
+      <div class="city-card completed">
+        <div class="city-status">✓ Completed</div>
+        <h3 class="city-name">Tucson, AZ</h3>
+        <p class="city-dates">Feb 3 – Feb 20</p>
+        <div class="city-stats">18 jobs · $2,100 raised</div>
+      </div>
+      
+      <div class="city-card completed">
+        <div class="city-status">✓ Completed</div>
+        <h3 class="city-name">El Paso, TX</h3>
+        <p class="city-dates">Feb 21 – Mar 15</p>
+        <div class="city-stats">24 jobs · $3,100 raised</div>
+      </div>
+      
+      <div class="city-card current">
+        <div class="city-status">● Current Location</div>
+        <h3 class="city-name">Austin, TX</h3>
+        <p class="city-dates">Mar 16 – Apr 15</p>
+        <div class="city-spots">7 spots remaining</div>
+        <a href="#booking" class="btn btn-primary btn-small book-city-btn" data-city="Austin, TX" data-start="2025-03-16" data-end="2025-04-15">Book Austin</a>
+      </div>
+      
+      <div class="city-card upcoming">
+        <div class="city-status">Up Next</div>
+        <h3 class="city-name">Houston, TX</h3>
+        <p class="city-dates">Apr 16 – May 15</p>
+        <a href="#booking" class="btn btn-secondary btn-small book-city-btn" data-city="Houston, TX" data-start="2025-04-16" data-end="2025-05-15">Book Ahead</a>
+      </div>
+      
+      <div class="city-card upcoming">
+        <div class="city-status">Coming Soon</div>
+        <h3 class="city-name">New Orleans, LA</h3>
+        <p class="city-dates">May 16 – Jun 15</p>
+        <a href="#booking" class="btn btn-secondary btn-small book-city-btn" data-city="New Orleans, LA" data-start="2025-05-16" data-end="2025-06-15">Book Ahead</a>
+      </div>
+      
+      <div class="city-card upcoming">
+        <div class="city-status">Coming Soon</div>
+        <h3 class="city-name">Atlanta, GA</h3>
+        <p class="city-dates">Jun 16 – Jul 15</p>
+        <a href="#booking" class="btn btn-secondary btn-small book-city-btn" data-city="Atlanta, GA" data-start="2025-06-16" data-end="2025-07-15">Book Ahead</a>
+      </div>
+      
+      <div class="city-card upcoming">
+        <div class="city-status">Coming Soon</div>
+        <h3 class="city-name">Miami, FL</h3>
+        <p class="city-dates">Jul 16 – Aug 15</p>
+        <a href="#booking" class="btn btn-secondary btn-small book-city-btn" data-city="Miami, FL" data-start="2025-07-16" data-end="2025-08-15">Book Ahead</a>
+      </div>
+    </div>
+
+    <!-- Request Your City -->
+    <div class="request-city-section">
+      <div class="request-city-content">
+        <div class="request-city-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+            <circle cx="12" cy="10" r="3"/>
+            <path d="M12 21.7C17.3 17 20 13 20 10a8 8 0 1 0-16 0c0 3 2.7 7 8 11.7z"/>
+          </svg>
+        </div>
+        <div class="request-city-text">
+          <h3>Don't see your city?</h3>
+          <p>Get enough people interested and we'll add your city to the tour schedule. Request your city and we'll let you know when we're planning to visit.</p>
+        </div>
+        <button class="btn btn-outline" id="requestCityBtn">Request Your City</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 10. Booking Section -->
+  <section class="booking-section" id="booking">
+    <div class="booking-container">
+      <div class="booking-info">
+        <div class="section-tag">Book Your Service</div>
+        <h2 class="section-title">RESERVE YOUR SPOT</h2>
+        <p>Submit your details and preferred dates — I'll confirm availability within 24 hours.</p>
+        
+        <div class="booking-trust-grid">
+          <div class="booking-trust-item">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>
+            <div>
+              <strong>Pro Equipment</strong>
+              <span>Trade-grade tools, proven methods</span>
+            </div>
+          </div>
+          <div class="booking-trust-item">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+            <div>
+              <strong>Upfront Pricing</strong>
+              <span>No hidden fees or surprises</span>
+            </div>
+          </div>
+          <div class="booking-trust-item">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22,4 12,14.01 9,11.01"/></svg>
+            <div>
+              <strong>24hr Confirmation</strong>
+              <span>Quick response, guaranteed</span>
+            </div>
+          </div>
+          <div class="booking-trust-item">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+            <div>
+              <strong>Gives Back</strong>
+              <span>Portion supports Alzheimer's research</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      
+      <div class="booking-form-wrapper">
+        <form class="booking-form" id="bookingForm">
+          <h3 class="form-title">Request a Booking</h3>
+          <p class="form-subtitle">I'll confirm your spot within 24 hours</p>
+          
+          <div class="form-notice">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg>
+            <span>You are not required to be home during this visit — we only need access to your roof.</span>
+          </div>
+          
+          <!-- City Selection with Dates -->
+          <div class="form-group">
+            <label>Select Your City <span class="required">*</span></label>
+            <select name="city" id="citySelect" required>
+              <option value="">Choose a city...</option>
+              <option value="austin" data-start="2025-03-16" data-end="2025-04-15">Austin, TX (Mar 16 – Apr 15)</option>
+              <option value="houston" data-start="2025-04-16" data-end="2025-05-15">Houston, TX (Apr 16 – May 15)</option>
+              <option value="new-orleans" data-start="2025-05-16" data-end="2025-06-15">New Orleans, LA (May 16 – Jun 15)</option>
+              <option value="atlanta" data-start="2025-06-16" data-end="2025-07-15">Atlanta, GA (Jun 16 – Jul 15)</option>
+              <option value="miami" data-start="2025-07-16" data-end="2025-08-15">Miami, FL (Jul 16 – Aug 15)</option>
+              <option value="request">🗺️ My city isn't listed — request it!</option>
+            </select>
+            <p class="form-hint-small">We service within a 30-mile radius of each city center.</p>
+          </div>
+
+          <div class="form-city-dates" id="cityDatesDisplay" style="display: none;">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+            <span>I'll be in <strong id="selectedCityName"></strong> from <strong id="selectedDateRange"></strong>. Please select a date within this window.</span>
+          </div>
+          
+          <div class="form-row">
+            <div class="form-group">
+              <label>First Name <span class="required">*</span></label>
+              <input type="text" name="firstName" required>
+            </div>
+            <div class="form-group">
+              <label>Last Name <span class="required">*</span></label>
+              <input type="text" name="lastName" required>
+            </div>
+          </div>
+          
+          <div class="form-row">
+            <div class="form-group">
+              <label>Email <span class="required">*</span></label>
+              <input type="email" name="email" required>
+            </div>
+            <div class="form-group">
+              <label>Phone <span class="required">*</span></label>
+              <input type="tel" name="phone" required>
+            </div>
+          </div>
+          
+          <div class="form-group">
+            <label>Street Address <span class="required">*</span></label>
+            <input type="text" name="street" placeholder="123 Main Street" required>
+          </div>
+          
+          <div class="form-row form-row-address">
+            <div class="form-group form-group-city">
+              <label>City <span class="required">*</span></label>
+              <input type="text" name="city" placeholder="Austin" required>
+            </div>
+            <div class="form-group form-group-state">
+              <label>State <span class="required">*</span></label>
+              <select name="state" required>
+                <option value="">State</option>
+                <option value="AL">AL</option>
+                <option value="AK">AK</option>
+                <option value="AZ">AZ</option>
+                <option value="AR">AR</option>
+                <option value="CA">CA</option>
+                <option value="CO">CO</option>
+                <option value="CT">CT</option>
+                <option value="DE">DE</option>
+                <option value="FL">FL</option>
+                <option value="GA">GA</option>
+                <option value="HI">HI</option>
+                <option value="ID">ID</option>
+                <option value="IL">IL</option>
+                <option value="IN">IN</option>
+                <option value="IA">IA</option>
+                <option value="KS">KS</option>
+                <option value="KY">KY</option>
+                <option value="LA">LA</option>
+                <option value="ME">ME</option>
+                <option value="MD">MD</option>
+                <option value="MA">MA</option>
+                <option value="MI">MI</option>
+                <option value="MN">MN</option>
+                <option value="MS">MS</option>
+                <option value="MO">MO</option>
+                <option value="MT">MT</option>
+                <option value="NE">NE</option>
+                <option value="NV">NV</option>
+                <option value="NH">NH</option>
+                <option value="NJ">NJ</option>
+                <option value="NM">NM</option>
+                <option value="NY">NY</option>
+                <option value="NC">NC</option>
+                <option value="ND">ND</option>
+                <option value="OH">OH</option>
+                <option value="OK">OK</option>
+                <option value="OR">OR</option>
+                <option value="PA">PA</option>
+                <option value="RI">RI</option>
+                <option value="SC">SC</option>
+                <option value="SD">SD</option>
+                <option value="TN">TN</option>
+                <option value="TX">TX</option>
+                <option value="UT">UT</option>
+                <option value="VT">VT</option>
+                <option value="VA">VA</option>
+                <option value="WA">WA</option>
+                <option value="WV">WV</option>
+                <option value="WI">WI</option>
+                <option value="WY">WY</option>
+              </select>
+            </div>
+            <div class="form-group form-group-zip">
+              <label>ZIP <span class="required">*</span></label>
+              <input type="text" name="zip" placeholder="78701" pattern="[0-9]{5}" maxlength="5" required>
+            </div>
+          </div>
+          
+          <div class="form-row">
+            <div class="form-group">
+              <label>Number of Panels <span class="required">*</span></label>
+              <select name="panelCount" required>
+                <option value="">Select...</option>
+                <option value="1-10">1-10 panels</option>
+                <option value="11-20">11-20 panels</option>
+                <option value="21-30">21-30 panels</option>
+                <option value="31-40">31-40 panels</option>
+                <option value="41+">41+ panels</option>
+                <option value="not-sure">Not sure</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>Preferred Time <span class="required">*</span></label>
+              <select name="timeWindow" required>
+                <option value="">Select...</option>
+                <option value="morning">Morning (8am–12pm)</option>
+                <option value="afternoon">Afternoon (1pm–5pm)</option>
+              </select>
+            </div>
+          </div>
+          
+          <div class="form-group">
+            <label>Preferred Date <span class="required">*</span></label>
+            <input type="date" name="preferredDate" id="preferredDate" required disabled>
+            <p class="form-hint" id="dateHint">Please select a city first to see available dates.</p>
+          </div>
+          
+          <div class="form-group">
+            <label>Notes <span class="optional">(optional)</span></label>
+            <textarea name="notes" rows="2" placeholder="Gate codes, access instructions, questions..."></textarea>
+          </div>
+          
+          <div class="form-submit">
+            <button type="submit" class="btn btn-primary">
+              <span>Submit Booking Request</span>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            </button>
+          </div>
+          
+          <p class="form-donation-note">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+            A portion of every booking supports Alzheimer's research
+          </p>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- Press & Media Section -->
+  <section class="press-section" id="press">
+    <div class="press-container">
+      <div class="section-header">
+        <div class="section-tag">In The News</div>
+        <h2 class="section-title">WHAT PEOPLE ARE SAYING</h2>
+        <p class="section-subtitle">Local news and media outlets are following the Panels for Purpose Tour</p>
+      </div>
+
+      <div class="press-grid">
+        <div class="press-card">
+          <div class="press-logo">
+            <span class="press-outlet">KXAN Austin</span>
+          </div>
+          <p class="press-quote">"A unique cross-country mission combines solar panel cleaning with Alzheimer's awareness — and Austin is his latest stop."</p>
+          <span class="press-date">March 2025</span>
+        </div>
+
+        <div class="press-card">
+          <div class="press-logo">
+            <span class="press-outlet">Phoenix New Times</span>
+          </div>
+          <p class="press-quote">"This isn't your typical cleaning service. One man is driving across America, cleaning solar panels and raising money for Alzheimer's research."</p>
+          <span class="press-date">January 2025</span>
+        </div>
+
+        <div class="press-card">
+          <div class="press-logo">
+            <span class="press-outlet">El Paso Times</span>
+          </div>
+          <p class="press-quote">"Local homeowners are buzzing about a traveling solar panel cleaner who's donating a portion of his earnings to fight Alzheimer's."</p>
+          <span class="press-date">February 2025</span>
+        </div>
+
+        <div class="press-card featured">
+          <div class="press-logo">
+            <span class="press-outlet">Solar Power World</span>
+          </div>
+          <p class="press-quote">"The Panels for Purpose Tour is redefining what it means to be a service business with a mission."</p>
+          <span class="press-date">March 2025</span>
+        </div>
+      </div>
+
+      <div class="press-cta">
+        <p>Are you a journalist or media outlet? We'd love to share our story.</p>
+        <button class="btn btn-outline contact-popup-trigger" data-subject="Press & Media">Press Inquiries</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 11. FAQ Section -->
+  <section class="faq-section" id="faq">
+    <div class="faq-grid">
+      <div class="faq-intro">
+        <div class="section-tag">Common Questions</div>
+        <h2 class="section-title">QUESTIONS?<br>I'VE GOT ANSWERS.</h2>
+        <p class="section-subtitle">If you don't see your question here, just reach out. I respond personally to every message.</p>
+      </div>
+      
+      <div class="faq-list">
+        <div class="faq-item">
+          <button class="faq-question">
+            Do solar panels really need to be cleaned?
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+          </button>
+          <div class="faq-answer">
+            <div class="faq-answer-content">
+              Yes — and the difference is measurable. Dust, pollen, bird droppings, and other buildup block sunlight from reaching your cells. Customers typically see an 11–25% improvement in production after their first cleaning. Most installers don't mention this because they want to sell the "set it and forget it" dream, but your system needs regular maintenance just like your car.
+            </div>
+          </div>
+        </div>
+        
+        <div class="faq-item">
+          <button class="faq-question">
+            How much does a cleaning cost?
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+          </button>
+          <div class="faq-answer">
+            <div class="faq-answer-content">
+              Pricing depends on the number of panels and roof accessibility. Most residential jobs run between $150–$350. I'll give you an exact quote after you submit your booking request — no surprises, no hidden fees. What I quote is what you pay. The investment typically pays for itself within a few months through improved energy production.
+            </div>
+          </div>
+        </div>
+        
+        <div class="faq-item">
+          <button class="faq-question">
+            How does the donation to Alzheimer's research work?
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+          </button>
+          <div class="faq-answer">
+            <div class="faq-answer-content">
+              A portion of every job goes directly to the <a href="https://www.alz.org/" target="_blank" rel="noopener" class="faq-link">Alzheimer's Association</a>. The donation is built into the service price — you don't pay extra. All donations are verified monthly and tracked on our public thermometer. This cause is personal to me, and I want to be completely transparent about where the money goes.
+            </div>
+          </div>
+        </div>
+        
+        <div class="faq-item">
+          <button class="faq-question">
+            What about future cleanings? How often should I clean?
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+          </button>
+          <div class="faq-answer">
+            <div class="faq-answer-content">
+              Most systems benefit from cleaning 1–2 times per year depending on your local environment (dusty areas, lots of trees, or bird activity may need more frequent attention). After your service, I'll give you tailored recommendations. For future cleanings, I'll connect you with vetted local partners I've trained during my tour — so you'll always have a trusted professional in your area.
+            </div>
+          </div>
+        </div>
+        
+        <div class="faq-item">
+          <button class="faq-question">
+            How long will you be in my city?
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+          </button>
+          <div class="faq-answer">
+            <div class="faq-answer-content">
+              I typically stay in each city for about a month. This gives me time to complete all booked jobs, meet customers properly, and actually experience the area. Check the tour schedule to see where I am and where I'm headed next — and book early, because spots do fill up.
+            </div>
+          </div>
+        </div>
+        
+        <div class="faq-item">
+          <button class="faq-question">
+            Do I need to be home during the cleaning?
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+          </button>
+          <div class="faq-answer">
+            <div class="faq-answer-content">
+              Not necessarily. As long as I can safely access your roof and panels, I can complete the job. I'll send you high-resolution before/after photos and a full report when I'm done. If you want to be there to chat or ask questions, I'm always happy to connect in person — I genuinely enjoy meeting customers.
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 12. Blog Section (Tips & Stories) -->
+  <section class="blog-section" id="blog">
+    <div class="section-header">
+      <div class="section-tag">Learn More</div>
+      <h2 class="section-title">TIPS & STORIES</h2>
+    </div>
+    
+    <div class="blog-grid">
+      <a href="#" class="blog-card">
+        <div class="blog-image" style="background: linear-gradient(135deg, var(--forest) 0%, var(--forest-light) 100%);">
+          <span class="blog-category">Solar Care</span>
+        </div>
+        <div class="blog-content">
+          <h3>How Often Should You Clean Your Solar Panels?</h3>
+          <p>The real answer depends on where you live. Here's a practical guide based on hundreds of cleanings.</p>
+          <span class="blog-link">Read More →</span>
+        </div>
+      </a>
+      
+      <a href="#" class="blog-card">
+        <div class="blog-image" style="background: linear-gradient(135deg, var(--charcoal) 0%, var(--road-gray) 100%);">
+          <span class="blog-category">Road Stories</span>
+        </div>
+        <div class="blog-content">
+          <h3>El Paso: What 24 Jobs Taught Me About Customer Service</h3>
+          <p>Three weeks in West Texas and some unexpected lessons about what people actually want.</p>
+          <span class="blog-link">Read More →</span>
+        </div>
+      </a>
+      
+      <a href="#" class="blog-card">
+        <div class="blog-image" style="background: linear-gradient(135deg, #6b4c7a 0%, #8b6c9b 100%);">
+          <span class="blog-category">Alzheimer's Awareness</span>
+        </div>
+        <div class="blog-content">
+          <h3>5 Things I Wish I Knew About Early-Onset Alzheimer's</h3>
+          <p>When my dad was diagnosed, I didn't know where to start. Here's what I've learned.</p>
+          <span class="blog-link">Read More →</span>
+        </div>
+      </a>
+    </div>
+    
+    <div class="blog-cta">
+      <button class="btn btn-outline" id="blogComingSoonBtn">View All Posts</button>
+    </div>
+  </section>
+
+  <!-- 13. Vision Section -->
+  <section class="vision-section" id="vision">
+    <div class="vision-content">
+      <div class="section-tag">The Bigger Picture</div>
+      <h2 class="section-title">BUILDING SOMETHING BIGGER</h2>
+      <p>The Panels for Purpose Tour is just the beginning. The long-term goal? A nationwide network of high-quality service companies where every job gives back.</p>
+      <p>Imagine booking solar panel cleaning anywhere in the country — and knowing that a portion of every service supports causes that matter. Honest pricing. Real accountability. Quality you can trust.</p>
+      <p>That's what we're building. One city at a time.</p>
+      <div class="vision-links">
+        <a href="#" class="contact-popup-trigger" data-subject="Press & Media">Press & Media</a>
+        <a href="#" class="contact-popup-trigger" data-subject="Partnership">Partner With Us</a>
+        <a href="#" class="contact-popup-trigger" data-subject="Investment">Investment Inquiries</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 14. CTA Section -->
+  <section class="cta-section">
+    <h2 class="section-title">READY TO GET YOUR PANELS PERFORMING —<br>AND SUPPORT A GOOD CAUSE?</h2>
+    <p class="cta-subtitle">Every booking helps us reach our $50,000 goal for Alzheimer's research.</p>
+    <div class="cta-buttons">
+      <a href="#booking" class="btn btn-white">
+        <span>Book Now</span>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+      </a>
+      <button class="btn btn-outline-white" id="missionPopupBtn">
+        <span>Learn About the Mission</span>
+      </button>
+    </div>
+  </section>
+
+  <!-- 15. Footer -->
+  <footer>
+    <div class="footer-main">
+      <div class="footer-brand">
+        <a href="#" class="logo">
+          <div class="logo-mark">O3</div>
+          <div class="logo-text">
+            SOLAR & SERVICE
+            <span>Panels for Purpose Tour</span>
+          </div>
+        </a>
+        <p>Professional solar panel cleaning, traveling across America — raising $50,000 for Alzheimer's research, one job at a time.</p>
+        <div class="footer-social">
+          <a href="#" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069z"/></svg></a>
+          <a href="#" aria-label="TikTok"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/></svg></a>
+          <a href="#" aria-label="YouTube"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M19.615 3.184c-3.604-.246-11.631-.245-15.23 0-3.897.266-4.356 2.62-4.385 8.816.029 6.185.484 8.549 4.385 8.816 3.6.245 11.626.246 15.23 0 3.897-.266 4.356-2.62 4.385-8.816-.029-6.185-.484-8.549-4.385-8.816zm-10.615 12.816v-8l8 3.993-8 4.007z"/></svg></a>
+        </div>
+      </div>
+      
+      <div class="footer-links">
+        <div class="footer-column">
+          <h4>Quick Links</h4>
+          <ul>
+            <li><a href="#services">Services</a></li>
+            <li><a href="#adventure">Adventure</a></li>
+            <li><a href="#cause">The Cause</a></li>
+            <li><a href="#journey">Tour Schedule</a></li>
+            <li><a href="#faq">FAQ</a></li>
+          </ul>
+        </div>
+        <div class="footer-column">
+          <h4>The Tour</h4>
+          <ul>
+            <li><a href="#journey">Current Location</a></li>
+            <li><a href="#journey">Upcoming Cities</a></li>
+            <li><a href="#booking">Book Now</a></li>
+          </ul>
+        </div>
+        <div class="footer-column">
+          <h4>Contact</h4>
+          <ul>
+            <li><a href="/cdn-cgi/l/email-protection#f59d9099999ab59ac6869a999487db969a98"><span class="__cf_email__" data-cfemail="caa2afa6a6a58aa5f9b9a5a6abb8e4a9a5a7">[email&#160;protected]</span></a></li>
+            <li><a href="#">Press Inquiries</a></li>
+            <li><a href="#">Partner With Us</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    
+    <div class="footer-bottom">
+      <p>© 2025 O3 Solar & Service. All rights reserved.</p>
+      <div class="footer-charity">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        <span>Proud supporter of <a href="https://www.alz.org/" target="_blank" rel="noopener">Alzheimer's Association</a></span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- 16. Exit-Intent Popup -->
+  <div class="exit-popup" id="exitPopup">
+    <div class="exit-overlay"></div>
+    <div class="exit-content">
+      <button class="exit-close" id="exitClose">&times;</button>
+      <div class="exit-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+          <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
+          <circle cx="12" cy="10" r="3"/>
+        </svg>
+      </div>
+      <h3>Want to know when we're coming to your city?</h3>
+      <p>Get notified when we announce new tour stops, plus solar care tips and updates from the road.</p>
+      <form class="exit-form" id="exitForm">
+        <input type="email" name="email" placeholder="Enter your email" required>
+        <select name="city">
+          <option value="">What city are you in?</option>
+          <option value="austin">Austin, TX</option>
+          <option value="houston">Houston, TX</option>
+          <option value="new-orleans">New Orleans, LA</option>
+          <option value="atlanta">Atlanta, GA</option>
+          <option value="miami">Miami, FL</option>
+          <option value="other">Other / Not Listed</option>
+        </select>
+        <button type="submit" class="btn btn-primary btn-full">Join the List</button>
+      </form>
+      <p class="exit-note">No spam, ever. Just relevant updates.</p>
+    </div>
+  </div>
+
+  <!-- Mission Popup -->
+  <div class="modal-popup" id="missionPopup">
+    <div class="modal-overlay"></div>
+    <div class="modal-content">
+      <button class="modal-close">&times;</button>
+      <div class="modal-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+          <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
+        </svg>
+      </div>
+      <h3>The Mission Behind the Tour</h3>
+      <p><strong>6.7 million Americans</strong> currently live with Alzheimer's disease. It's the 7th leading cause of death in the United States, and there's still no cure.</p>
+      <p>My dad was recently diagnosed with early-onset Alzheimer's. This tour is my way of doing something meaningful about it.</p>
+      <p>A portion of <strong>every single job</strong> goes directly to the <a href="https://www.alz.org/" target="_blank" rel="noopener">Alzheimer's Association</a>. You get clean panels. Researchers get funding.</p>
+      <div class="modal-stats">
+        <div class="modal-stat">
+          <span class="stat-value">$12,847</span>
+          <span class="stat-desc">Raised so far</span>
+        </div>
+        <div class="modal-stat">
+          <span class="stat-value">$50,000</span>
+          <span class="stat-desc">Goal</span>
+        </div>
+      </div>
+      <a href="#booking" class="btn btn-primary modal-cta">Book & Support the Cause</a>
+    </div>
+  </div>
+
+  <!-- Contact Popup -->
+  <div class="modal-popup" id="contactPopup">
+    <div class="modal-overlay"></div>
+    <div class="modal-content">
+      <button class="modal-close">&times;</button>
+      <div class="modal-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+          <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/>
+          <polyline points="22,6 12,13 2,6"/>
+        </svg>
+      </div>
+      <h3 id="contactPopupTitle">Get in Touch</h3>
+      <p>I'd love to hear from you. Drop me a line and I'll get back to you as soon as I can.</p>
+      <div class="contact-details">
+        <div class="contact-item">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+          <a href="/cdn-cgi/l/email-protection#3d55585151527d520e4e52515c4f135e5250"><span class="__cf_email__" data-cfemail="731b161f1f1c331c40001c1f12015d101c1e">[email&#160;protected]</span></a>
+        </div>
+        <div class="contact-item">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069z"/></svg>
+          <a href="#">@o3solar</a>
+        </div>
+      </div>
+      <p class="contact-note">For press inquiries, partnerships, or investment opportunities — please include details about your organization and I'll respond within 48 hours.</p>
+    </div>
+  </div>
+
+  <!-- Coming Soon Popup -->
+  <div class="modal-popup" id="comingSoonPopup">
+    <div class="modal-overlay"></div>
+    <div class="modal-content">
+      <button class="modal-close">&times;</button>
+      <div class="modal-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+          <circle cx="12" cy="12" r="10"/>
+          <polyline points="12,6 12,12 16,14"/>
+        </svg>
+      </div>
+      <h3>Blog Coming Soon</h3>
+      <p>I'm working on documenting more of the journey — cleaning tips, road stories, and lessons learned along the way.</p>
+      <p>Want to be notified when new posts go live?</p>
+      <form class="modal-form" id="blogNotifyForm">
+        <input type="email" placeholder="Enter your email" required>
+        <button type="submit" class="btn btn-primary">Notify Me</button>
+      </form>
+      <p class="modal-note">No spam. Just updates when new content drops.</p>
+    </div>
+  </div>
+
+  <!-- Request Your City Popup -->
+  <div class="modal-popup" id="requestCityPopup">
+    <div class="modal-overlay"></div>
+    <div class="modal-content">
+      <button class="modal-close">&times;</button>
+      <div class="modal-icon" style="background: var(--forest);">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+          <circle cx="12" cy="10" r="3"/>
+          <path d="M12 21.7C17.3 17 20 13 20 10a8 8 0 1 0-16 0c0 3 2.7 7 8 11.7z"/>
+        </svg>
+      </div>
+      <h3>Request Your City</h3>
+      <p>Don't see your city on our tour schedule? Let us know where you are! Get enough people interested and we'll add your city to the route.</p>
+      <form class="modal-form" id="requestCityForm">
+        <div class="form-field-wrapper">
+          <input type="text" name="city" id="requestCityInput" placeholder="City, State (e.g., Denver, CO)" required pattern="^[A-Za-z\s]+,\s*[A-Za-z\s]+$">
+          <span class="field-error" id="cityError">Please enter a valid city and state (e.g., Denver, CO)</span>
+        </div>
+        <input type="email" name="email" placeholder="Your email address" required>
+        <button type="submit" class="btn btn-primary">Submit Request</button>
+      </form>
+      <p class="modal-note">We'll notify you if we add your city to the tour schedule.</p>
+    </div>
+  </div>
+
+  <!-- 17. Mobile Sticky CTA -->
+  <div class="mobile-sticky-cta">
+    <a href="#booking" class="mobile-cta-btn">
+      <span>Book Your Spot</span>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+    </a>
+  </div>
+
+  <script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
+    // Thermometer Animation
+    document.addEventListener('DOMContentLoaded', function() {
+      const currentAmount = 12847;
+      const goalAmount = 50000;
+      const percentage = (currentAmount / goalAmount) * 100;
+      
+      setTimeout(function() {
+        const fill = document.getElementById('thermometerFill');
+        if (fill) {
+          fill.style.height = Math.min(percentage, 100) + '%';
+        }
+        
+        const amountEl = document.getElementById('currentAmount');
+        const percentEl = document.getElementById('percentComplete');
+        
+        if (amountEl && percentEl) {
+          let current = 0;
+          const duration = 2000;
+          const increment = currentAmount / (duration / 16);
+          
+          const counter = setInterval(function() {
+            current += increment;
+            if (current >= currentAmount) {
+              current = currentAmount;
+              clearInterval(counter);
+            }
+            amountEl.textContent = '$' + Math.floor(current).toLocaleString();
+            percentEl.textContent = Math.round((current / goalAmount) * 100) + '% Complete';
+          }, 16);
+        }
+      }, 500);
+    });
+
+    // FAQ Accordion
+    document.querySelectorAll('.faq-question').forEach(button => {
+      button.addEventListener('click', function() {
+        const item = this.parentElement;
+        const isActive = item.classList.contains('active');
+        
+        document.querySelectorAll('.faq-item').forEach(faq => {
+          faq.classList.remove('active');
+        });
+        
+        if (!isActive) {
+          item.classList.add('active');
+        }
+      });
+    });
+
+    // Smooth Scroll
+    document.querySelectorAll('a[href^="#"]:not(.modal-cta)').forEach(anchor => {
+      anchor.addEventListener('click', function(e) {
+        const href = this.getAttribute('href');
+        if (href === '#' || href === '') return; // Skip empty links
+        e.preventDefault();
+        const target = document.querySelector(href);
+        if (target) {
+          target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      });
+    });
+
+    // City Selection and Date Restrictions
+    const citySelect = document.getElementById('citySelect');
+    const preferredDate = document.getElementById('preferredDate');
+    const cityDatesDisplay = document.getElementById('cityDatesDisplay');
+    const selectedCityName = document.getElementById('selectedCityName');
+    const selectedDateRange = document.getElementById('selectedDateRange');
+    const dateHint = document.getElementById('dateHint');
+
+    const cityData = {
+      'austin': { name: 'Austin, TX', start: '2025-03-16', end: '2025-04-15', display: 'Mar 16 – Apr 15' },
+      'houston': { name: 'Houston, TX', start: '2025-04-16', end: '2025-05-15', display: 'Apr 16 – May 15' },
+      'new-orleans': { name: 'New Orleans, LA', start: '2025-05-16', end: '2025-06-15', display: 'May 16 – Jun 15' },
+      'atlanta': { name: 'Atlanta, GA', start: '2025-06-16', end: '2025-07-15', display: 'Jun 16 – Jul 15' },
+      'miami': { name: 'Miami, FL', start: '2025-07-16', end: '2025-08-15', display: 'Jul 16 – Aug 15' }
+    };
+
+    function updateDateRestrictions(city) {
+      if (city && cityData[city]) {
+        const data = cityData[city];
+        preferredDate.disabled = false;
+        preferredDate.min = data.start;
+        preferredDate.max = data.end;
+        preferredDate.value = '';
+        
+        selectedCityName.textContent = data.name;
+        selectedDateRange.textContent = data.display;
+        cityDatesDisplay.style.display = 'flex';
+        dateHint.textContent = 'Select a date between ' + data.display;
+      } else {
+        preferredDate.disabled = true;
+        preferredDate.value = '';
+        preferredDate.removeAttribute('min');
+        preferredDate.removeAttribute('max');
+        cityDatesDisplay.style.display = 'none';
+        dateHint.textContent = 'Please select a city first to see available dates.';
+      }
+    }
+
+    citySelect.addEventListener('change', function() {
+      updateDateRestrictions(this.value);
+    });
+
+    // Handle tour schedule book buttons
+    document.querySelectorAll('.book-city-btn').forEach(btn => {
+      btn.addEventListener('click', function(e) {
+        const city = this.getAttribute('data-city');
+        const cityKey = city.toLowerCase().replace(', ', '-').replace(' ', '-')
+          .replace('austin-tx', 'austin')
+          .replace('houston-tx', 'houston')
+          .replace('new-orleans-la', 'new-orleans')
+          .replace('atlanta-ga', 'atlanta')
+          .replace('miami-fl', 'miami');
+        
+        // Set timeout to let scroll happen first
+        setTimeout(() => {
+          if (citySelect && cityData[cityKey]) {
+            citySelect.value = cityKey;
+            updateDateRestrictions(cityKey);
+          }
+        }, 500);
+      });
+    });
+
+    // Form Submission
+    document.getElementById('bookingForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      alert('Thanks for your booking request! I\'ll confirm your spot within 24 hours.');
+      localStorage.setItem('hasBooked', 'true');
+    });
+
+    // Exit Intent Popup
+    const exitPopup = document.getElementById('exitPopup');
+    const exitClose = document.getElementById('exitClose');
+    const exitForm = document.getElementById('exitForm');
+    let popupShown = localStorage.getItem('exitPopupShown');
+    let hasBooked = localStorage.getItem('hasBooked');
+
+    function showExitPopup() {
+      if (!popupShown && !hasBooked) {
+        exitPopup.classList.add('active');
+        popupShown = true;
+        localStorage.setItem('exitPopupShown', 'true');
+      }
+    }
+
+    document.addEventListener('mouseout', function(e) {
+      if (e.clientY < 10) showExitPopup();
+    });
+
+    setTimeout(showExitPopup, 45000);
+
+    exitClose.addEventListener('click', () => exitPopup.classList.remove('active'));
+    document.querySelector('.exit-overlay').addEventListener('click', () => exitPopup.classList.remove('active'));
+
+    exitForm.addEventListener('submit', function(e) {
+      e.preventDefault();
+      document.querySelector('.exit-content').innerHTML = `
+        <div class="exit-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22,4 12,14.01 9,11.01"/></svg></div>
+        <h3>You're on the list!</h3>
+        <p>We'll let you know when we're heading your way.</p>
+      `;
+    });
+
+    // Modal Popup Handlers
+    function openModal(modalId) {
+      const modal = document.getElementById(modalId);
+      if (modal) modal.classList.add('active');
+    }
+
+    function closeModal(modal) {
+      modal.classList.remove('active');
+    }
+
+    // Close modals on overlay click or close button
+    document.querySelectorAll('.modal-popup').forEach(modal => {
+      modal.querySelector('.modal-overlay').addEventListener('click', () => closeModal(modal));
+      modal.querySelector('.modal-close').addEventListener('click', () => closeModal(modal));
+    });
+
+    // Mission Popup
+    const missionBtn = document.getElementById('missionPopupBtn');
+    if (missionBtn) {
+      missionBtn.addEventListener('click', function(e) {
+        e.preventDefault();
+        openModal('missionPopup');
+      });
+    }
+
+    // Mission popup CTA closes modal and scrolls to booking
+    const missionCTA = document.querySelector('#missionPopup .modal-cta');
+    if (missionCTA) {
+      missionCTA.addEventListener('click', function(e) {
+        e.preventDefault();
+        closeModal(document.getElementById('missionPopup'));
+        document.getElementById('booking').scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
+    }
+
+    // Contact Popup (Press, Partner, Investment)
+    document.querySelectorAll('.contact-popup-trigger').forEach(link => {
+      link.addEventListener('click', function(e) {
+        e.preventDefault();
+        const subject = this.getAttribute('data-subject');
+        const titleEl = document.getElementById('contactPopupTitle');
+        if (titleEl && subject) {
+          titleEl.textContent = subject === 'Press & Media' ? 'Press Inquiries' : 
+                                subject === 'Partnership' ? 'Partner With Us' : 
+                                'Investment Inquiries';
+        }
+        openModal('contactPopup');
+      });
+    });
+
+    // Coming Soon Popup (Blog)
+    const blogComingSoonBtn = document.getElementById('blogComingSoonBtn');
+    if (blogComingSoonBtn) {
+      blogComingSoonBtn.addEventListener('click', function(e) {
+        e.preventDefault();
+        openModal('comingSoonPopup');
+      });
+    }
+
+    // Blog Notify Form
+    const blogNotifyForm = document.getElementById('blogNotifyForm');
+    if (blogNotifyForm) {
+      blogNotifyForm.addEventListener('submit', function(e) {
+        e.preventDefault();
+        const modal = document.getElementById('comingSoonPopup');
+        modal.querySelector('.modal-content').innerHTML = `
+          <button class="modal-close">&times;</button>
+          <div class="modal-icon" style="background: var(--forest);">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22,4 12,14.01 9,11.01"/></svg>
+          </div>
+          <h3>You're on the list!</h3>
+          <p>We'll notify you when new content goes live.</p>
+        `;
+        modal.querySelector('.modal-close').addEventListener('click', () => closeModal(modal));
+      });
+    }
+
+    // Request Your City Popup
+    const requestCityBtn = document.getElementById('requestCityBtn');
+    if (requestCityBtn) {
+      requestCityBtn.addEventListener('click', function(e) {
+        e.preventDefault();
+        openModal('requestCityPopup');
+      });
+    }
+
+    // Handle "request" option in city select dropdown
+    const citySelectEl = document.getElementById('citySelect');
+    if (citySelectEl) {
+      citySelectEl.addEventListener('change', function() {
+        if (this.value === 'request') {
+          this.value = ''; // Reset selection
+          openModal('requestCityPopup');
+        }
+      });
+    }
+
+    // Request City Form
+    const requestCityForm = document.getElementById('requestCityForm');
+    if (requestCityForm) {
+      const cityInput = document.getElementById('requestCityInput');
+      const cityError = document.getElementById('cityError');
+      
+      // Validate city format on input
+      cityInput.addEventListener('input', function() {
+        const pattern = /^[A-Za-z\s]+,\s*[A-Za-z\s]+$/;
+        if (this.value && !pattern.test(this.value)) {
+          cityError.style.display = 'block';
+          this.classList.add('invalid');
+        } else {
+          cityError.style.display = 'none';
+          this.classList.remove('invalid');
+        }
+      });
+
+      requestCityForm.addEventListener('submit', function(e) {
+        e.preventDefault();
+        
+        // Validate city format
+        const cityValue = cityInput.value.trim();
+        const pattern = /^[A-Za-z\s]+,\s*[A-Za-z\s]+$/;
+        
+        if (!pattern.test(cityValue)) {
+          cityError.style.display = 'block';
+          cityInput.classList.add('invalid');
+          cityInput.focus();
+          return;
+        }
+        
+        const modal = document.getElementById('requestCityPopup');
+        modal.querySelector('.modal-content').innerHTML = `
+          <button class="modal-close">&times;</button>
+          <div class="modal-icon" style="background: var(--forest);">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22,4 12,14.01 9,11.01"/></svg>
+          </div>
+          <h3>Request Submitted!</h3>
+          <p>Thanks for your interest! We'll notify you if we add your city to the tour schedule.</p>
+        `;
+        modal.querySelector('.modal-close').addEventListener('click', () => closeModal(modal));
+      });
+    }
+
+    // Scroll Animations
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.style.opacity = '1';
+          entry.target.style.transform = 'translateY(0)';
