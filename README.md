@@ -98,6 +98,8 @@ Every price ends in 0 or 5, except per-unit rates. No job under $100.
 
 Regular Solar Fox price (not tour): $9 a panel, $179 minimum.
 
+Tips go to the crew (they keep the tour on the road) and are not part of the half. Half of the service price goes to families.
+
 ---
 
 ## Tour route
