@@ -1,0 +1,21 @@
+<svg viewBox="0 0 600 400" xmlns="http://www.w3.org/2000/svg"><g>
+<rect width="600" height="400" rx="10" fill="#fffdf8"/>
+<clipPath id="pc-california-clip"><rect x="14" y="14" width="572" height="372" rx="4"/></clipPath>
+<g clip-path="url(#pc-california-clip)"><linearGradient id="pc-california-sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5cb8f5"/><stop offset=".65" stop-color="#ffc9dc"/><stop offset="1" stop-color="#ffe2a8"/></linearGradient>
+<linearGradient id="pc-california-sea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a86c2"/><stop offset="1" stop-color="#155a8a"/></linearGradient>
+<rect width="600" height="400" fill="url(#pc-california-sky)"/>
+<circle cx="430" cy="252" r="42" fill="#fff1b8"/>
+<rect y="252" width="600" height="80" fill="url(#pc-california-sea)"/>
+<g stroke="#fff6cc" stroke-width="3" opacity=".7" stroke-linecap="round"><path d="M396 266H464M408 280H452M418 294H442"/></g>
+<path d="M0 214Q40 200 70 224L120 252L150 300L170 332H0Z" fill="#3b5d3a"/>
+<g transform="translate(520 330) scale(1 1)"><path d="M0 0Q-6 -70 14 -150" stroke="#3a2a1e" stroke-width="7" fill="none" stroke-linecap="round"/><g fill="#1f4d2e" transform="translate(14 -150)"><path d="M0 0Q-40 -18 -66 8Q-36 -6 0 4Z"/><path d="M0 0Q40 -20 70 6Q38 -6 0 4Z"/><path d="M0 0Q-26 -40 -14 -64Q-10 -32 2 -2Z"/><path d="M0 0Q30 -38 22 -62Q12 -30 -2 -2Z"/><path d="M0 2Q-50 10 -58 42Q-30 14 2 6Z"/><path d="M0 2Q50 8 60 40Q30 14 -2 6Z"/></g></g><g transform="translate(565 330) scale(-1 1)"><path d="M0 0Q-6 -70 14 -150" stroke="#3a2a1e" stroke-width="7" fill="none" stroke-linecap="round"/><g fill="#1f4d2e" transform="translate(14 -150)"><path d="M0 0Q-40 -18 -66 8Q-36 -6 0 4Z"/><path d="M0 0Q40 -20 70 6Q38 -6 0 4Z"/><path d="M0 0Q-26 -40 -14 -64Q-10 -32 2 -2Z"/><path d="M0 0Q30 -38 22 -62Q12 -30 -2 -2Z"/><path d="M0 2Q-50 10 -58 42Q-30 14 2 6Z"/><path d="M0 2Q50 8 60 40Q30 14 -2 6Z"/></g></g>
+<rect x="0" y="330" width="600" height="70" fill="#26222f"/><line x1="0" y1="364" x2="600" y2="364" stroke="#ffd27a" stroke-width="3" stroke-dasharray="22 18" opacity=".8"/>
+<image href="img/van-name-p.webp" x="150" y="190.0" width="300" height="160.5"/><text x="254.1" y="288.9" transform="rotate(-2 254.1 288.9)" font-family="Caveat,'Bradley Hand',cursive" font-weight="700" font-size="16.0" fill="#17142a" fill-opacity=".88" text-anchor="middle">Grandpa Joe</text>
+<text x="40" y="66" font-family="Caveat,'Bradley Hand',cursive" font-weight="700" font-size="32" fill="#fff">Greetings from</text>
+<text x="44" y="128" font-family="'Inter Tight','Helvetica Neue',Arial,sans-serif" font-style="italic" font-weight="800" font-size="62" fill="#2a0f63" opacity=".55">CALIFORNIA</text>
+<text x="40" y="124" font-family="'Inter Tight','Helvetica Neue',Arial,sans-serif" font-style="italic" font-weight="800" font-size="62" fill="#fff">CALIFORNIA</text>
+</g>
+<g transform="translate(506 28)"><rect width="62" height="74" rx="3" fill="#7012f4" stroke="#fff" stroke-width="3" stroke-dasharray="4 3"/>
+<path transform="translate(31 37) scale(.34) translate(-50 -55)" fill="#fff" fill-rule="evenodd" d="M50 3C29 3 23 26 35 43L17 101L32 106L50 66L68 106L83 101L65 43C77 26 71 3 50 3ZM50 15C62 15 64 30 57.5 40L50 52L42.5 40C36 30 38 15 50 15Z"/></g>
+<g fill="none" stroke="#2a1840" stroke-opacity=".45" stroke-width="2"><circle cx="500" cy="96" r="26"/><path d="M528 88q12 -6 24 0t24 0M528 98q12 -6 24 0t24 0M528 108q12 -6 24 0t24 0"/></g>
+</g></svg>

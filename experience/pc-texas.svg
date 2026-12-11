@@ -1,0 +1,20 @@
+<svg viewBox="0 0 600 400" xmlns="http://www.w3.org/2000/svg"><g>
+<rect width="600" height="400" rx="10" fill="#fffdf8"/>
+<clipPath id="pc-texas-clip"><rect x="14" y="14" width="572" height="372" rx="4"/></clipPath>
+<g clip-path="url(#pc-texas-clip)"><linearGradient id="pc-texas-sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2b1a5e"/><stop offset=".55" stop-color="#c2448d"/><stop offset="1" stop-color="#ffb067"/></linearGradient>
+<rect width="600" height="400" fill="url(#pc-texas-sky)"/>
+<circle cx="430" cy="262" r="62" fill="#ffd27a" opacity=".95"/>
+<path d="M0 270Q90 238 180 262T380 255T600 250V340H0Z" fill="#7a3d82" opacity=".9"/>
+<path d="M0 300Q120 270 240 296T470 288T600 292V340H0Z" fill="#3c2252"/>
+<g stroke="#241330" stroke-width="3.2" stroke-linecap="round" fill="none"><path d="M96 312L110 196M124 312L110 196M101 270H119M104 240H116"/>
+<g transform="translate(110 192)"><path d="M0 0L0 -28M0 0L20 -20M0 0L28 0M0 0L20 20M0 0L0 28M0 0L-20 20M0 0L-28 0M0 0L-20 -20"/></g><path d="M110 192L142 186"/></g>
+<rect x="0" y="330" width="600" height="70" fill="#26222f"/><line x1="0" y1="364" x2="600" y2="364" stroke="#ffd27a" stroke-width="3" stroke-dasharray="22 18" opacity=".8"/>
+<image href="img/van-name-p.webp" x="150" y="190.0" width="300" height="160.5"/><text x="254.1" y="288.9" transform="rotate(-2 254.1 288.9)" font-family="Caveat,'Bradley Hand',cursive" font-weight="700" font-size="16.0" fill="#17142a" fill-opacity=".88" text-anchor="middle">Grandpa Joe</text>
+<text x="40" y="66" font-family="Caveat,'Bradley Hand',cursive" font-weight="700" font-size="32" fill="#fff">Greetings from</text>
+<text x="44" y="128" font-family="'Inter Tight','Helvetica Neue',Arial,sans-serif" font-style="italic" font-weight="800" font-size="62" fill="#2a0f63" opacity=".55">TEXAS</text>
+<text x="40" y="124" font-family="'Inter Tight','Helvetica Neue',Arial,sans-serif" font-style="italic" font-weight="800" font-size="62" fill="#fff">TEXAS</text>
+</g>
+<g transform="translate(506 28)"><rect width="62" height="74" rx="3" fill="#7012f4" stroke="#fff" stroke-width="3" stroke-dasharray="4 3"/>
+<path transform="translate(31 37) scale(.34) translate(-50 -55)" fill="#fff" fill-rule="evenodd" d="M50 3C29 3 23 26 35 43L17 101L32 106L50 66L68 106L83 101L65 43C77 26 71 3 50 3ZM50 15C62 15 64 30 57.5 40L50 52L42.5 40C36 30 38 15 50 15Z"/></g>
+<g fill="none" stroke="#2a1840" stroke-opacity=".45" stroke-width="2"><circle cx="500" cy="96" r="26"/><path d="M528 88q12 -6 24 0t24 0M528 98q12 -6 24 0t24 0M528 108q12 -6 24 0t24 0"/></g>
+</g></svg>

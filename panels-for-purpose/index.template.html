@@ -1,0 +1,2290 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Panels for Purpose Tour</title>
+<meta name="description" content="Panels for Purpose: solar panel cleaning across America, from Austin in January 2027 to the Rockies in July. Half of every job supports families facing Alzheimer's and dementia.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:ital,wght@0,500;0,600;0,700;1,800&family=Inter:wght@400;500&family=Caveat:wght@700&display=swap">
+<style>
+/* VOICE: a son talking to neighbors. Warm, short, plain. Hope over sorrow.
+   LOOK: matches the new logo. Black, white and purple, sleek and sporty. The P beside the name.
+   PURPLE: one family. Deep #7012f4 on white; brighter #9b5cff on black (readable there), used for the swoosh and PURPOSE alike.
+   MOTIF: solar cells (small slanted squares) that dissolve where dark meets light, like the van wrap.
+   TYPE: Inter Tight for headings and labels, Inter for reading.
+   LAYOUT: one 1120px column; on a phone each section is about one screen: what, why, how to help, prices, book, share. */
+:root{color-scheme:light;--ink:#0e1012;--ink2:#17191f;--paper:#fff;--soft:#f6f5f9;--line:#e6e3ed;--line2:#d6d1e1;--fg:#0e1012;--muted:#5d5870;--purple:#7012f4;--purple-h:#5c08d4;--lilac:#9b5cff;--lilac-soft:#f2edff;--accent:var(--purple);--card:#fff;--field:#fff;--display:"Inter Tight","Helvetica Neue",Arial,sans-serif;--body:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;--max:1120px}
+.dark{color-scheme:dark;--fg:#fff;--muted:#b4afc4;--line:rgba(255,255,255,.12);--line2:rgba(255,255,255,.24);--soft:#17191f;--card:#15171c;--field:#0e1012;--accent:var(--lilac);background:var(--ink);color:var(--fg)}
+*{box-sizing:border-box;min-width:0}
+html{overflow-x:clip;scroll-behavior:smooth;scroll-padding-top:calc(76px + env(safe-area-inset-top,0px))}
+body{margin:0;background:var(--paper);color:var(--fg);font:400 1.0625rem/1.6 var(--body);-webkit-font-smoothing:antialiased;overflow-x:clip}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:60;background:var(--ink)}
+body.locked{overflow:hidden}
+a{color:inherit;text-decoration:none}
+h1,h2,h3{font-family:var(--display);font-weight:700;letter-spacing:-.03em;line-height:1.04;margin:0;text-wrap:balance}
+h2{font-size:clamp(2rem,4.4vw,3rem)}
+h3{font-size:1.1875rem;letter-spacing:-.015em;line-height:1.3}
+p{margin:0}
+[hidden]{display:none!important}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.wrap{max-width:var(--max);margin-inline:auto;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
+section{padding-block:clamp(64px,10vw,120px)}
+section.soft{background:var(--soft)}
+.label{display:inline-flex;align-items:center;gap:10px;font:700 .75rem/1 var(--display);letter-spacing:.16em;text-transform:uppercase;color:var(--accent)}
+.label::before{content:"";width:14px;height:10px;background:currentColor;transform:skewX(-22deg)}
+.muted{color:var(--muted)}
+.accent{color:var(--accent)}
+.tnum{font-variant-numeric:tabular-nums}
+.fine{font-size:.8125rem;color:var(--muted)}
+.fine a{text-decoration:underline;text-underline-offset:2px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:50px;padding:0 24px;border-radius:10px;font:600 .9375rem/1 var(--display);letter-spacing:.005em;border:1.5px solid var(--line2);color:var(--fg);background:transparent;cursor:pointer;transition:background .2s,border-color .2s,transform .2s;white-space:nowrap}
+.btn:hover{border-color:var(--fg)}
+.btn-primary{background:var(--purple);border-color:var(--purple);color:#fff}
+.btn-primary:hover{background:var(--purple-h);border-color:var(--purple-h)}
+.btn-lilac{border-color:var(--lilac);color:var(--purple);background:var(--lilac-soft)}
+.dark .btn-lilac{color:#e3d8ff;background:rgba(155,92,255,.12)}
+.btn-lilac:hover{border-color:var(--purple)}
+.dark .btn-lilac:hover{border-color:#fff}
+.btn-sm{min-height:42px;padding:0 18px}
+.btn .ico-s{width:19px;height:19px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+:focus-visible{outline:2px solid var(--purple);outline-offset:3px}
+.dark :focus-visible{outline-color:var(--lilac)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+
+/* Logo */
+.logo{display:block;height:auto}
+.logo-w{--lk-a:#fff;--lk-b:#9b5cff;--lk-c:#9b5cff}
+.brand{display:flex;align-items:center;gap:12px}
+.brand .logo{width:150px}
+.brand small{font:500 .75rem var(--body);color:var(--muted);padding-left:12px;border-left:1px solid var(--line2);line-height:1.2}
+
+/* Nav */
+.nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:50;background:rgba(14,16,18,.9);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;height:68px}
+.nav-r{display:flex;gap:8px}
+@media (max-width:720px){.nav-r{display:none}}
+@media (max-width:340px){.brand small{display:none}}
+
+/* Hero */
+.hero{padding-top:clamp(44px,8vw,96px);text-align:center;position:relative}
+.hero .wrap{display:grid;justify-items:center;gap:24px}
+.hero h1{width:min(680px,90vw)}
+.hero h1 .logo{width:100%}
+.status{display:inline-flex;align-items:center;gap:10px;font:600 .8125rem/1 var(--display);letter-spacing:.14em;text-transform:uppercase;color:#d9d4e6;border:1px solid var(--line2);border-radius:999px;padding:10px 16px}
+.status::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--lilac);animation:blink 1.6s ease-in-out infinite}
+@keyframes blink{50%{opacity:.35}}
+.tagline{font:italic 800 clamp(1.5rem,5.6vw,2.375rem)/1.15 var(--display);color:#fff;letter-spacing:-.025em}
+.tagline .hl{position:relative;color:var(--lilac);white-space:nowrap}
+.tagline .hl::after{content:"";position:absolute;left:2%;right:4%;bottom:-.24em;height:.26em;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 12' preserveAspectRatio='none'%3E%3Cpath d='M3 9C50 3 130 2 197 5' fill='none' stroke='%239b5cff' stroke-width='3.5' stroke-linecap='round'/%3E%3C/svg%3E") no-repeat center/100% 100%}
+.lede{color:var(--muted);font-size:clamp(1.0625rem,2.2vw,1.1875rem);max-width:33em}
+.lede strong{color:var(--fg);font-weight:600}
+.ctas{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+@media (max-width:560px){.ctas{flex-wrap:nowrap;gap:8px;width:calc(100% + 16px);max-width:460px;margin-inline:-8px}.ctas .btn{flex:1 1 0;gap:5px;min-height:52px;padding:0 8px;font-size:.78125rem;white-space:normal;line-height:1.15;text-align:center}.ctas .ico-s{width:15px;height:15px}}
+.scene{position:relative;margin-top:clamp(16px,4vw,40px);line-height:0;overflow:hidden}
+.scene svg{display:block;width:100%;height:auto}
+.scene-photo{position:relative;max-width:600px;margin:0 auto}
+{{VANFX_CSS}}
+@media (min-width:601px){.scene-photo::before,.scene-photo::after{content:"";position:absolute;top:0;bottom:0;width:14%;z-index:1;pointer-events:none}.scene-photo::before{left:0;background:linear-gradient(90deg,var(--ink),transparent)}.scene-photo::after{right:0;background:linear-gradient(270deg,var(--ink),transparent)}}
+.facts-row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));width:100%;max-width:760px;margin-top:clamp(12px,3vw,28px);border-top:1px solid var(--line)}
+.facts-row div{padding:22px 6px 0;display:grid;gap:4px;text-align:center}
+.facts-row b{font:700 clamp(1.5rem,4vw,2.375rem)/1 var(--display);letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.facts-row span{font-size:.8125rem;color:var(--muted)}
+.hero-end{padding-bottom:clamp(36px,6vw,64px)}
+@media (max-width:560px){
+  .hero{padding-top:18px}
+  .hero .wrap{gap:14px}
+  .status{font-size:.6875rem;padding:8px 14px;gap:8px}
+  .hero h1{width:100%}
+  .tagline{font-size:5.8vw;margin-top:-2px}
+  .lede{font-size:.9375rem;line-height:1.5;max-width:24em}
+  .ctas{margin-top:2px}
+  .scene{margin-top:6px}
+}
+.band{display:block;width:100%;height:clamp(56px,7vw,110px)}
+.band-hero{background:var(--paper);margin-top:-2px}
+
+/* Tour strip (scrolls sideways on phones) */
+.sched-wrap{position:relative;z-index:1;max-width:1120px;margin:clamp(20px,4vw,36px) auto 0}
+.sched{position:relative;margin:0;padding:0 16px;list-style:none;display:grid;grid-auto-flow:column;grid-auto-columns:minmax(112px,1fr);overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:16px;scrollbar-width:none;line-height:1.3;text-align:center;outline:none}
+.sched::-webkit-scrollbar{display:none}
+.sched-wrap.can-scroll .sched{-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 28px,#000 calc(100% - 28px),transparent);mask-image:linear-gradient(90deg,transparent 0,#000 28px,#000 calc(100% - 28px),transparent)}
+.sched-nav{position:absolute;top:14px;z-index:2;width:36px;height:36px;display:grid;place-items:center;border-radius:50%;border:1px solid rgba(255,255,255,.18);background:rgba(14,16,18,.88);color:#fff;cursor:pointer}
+.sched-nav[hidden]{display:none}
+.sched-nav:disabled{visibility:hidden}
+.sched-nav.prev{left:2px}.sched-nav.next{right:2px}
+.sched-nav svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.sched li{position:relative;display:grid;justify-items:center;align-content:start;gap:6px;padding:0 4px;scroll-snap-align:start}
+.sched li::before{content:"";position:absolute;top:32px;left:50%;width:100%;height:2px;background:repeating-linear-gradient(90deg,rgba(155,92,255,.7) 0 6px,transparent 6px 12px)}
+.sched li:last-child::before{display:none}
+.sched .now::before{background:linear-gradient(90deg,var(--purple),var(--lilac))}
+.sched .tag{height:18px;font:700 .6875rem/18px var(--display);letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.sched .now .tag{color:var(--lilac)}
+.sched .finish .tag{color:#fff}
+.sched .dot{position:relative;z-index:1;width:18px;height:18px;border-radius:4px;transform:skewX(-14deg);background:var(--ink);border:2px solid rgba(255,255,255,.55)}
+.sched .now .dot{background:var(--purple);border-color:var(--purple)}
+.sched .now .dot::after{content:"";position:absolute;inset:-2px;border-radius:4px;background:var(--purple);animation:ping 1.8s ease-out infinite}
+@keyframes ping{0%{transform:scale(1);opacity:.7}100%{transform:scale(2.6);opacity:0}}
+.sched .next .dot{background:var(--lilac);border-color:var(--lilac)}
+.sched .mile .tag{color:#ffd166}
+.sched .mile .dot{border-radius:50%;transform:none;background:#ffd166;border-color:#ffd166;box-shadow:0 0 0 5px rgba(255,209,102,.18),0 0 18px rgba(255,209,102,.45)}
+.sched-more{position:relative;z-index:1;display:flex;justify-content:center;align-items:center;gap:10px;margin:14px 0 0;font:600 .875rem/1 var(--display);color:var(--muted)}
+.sched-more a,.sched-more button{min-height:40px;display:inline-flex;align-items:center;padding:0 4px;background:none;border:0;font:inherit;color:#e3d8ff;text-decoration:underline;text-decoration-color:rgba(155,92,255,.6);text-underline-offset:4px;cursor:pointer}
+.sched-more a:hover,.sched-more button:hover{color:#fff}
+.sched .finish .dot{width:24px;height:22px;margin-top:-2px;border:2px solid #fff;background:repeating-conic-gradient(#fff 0 25%,var(--purple) 0 50%) 0 0/10px 10px;box-shadow:0 0 0 6px rgba(155,92,255,.22),0 0 26px rgba(255,255,255,.45)}
+.sched b{font:700 clamp(.9375rem,1.5vw,1.1875rem)/1.15 var(--display);letter-spacing:-.015em;color:#fff}
+.sched .tbd b{color:var(--muted)}
+.sched .when{font-size:clamp(.8125rem,1.3vw,.9375rem);color:var(--muted)}
+.sched .city-btn{display:inline-flex;align-items:center;min-height:38px;margin-top:2px;padding:0 12px;border-radius:8px;border:1.5px solid var(--lilac);background:rgba(155,92,255,.12);color:#e3d8ff;font:600 .8125rem/1 var(--display);cursor:pointer;white-space:nowrap}
+.sched .city-btn:hover{background:rgba(155,92,255,.24)}
+.sched .city-btn .short{display:none}
+@media (max-width:699px){
+  .sched{padding:0 6px;grid-auto-columns:31%}
+  .sched-nav{top:10px;width:32px;height:32px}
+  .sched li{padding:0 2px;gap:5px}
+  .sched li::before{top:29px}
+  .sched .tag{height:16px;font-size:.625rem;line-height:16px;letter-spacing:.1em}
+  .sched .dot{width:16px;height:16px}
+  .sched .finish .dot{width:21px;height:19px;margin-top:-1px;background-size:8px 8px}
+  .sched b{font-size:.875rem}
+  .sched .when{font-size:.6875rem;line-height:1.25}
+  .sched .tbd b{display:none}
+  .sched .city-btn{min-height:34px;padding:0 10px;font-size:.8125rem;white-space:nowrap}
+  .sched .city-btn .long{display:none}
+  .sched .city-btn .short{display:inline}
+}
+
+/* Scene motion */
+.tour-map .road-dash{stroke:rgba(155,92,255,.65);stroke-width:4;stroke-dasharray:30 30;animation:road .8s linear infinite}
+@keyframes road{to{stroke-dashoffset:-60}}
+.tour-map .speed line{stroke:rgba(255,255,255,.3);stroke-width:3;stroke-linecap:round}
+.tour-map .spin{transform-box:fill-box;transform-origin:center;animation:spin .6s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.tour-map .bob{animation:bob .45s ease-in-out infinite alternate}
+@keyframes bob{to{transform:translateY(-1.6px)}}
+
+/* Mission */
+.mission-head{display:grid;gap:18px;max-width:44em}
+.mission-head p{font-size:1.125rem;color:var(--muted)}
+.mission-quote{position:relative;margin:14px 0;padding:6px 0 6px 26px}
+.mission-quote::before{content:"";position:absolute;left:6px;top:4px;bottom:4px;width:6px;background:var(--purple);transform:skewX(-12deg)}
+.mission-head .mission-quote p{font:700 clamp(1.625rem,3.6vw,2.5rem)/1.18 var(--display);letter-spacing:-.025em;color:var(--fg)}
+.mission-quote span{color:var(--purple)}
+.how-title{margin-top:14px}
+.how-lead{margin-top:8px;color:var(--muted);font-size:1.0625rem}
+.how-steps{list-style:none;counter-reset:how;margin:32px 0 0;padding:0;display:grid;grid-template-columns:minmax(0,1fr);gap:clamp(44px,6vw,72px)}
+.how-steps>li{counter-increment:how;position:relative;display:grid;gap:8px;align-content:start;padding-top:56px}
+.how-steps>li::before{content:counter(how);position:absolute;top:0;left:0;font:800 italic 2.75rem/1 var(--display);color:var(--purple);letter-spacing:-.03em}
+.how-steps>li::after{content:"";position:absolute;top:12px;left:42px;right:0;height:3px;background:linear-gradient(90deg,var(--lilac),transparent);transform:skewX(-22deg);opacity:.5}
+.how-steps h4{margin:0;font:700 1.25rem/1.25 var(--display);letter-spacing:-.01em}
+.how-steps p{margin:0}
+.how-steps .how-svcs li,.how-steps .svc-card{counter-increment:none}
+.how-steps p{color:var(--muted);font-size:.9375rem;line-height:1.55}
+.how-svcs{list-style:none;margin:2px 0 4px;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 18px}
+.how-svcs li{position:relative;padding-left:18px;font-size:.9375rem;line-height:1.4}
+.how-svcs li::before{content:"";position:absolute;left:1px;top:.55em;width:9px;height:4px;background:var(--purple);transform:skewX(-22deg)}
+.how-svcs b{font-weight:600;color:var(--fg)}
+@media (max-width:420px){.how-svcs{grid-template-columns:minmax(0,1fr)}}
+.how-sub{max-width:40em}
+.svc-cards{list-style:none;margin:14px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.svc-cards .svc-card{padding:0;background:var(--card);border:1px solid var(--line);border-radius:20px;overflow:hidden;display:flex;flex-direction:column;transition:transform .2s,box-shadow .2s}
+.svc-cards .svc-card::before{display:none}
+.svc-cards .svc-card:hover{transform:translateY(-3px);box-shadow:0 16px 34px rgba(26,21,48,.09)}
+.svc-media{position:relative;aspect-ratio:4/3;background:#1c1336}
+.svc-media img,.svc-media svg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.svc-chip{position:absolute;left:12px;top:12px;font:700 .75rem/1 var(--display);letter-spacing:.02em;padding:7px 10px;border-radius:8px;background:rgba(14,16,18,.78);color:#fff;backdrop-filter:blur(4px)}
+.svc-body{display:grid;gap:8px;padding:18px 20px 22px;align-content:start;flex:1}
+.svc-body h5{margin:0;font:700 1.25rem/1.2 var(--display);letter-spacing:-.015em}
+.svc-body p{margin:0;color:var(--muted);font-size:.9375rem;line-height:1.5}
+.svc-body a{font:600 .9375rem var(--display);color:var(--purple);justify-self:start;border-bottom:1.5px solid rgba(112,18,244,.3);padding-bottom:2px;margin-top:4px}
+#svc-dots{display:none}
+.how-two{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(20px,4vw,48px);align-items:center;margin-top:10px}
+.how-photo{margin:0;border-radius:18px;overflow:hidden;border:1px solid var(--line);aspect-ratio:16/9}
+.how-photo img{display:block;width:100%;height:100%;object-fit:cover}
+.svc-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;border-radius:18px;overflow:hidden;border:1px solid var(--line);background:var(--line)}
+.svc-grid .svc-tile{position:relative;display:block;aspect-ratio:4/3;overflow:hidden;background:#1c1336;justify-self:stretch;margin:0;padding:0;border:0}
+.svc-tile img,.svc-tile svg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;transition:transform .35s}
+.svc-tile:hover img,.svc-tile:hover svg{transform:scale(1.05)}
+.svc-tile span{position:absolute;left:8px;bottom:8px;max-width:calc(100% - 16px);font:700 .75rem/1.15 var(--display);padding:6px 9px;border-radius:7px;background:rgba(14,16,18,.78);color:#fff;backdrop-filter:blur(4px)}
+.svc-tile:focus-visible{outline:3px solid var(--purple);outline-offset:-3px}
+@media (max-width:640px){.svc-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.svc-tile span{font-size:.6875rem;left:6px;bottom:6px;padding:5px 7px}}
+.how-van{margin:0;border-radius:18px;border:1px solid var(--line);background:radial-gradient(120% 80% at 50% 100%,#e9e2fa 0,#f6f3fd 55%,#fcfbff 100%);overflow:hidden}
+.how-van svg{display:block;width:100%;height:auto}
+.how-two-copy{display:grid;gap:12px}
+.how-two-copy p{color:var(--muted);font-size:1rem;line-height:1.6}
+@media (max-width:900px){.svc-cards{grid-template-columns:repeat(2,minmax(0,1fr))}.how-two{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:640px){
+  .svc-cards{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:72px 20px;margin:14px -20px 0 -72px;padding:4px 20px 10px 72px;scrollbar-width:none}
+  .svc-cards::-webkit-scrollbar{display:none}
+  .svc-cards .svc-card{flex:0 0 78%;scroll-snap-align:start}
+  .svc-cards .svc-card:hover{transform:none;box-shadow:none}
+  #svc-dots{display:flex;justify-content:center;gap:8px;margin-top:10px}
+  #svc-dots button{width:22px;height:22px;padding:0;border:0;background:transparent;cursor:pointer;display:grid;place-items:center}
+  #svc-dots button::before{content:"";width:14px;height:5px;border-radius:2px;background:var(--line2);transform:skewX(-22deg);transition:background .2s,width .2s}
+  #svc-dots button[aria-current="true"]::before{width:22px;background:var(--purple)}
+}
+.how-pic{margin:6px 0 4px;border-radius:14px;border:1px solid var(--line);overflow:hidden;background:#fff;box-shadow:0 10px 26px rgba(26,21,48,.06)}
+.how-pic svg{display:block;width:100%;height:auto}
+.how-links{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:4px}
+.how-steps a,.how-foot a{font:600 .9375rem var(--display);color:var(--purple);justify-self:start;border-bottom:1.5px solid rgba(112,18,244,.3);padding-bottom:2px;margin-top:4px}
+.how-foot{margin-top:28px;color:var(--muted);font-size:.9375rem}
+@media (max-width:760px){.how-steps{grid-template-columns:minmax(0,1fr);gap:34px}.how-steps>li{padding:0;gap:10px}.how-steps>li::before{font-size:2.25rem;top:0}.how-steps>li::after{display:none}.how-steps>li>h4{min-height:38px;display:flex;align-items:center;padding-left:44px}.how-links{justify-content:center}}
+.pillars{list-style:none;margin:44px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.pillars>li{position:relative;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:28px 24px 24px;display:grid;gap:10px;align-content:start;overflow:hidden;transition:transform .2s,box-shadow .2s}
+.pillars>li::before{content:"";position:absolute;top:0;left:24px;width:44px;height:5px;background:var(--purple);transform:skewX(-22deg)}
+.pillars>li:hover{transform:translateY(-3px);box-shadow:0 14px 34px rgba(14,16,18,.08)}
+.pillars .ico{width:44px;height:44px;border-radius:10px;display:grid;place-items:center;background:var(--lilac-soft);color:var(--purple)}
+.pillars .ico svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.pillars h3{font-size:1.375rem}
+.pillars p{color:var(--muted);font-size:.9375rem}
+.pillars>li>a{font:600 .9375rem var(--display);color:var(--purple);justify-self:start;border-bottom:1.5px solid rgba(112,18,244,.3);padding-bottom:2px}
+.pillars.four{grid-template-columns:repeat(2,minmax(0,1fr))}
+.pillars .tips{list-style:none;margin:2px 0 0;padding:0;display:grid;gap:9px}
+.pillars .tips li{position:relative;padding-left:18px;color:var(--ink);font-size:.9375rem;line-height:1.5}
+.pillars .tips li::before{content:"";position:absolute;left:1px;top:.62em;width:9px;height:4px;background:var(--purple);transform:skewX(-22deg)}
+.pillars .tips b{font-weight:600}
+.pillars .tips a,.pillars .src a,.mission-help a{color:var(--purple);font-weight:600;text-decoration:underline;text-decoration-color:rgba(112,18,244,.35);text-underline-offset:2px}
+.pillars .src{font-size:.8125rem;color:var(--muted);margin-top:4px}
+.mission-help{margin-top:28px;font-size:1rem;text-align:center}
+.mission-fine{text-align:center;margin-top:8px}
+.slide-dots{display:none}
+@media (max-width:820px){
+  .pillars{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:20px;margin:36px -20px 0;padding:4px 20px 10px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  .pillars::-webkit-scrollbar{display:none}
+  .pillars>li{flex:0 0 86%;scroll-snap-align:start}
+  .pillars>li:hover{transform:none;box-shadow:none}
+  .slide-dots{display:flex;justify-content:center;gap:8px;margin-top:14px}
+  .slide-dots button{width:26px;height:24px;padding:0;border:0;background:transparent;cursor:pointer;display:grid;place-items:center}
+  .slide-dots button::before{content:"";width:16px;height:5px;border-radius:2px;background:var(--line2);transform:skewX(-22deg);transition:background .2s,width .2s}
+  .slide-dots button[aria-current="true"]::before{width:24px;background:var(--purple)}
+}
+
+/* Story */
+.story-copy{display:grid;gap:18px;max-width:40em}
+.story-copy > p{color:var(--muted)}
+.story-copy > p.pull{font:600 clamp(1.25rem,2.4vw,1.625rem)/1.35 var(--display);color:var(--fg);letter-spacing:-.015em;border-left:4px solid var(--purple);padding-left:18px}
+.sig{font:600 .875rem var(--display);color:var(--fg)}
+
+/* Names on the van */
+.names{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:clamp(32px,6vw,80px);align-items:center}
+.names-copy{display:grid;gap:18px}
+.names-copy p{color:var(--muted)}
+.van-card{background:var(--card);border:1px solid rgba(155,92,255,.32);border-radius:20px;padding:clamp(22px,4vw,32px);display:grid;gap:16px;text-align:center;position:relative;overflow:hidden}
+.van-card::after{content:"";position:absolute;inset:auto 0 0;height:6px;background:repeating-linear-gradient(90deg,var(--purple) 0 18px,transparent 18px 24px,var(--lilac) 24px 36px,transparent 36px 42px)}
+.count{font:700 clamp(3rem,8vw,4.5rem)/.95 var(--display);letter-spacing:-.04em;color:#fff;font-variant-numeric:tabular-nums}
+.name-chips{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
+.name-chips span{font-size:.875rem;padding:6px 12px;border-radius:8px;background:rgba(155,92,255,.14);border:1px solid rgba(155,92,255,.32);color:#e6dcff}
+.name-group{display:grid;gap:10px;justify-items:center}
+.name-tag{font:700 .6875rem/1 var(--display);letter-spacing:.16em;text-transform:uppercase;color:var(--lilac)}
+.name-chips.soon span{background:transparent;border-style:dashed;color:#cbbcf2}
+.van-card .btn{width:100%}
+.van-card.light{background:#fff;border-color:rgba(112,18,244,.22);gap:12px;padding:22px 20px 26px;box-shadow:0 10px 26px rgba(26,21,48,.06)}
+.van-card.light .count{color:var(--fg);font-size:clamp(2.5rem,6vw,3.5rem)}
+.van-card.light .name-tag{color:var(--purple)}
+.van-card.light .name-chips span{background:var(--lilac-soft);border-color:rgba(112,18,244,.25);color:#4b1fa8}
+.van-card.light .name-chips.soon span{background:transparent;border-style:dashed;color:#6a4fb0}
+.names-two{grid-template-areas:"pic copy" "card copy";align-items:start;row-gap:18px}
+.names-two .how-van{grid-area:pic}.names-two .how-two-copy{grid-area:copy;align-self:center}.names-two .van-card{grid-area:card}
+@media (max-width:900px){.names-two{grid-template-areas:"pic" "copy" "card"}}
+.names-panel{margin-top:10px;border-radius:24px;padding:clamp(22px,4.5vw,44px);display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);grid-template-areas:"copy pic" "copy card";gap:22px clamp(24px,4vw,48px);align-items:start}
+.names-panel .names-copy{grid-area:copy;align-self:center}
+.names-panel .how-van{grid-area:pic}
+.names-panel .van-card{grid-area:card}
+.names-panel h3{font-size:clamp(1.6rem,3.2vw,2.25rem);letter-spacing:-.025em;line-height:1.1}
+.names-panel .how-van{border-color:rgba(255,255,255,.12)}
+.how-steps .names-panel .van-card-share{color:var(--lilac);border-bottom-color:rgba(155,92,255,.4)}
+@media (max-width:900px){.names-panel{grid-template-columns:minmax(0,1fr);grid-template-areas:"pic" "copy" "card"}}
+.how-steps .van-card-share{justify-self:center;margin-top:2px}
+.van-card-share{font:600 .9375rem var(--display);color:var(--purple);justify-self:center;border-bottom:1.5px solid rgba(112,18,244,.3);padding-bottom:2px}
+.steps{list-style:none;margin:4px 0 0;padding:0;display:grid;gap:14px;counter-reset:st}
+.steps li{position:relative;padding-left:44px;color:var(--muted);counter-increment:st}
+.steps li::before{content:counter(st);position:absolute;left:0;top:-2px;width:30px;height:28px;display:grid;place-items:center;font:700 .875rem var(--display);color:#fff;background:var(--purple);border-radius:5px;transform:skewX(-12deg)}
+.steps b{color:var(--fg);font-weight:600}
+.steps .steps-pick{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:6px}
+.steps .steps-pick li{padding-left:18px;counter-increment:none}
+.steps .steps-pick li::before{content:"";top:.62em;left:2px;width:7px;height:7px;border-radius:50%;background:var(--lilac);transform:none}
+@media (max-width:820px){.names{grid-template-columns:1fr}}
+
+/* Impact */
+.impact{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(32px,6vw,80px);align-items:start}
+.impact-head{display:grid;gap:16px}
+.impact-head p{color:var(--muted)}
+.panel{background:var(--soft);border:1px solid var(--line);border-radius:16px;padding:clamp(22px,3.5vw,32px);display:grid;gap:14px}
+.raised{font:700 clamp(2.75rem,7vw,4rem)/.95 var(--display);letter-spacing:-.04em;font-variant-numeric:tabular-nums}
+.meter{height:10px;border-radius:3px;background:var(--line);overflow:hidden}
+.meter i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--lilac),var(--purple))}
+.meter-labels{display:flex;justify-content:space-between;font-size:.8125rem;color:var(--muted)}
+.impact-stats{display:grid;grid-template-columns:1fr 1fr;gap:12px;border-top:1px solid var(--line);padding-top:16px}
+.impact-stats b{display:block;font:700 1.5rem var(--display);font-variant-numeric:tabular-nums}
+.impact-stats span{font-size:.8125rem;color:var(--muted)}
+@media (max-width:820px){.impact{grid-template-columns:1fr}}
+
+/* Services */
+.split{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(32px,7vw,96px);align-items:start}
+.split-head{display:grid;gap:18px;position:sticky;top:110px}
+@media (max-width:860px){.split{grid-template-columns:1fr}.split-head{position:static}}
+.bundle{border:1.5px solid var(--lilac);border-radius:12px;padding:14px 18px;font-size:.9375rem;background:var(--lilac-soft)}
+.bundle b{color:var(--purple);font-weight:700}
+.rows{display:grid;border-top:1px solid var(--line2)}
+.svc{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 20px;padding:26px 0;border-bottom:1px solid var(--line2)}
+.svc .price{font:700 1.125rem var(--display);white-space:nowrap;font-variant-numeric:tabular-nums;text-align:right;color:var(--purple)}
+.svc p{grid-column:1/-1;color:var(--muted);font-size:.9375rem;max-width:34em}
+.tiers{grid-column:1/-1;list-style:none;margin:6px 0 0;padding:0;display:grid;max-width:30em}
+.tiers li{display:flex;justify-content:space-between;gap:16px;padding:8px 0;border-top:1px dashed var(--line2);font-size:.9375rem;color:var(--muted)}
+.tiers b{font-weight:600;color:var(--fg);white-space:nowrap;font-variant-numeric:tabular-nums}
+.svc-img{grid-column:1/-1;margin:10px 0 0;border-radius:12px;overflow:hidden;position:relative;background:var(--line)}
+.svc-img img{display:block;width:100%;height:auto}
+.svc-img.pair{display:grid;grid-template-columns:1fr 1fr;gap:2px}
+.svc-img.pair div{position:relative}
+.svc-img.pair img{aspect-ratio:920/735;object-fit:cover}
+.tagl,.tagr{position:absolute;bottom:10px;font:700 .6875rem/1 var(--display);letter-spacing:.12em;text-transform:uppercase;color:#fff;background:rgba(14,16,18,.82);padding:7px 10px;border-radius:6px}
+.tagl{left:10px}.tagr{right:10px}
+.svc-note{margin-top:18px;font-size:.875rem;color:var(--muted)}
+
+/* Booking */
+.book{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(32px,7vw,96px);align-items:start}
+.book-side{display:grid;gap:24px}
+.assure{list-style:none;margin:0;padding:0;display:grid;border-top:1px solid var(--line2)}
+.assure li{padding:14px 0 14px 28px;border-bottom:1px solid var(--line2);display:grid;gap:2px;position:relative}
+.assure li::before{content:"";position:absolute;left:2px;top:21px;width:12px;height:9px;background:var(--purple);transform:skewX(-22deg)}
+.assure strong{font:600 1rem var(--display)}
+.assure span{color:var(--muted);font-size:.9375rem}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:clamp(20px,4vw,40px);display:grid;gap:20px;box-shadow:0 20px 50px rgba(14,16,18,.06)}
+.dark .card{box-shadow:none}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.field{display:grid;gap:8px}
+label,.legend{font-size:.875rem;color:var(--muted)}
+input,select,textarea{width:100%;height:50px;padding:0 16px;border-radius:10px;border:1.5px solid var(--line2);background:var(--field);color:var(--fg);font:400 1rem var(--body);transition:border-color .2s,box-shadow .2s}
+input:hover,select:hover,textarea:hover{border-color:#b9b2c9}
+textarea{height:auto;min-height:96px;padding:12px 16px;line-height:1.5;resize:vertical}
+input:focus,select:focus,textarea:focus{border-color:var(--purple);box-shadow:0 0 0 3px rgba(112,18,244,.14);outline:none}
+input::placeholder,textarea::placeholder{color:#a19bb0}
+fieldset{border:0;margin:0;padding:0;display:grid;gap:8px}
+.picks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.pick{display:flex;align-items:center;gap:10px;min-height:50px;padding:0 14px;border:1.5px solid var(--line2);border-radius:10px;background:var(--field);color:var(--fg);font-size:.9375rem;cursor:pointer;transition:border-color .2s,background .2s}
+.pick input{width:18px;height:18px;flex:none;accent-color:var(--purple)}
+.pick:has(input:checked){border-color:var(--purple);background:var(--lilac-soft)}
+.pick small{flex:none;color:var(--muted);margin-left:auto;font-variant-numeric:tabular-nums;white-space:nowrap}
+.pick-t{flex:1 1 auto;min-width:0}
+.pick{min-width:0}
+.consent{display:flex;align-items:flex-start;gap:10px;font-size:.875rem;color:var(--muted);cursor:pointer}
+.consent input{width:18px;height:18px;margin-top:2px;flex:none;accent-color:var(--purple)}
+.extra{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:6px;padding:18px;border:1.5px dashed var(--lilac);border-radius:12px;background:#faf8ff}
+.extra .car-wide{grid-column:1/-1}
+.extra .car-wide[hidden]{display:none}
+.sublabel{display:block;margin-bottom:8px;font:600 .875rem var(--display);color:var(--fg)}
+#car-fine{margin:-6px 0 0}
+.whose-opt small.pkg-price{font-weight:600;color:var(--fg)}
+.extra-title{grid-column:1/-1;font:700 .75rem var(--display);letter-spacing:.14em;text-transform:uppercase;color:var(--purple)}
+.addr{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr) minmax(0,.8fr);gap:16px}
+.quote{display:grid;gap:12px;padding:18px 20px;border-radius:12px;background:var(--ink);color:#fff}
+.quote .fine{color:#b4afc4}
+#q-rows{display:grid;gap:8px}
+#q-rows:empty{display:none}
+.quote-row{display:flex;justify-content:space-between;gap:16px;font-size:.9375rem;color:#b4afc4}
+.quote-row b{font-weight:600;color:#fff;white-space:nowrap;font-variant-numeric:tabular-nums}
+.quote-row.save b{color:var(--lilac)}
+.quote-total{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding-top:12px;border-top:1px solid rgba(255,255,255,.14)}
+#q-rows:empty + .quote-total{padding-top:0;border-top:0}
+.quote-total span{font:600 .9375rem var(--display)}
+.quote-total b{font:700 1.75rem/1.1 var(--display);letter-spacing:-.02em;color:var(--lilac);font-variant-numeric:tabular-nums;text-align:right}
+.quote .fine:empty{display:none}
+.total-line{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding-top:16px;border-top:1px solid var(--line2);color:var(--muted);font-size:.9375rem}
+.total-line b{font:700 1.375rem/1.1 var(--display);color:var(--purple);font-variant-numeric:tabular-nums}
+.card .btn{width:100%;min-height:54px}
+.note{font-size:.8125rem;color:var(--muted);text-align:center}
+.shirt-offer{display:flex;align-items:center;gap:10px;margin:0;padding:10px 14px;border-radius:12px;background:var(--lilac-soft);border:1px solid rgba(112,18,244,.22);color:var(--fg);font-size:.9375rem;line-height:1.4}
+.shirt-offer[hidden]{display:none}
+.shirt-offer svg{width:22px;height:22px;flex:none;fill:none;stroke:var(--purple);stroke-width:1.7;stroke-linejoin:round}
+.shirt-offer b{color:var(--purple)}
+.shirt-offer [data-shirt-left]{font-weight:600;white-space:nowrap}
+.how-two-copy .shirt-offer{margin-bottom:4px}
+.dark .shirt-offer{background:rgba(155,92,255,.14);border-color:rgba(155,92,255,.35);color:#fff}
+.dark .shirt-offer b{color:var(--lilac)}
+.dark .shirt-offer svg{stroke:var(--lilac)}
+.field label .opt{font-weight:400;color:var(--muted)}
+.assure-mini{list-style:none;margin:-4px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.assure-mini li{display:inline-flex;align-items:center;gap:7px;font:600 .8125rem var(--display);color:var(--purple);background:var(--lilac-soft);border-radius:6px;padding:6px 10px}
+.assure-mini li::before{content:"";width:9px;height:7px;background:var(--purple);transform:skewX(-22deg)}
+.book-under{justify-self:start}
+.sheet-card #book-form .btn[type=submit]{min-height:54px}
+.done-msg{display:grid;gap:14px;text-align:center;padding-block:16px}
+.done-msg h3{font-size:1.75rem}
+/* Out of the tour area: ways to support from anywhere */
+.far{display:grid;gap:12px;text-align:left}
+.far-opts{display:grid;gap:12px}
+.far-opts[hidden]{display:none}
+.far-lead{margin:0;font-size:.9375rem;line-height:1.45;color:var(--muted)}
+.far-opt{display:grid;gap:8px;padding:16px;border-radius:14px;border:1.5px solid var(--line2);background:#fff}
+.far-opt b{font:700 1.0625rem/1.25 var(--display);color:var(--fg)}
+.far-opt span{font-size:.9375rem;line-height:1.45;color:var(--muted)}
+.nd.is-far .nd-pick{grid-template-columns:repeat(2,minmax(0,1fr))}
+.done-check{justify-self:center;width:56px;height:56px;border-radius:50%;display:grid;place-items:center;background:var(--purple);box-shadow:0 0 0 8px rgba(112,18,244,.12)}
+.done-check::after{content:"\2713";color:#fff;font:800 1.625rem/1 var(--display)}
+.nd-step.nd-one{grid-template-columns:minmax(0,1fr);text-align:left}
+.nd-opts{display:grid;gap:12px;text-align:left;margin-top:2px}
+.nd-opt{display:flex;flex-direction:column;gap:10px;padding:16px;border-radius:14px;border:1.5px solid var(--purple);background:#fff;box-shadow:0 0 0 4px rgba(112,18,244,.08)}
+.nd-opt-h{display:flex;align-items:center;gap:10px}
+.nd-opt-h b{font:700 1.0625rem/1.3 var(--display);color:var(--fg)}
+.nd-ico{width:34px;height:34px;flex:none;padding:7px;border-radius:10px;background:var(--lilac-soft);fill:none;stroke:var(--purple);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.nd-opt .nd-sub{margin:0}
+.nd-act{margin-top:auto;display:grid;gap:8px}
+.nd .fine:empty{display:none}
+.nd-pick{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.nd-pick button{display:grid;justify-items:center;gap:6px;padding:12px 6px;border-radius:14px;border:1.5px solid var(--line2);background:#fff;font:700 .8125rem/1.2 var(--display);color:var(--fg);cursor:pointer;transition:border-color .15s,background .15s}
+.nd-pick button.is-on{border-color:var(--purple);background:var(--lilac-soft);color:var(--purple)}
+.nd-pick button .nd-ico{background:var(--lilac-soft)}
+.nd-pick button.is-on .nd-ico{background:#fff}
+.nd-pick button:focus-visible{outline:2px solid var(--purple);outline-offset:2px}
+@media (max-width:779px){
+  .nd-opt:not(.is-on){display:none}
+  .nd-opt-h{display:none}
+}
+@media (min-width:780px){
+  #name-sheet .sheet-card:has(.nd){width:min(980px,100%)}
+  .nd-pick{display:none}
+  .nd-opts{grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+  .nd.is-far .nd-opts{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .nd-opt{border-color:var(--line);box-shadow:none}
+  .nd-opt:first-child{border-color:var(--purple);box-shadow:0 0 0 4px rgba(112,18,244,.08)}
+  .nd .share-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .nd > h3,.nd > p.muted{max-width:620px;justify-self:center}
+  .nd .nf-done-van{max-width:520px;justify-self:center;width:100%}
+}
+.nd-steps{list-style:none;margin:2px 0 0;padding:0;display:grid;gap:12px;text-align:left}
+.nd-step{display:grid;grid-template-columns:36px minmax(0,1fr);gap:12px;padding:16px;border-radius:14px;border:1.5px solid var(--line);background:#fff;opacity:.5;transition:opacity .25s,border-color .25s,box-shadow .25s}
+.nd-step.is-on{opacity:1;border-color:var(--purple);box-shadow:0 0 0 4px rgba(112,18,244,.08)}
+.nd-step.is-done{opacity:1}
+.nd-n{width:36px;height:36px;border-radius:10px;display:grid;place-items:center;font:800 1rem/1 var(--display);color:#fff;background:var(--muted)}
+.nd-step.is-on .nd-n,.nd-step.is-done .nd-n{background:var(--purple)}
+.nd-step.is-done .nd-n{font-size:0}
+.nd-step.is-done .nd-n::after{content:"\2713";font-size:1.125rem}
+.nd-body{display:grid;gap:8px;align-content:start}
+.nd-body b{font:700 1.0625rem/1.3 var(--display);color:var(--fg)}
+.nd-sub{color:var(--muted);font-size:.9375rem;line-height:1.45}
+.nd-link{justify-self:start;background:none;border:0;padding:2px 0;font:600 .875rem var(--display);color:var(--purple);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.nd-share{display:grid;gap:10px}
+.nd .share-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.nd .fine:empty{display:none}
+.sheet-card .nd .share-grid .btn{min-height:44px;padding:0 6px;font-size:.8125rem}
+.share-ride{display:grid;gap:12px;padding:16px;border-radius:12px;background:var(--lilac-soft);border:1.5px solid var(--lilac);text-align:left}
+.share-ride-t{font:700 1.0625rem/1.3 var(--display);color:var(--fg)}
+.share-ride-msg{font-size:.875rem;line-height:1.5;overflow-wrap:anywhere;color:var(--muted);background:#fff;border-radius:8px;padding:10px 12px}
+.share-ride .share-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.sheet-card .share-ride .btn{min-height:46px;padding:0 8px}
+.booking{margin:0;text-align:left;white-space:pre-wrap;overflow-wrap:anywhere;font:400 .875rem/1.6 var(--body);color:var(--muted);background:var(--soft);border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+@media (max-width:860px){.book{grid-template-columns:1fr}}
+@media (max-width:520px){.two,.picks,.extra{grid-template-columns:1fr}.addr{grid-template-columns:1fr 1fr}.addr-city{grid-column:1/-1}}
+
+/* Share */
+.share{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(32px,6vw,88px);align-items:center}
+.share-head{display:grid;gap:16px}
+.share-pop{display:grid;gap:14px}
+.share-pop .share-msg{margin:0}
+.follow{display:grid;gap:22px}
+.follow-head{display:grid;gap:14px;max-width:660px}
+.follow-links{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.follow-link{display:flex;align-items:center;gap:12px;padding:14px 16px;border-radius:16px;border:1px solid var(--line2);background:var(--card);color:var(--fg);text-decoration:none;transition:border-color .2s,background .2s}
+a.follow-link:hover{border-color:var(--lilac);background:rgba(155,92,255,.12)}
+.follow-ico{width:44px;height:44px;flex:none;border-radius:12px;display:grid;place-items:center;background:linear-gradient(135deg,var(--purple),var(--lilac));color:#fff}
+.follow-ico svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.follow-txt{display:grid;gap:2px;min-width:0}
+.follow-txt b{font:700 1rem/1.2 var(--display)}
+.follow-txt span{font-size:.875rem;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.follow-cta{margin-left:auto;font:700 .875rem var(--display);color:var(--accent)}
+.follow-link.is-soon{opacity:.75}
+.follow-sub{margin:10px 0 0;font:700 1.125rem/1.3 var(--display)}
+.follow-feed{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.feed-card{display:grid;align-content:start;border-radius:16px;overflow:hidden;border:1px solid var(--line);background:var(--card);color:var(--fg);text-decoration:none}
+a.feed-card:hover{border-color:var(--lilac)}
+.feed-thumb{position:relative;display:block;aspect-ratio:16/10;overflow:hidden;background:radial-gradient(120% 90% at 50% 100%,#3a2470 0,#1c1530 60%,#141018 100%)}
+.feed-thumb img{width:100%;height:100%;object-fit:cover;display:block}
+.feed-thumb.cut img{object-fit:contain;padding:10px 14px}
+.feed-card.soon .feed-thumb img{filter:saturate(.85) brightness(.72)}
+.feed-tag{position:absolute;left:10px;top:10px;padding:5px 9px;border-radius:7px;background:rgba(14,16,18,.78);font:700 .6875rem/1 var(--display);letter-spacing:.06em;text-transform:uppercase;color:#fff}
+.feed-play{position:absolute;inset:0;margin:auto;width:52px;height:52px;border-radius:50%;background:rgba(14,16,18,.7)}
+.feed-play::after{content:"";position:absolute;left:21px;top:16px;border-left:15px solid #fff;border-top:10px solid transparent;border-bottom:10px solid transparent}
+.feed-body{display:grid;gap:4px;padding:12px 14px 14px}
+.feed-body b{font:700 1rem/1.3 var(--display)}
+.feed-meta{font-size:.8125rem;color:var(--muted)}
+@media (max-width:760px){
+  .follow-links{grid-template-columns:minmax(0,1fr)}
+  .follow-feed{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:20px;gap:12px;margin:0 -20px;padding:0 20px 6px;scrollbar-width:none}
+  .follow-feed::-webkit-scrollbar{display:none}
+  .feed-card{flex:0 0 78%;scroll-snap-align:start}
+}
+.share-card{gap:16px}
+.share-msg{font:500 1.0625rem/1.5 var(--display);background:var(--field);border:1px solid var(--line);border-radius:12px;padding:16px 18px;overflow-wrap:anywhere}
+.share-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.share-card .share-grid .btn{width:100%;min-height:50px;padding:0 12px}
+.sh-hint:not(:empty){min-height:1.2em}
+.link-line{overflow-wrap:anywhere;-webkit-user-select:all;user-select:all}
+@media (max-width:860px){.share{grid-template-columns:1fr}}
+@media (max-width:460px){.share-card .share-grid .btn,.share-ride .btn{font-size:.8125rem;padding:0 4px}}
+
+/* FAQ */
+.faq{border-top:1px solid var(--line2)}
+details{border-bottom:1px solid var(--line2)}
+summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:24px;padding:22px 0;font:600 1.125rem/1.4 var(--display);letter-spacing:-.01em}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"";flex:none;width:12px;height:12px;margin-top:6px;background:linear-gradient(var(--purple),var(--purple)) center/12px 2px no-repeat,linear-gradient(var(--purple),var(--purple)) center/2px 12px no-repeat;transition:transform .25s}
+details[open] summary::after{transform:rotate(45deg)}
+details p{color:var(--muted);padding-bottom:22px;max-width:36em}
+
+/* Sheets (city request, names) */
+.sheet{position:fixed;inset:0;z-index:70;display:grid;place-items:center;padding:16px}
+.sheet-back{position:absolute;inset:0;background:rgba(8,9,11,.72);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px)}
+.sheet-card{position:relative;width:min(560px,100%);max-height:calc(100dvh - 32px);overflow:auto;background:#fff;border-radius:18px;padding:clamp(20px,4vw,32px);line-height:1.6;border-top:6px solid var(--purple)}
+.sheet-card form{display:grid;gap:16px}
+.bk-step{display:grid;gap:16px}
+.xp{display:grid;gap:10px;margin:-2px 0 6px}
+.xp-kicker{margin:0;font:700 .75rem/1 var(--display);letter-spacing:.16em;text-transform:uppercase;color:var(--purple)}
+.xp-rail{list-style:none;margin:0 calc(-1*clamp(20px,4vw,32px));padding:2px clamp(20px,4vw,32px) 4px;display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:clamp(20px,4vw,32px);scrollbar-width:none}
+.xp-rail::-webkit-scrollbar{display:none}
+.xp-card{flex:0 0 84%;scroll-snap-align:start;display:grid;align-content:start;gap:4px;padding:0 0 4px}
+.xp-card[hidden]{display:none}
+.xp-pic{position:relative;aspect-ratio:3/2;border-radius:16px;overflow:hidden;background:#efe9fb;margin-bottom:8px;box-shadow:0 1px 0 rgba(20,10,40,.06)}
+.xp-pic img,.xp-pic > svg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.xp-pic > svg[viewBox="0 0 640 320"]{object-fit:contain;padding:6px;background:linear-gradient(180deg,#faf8ff,#ece4fb)}
+.xp-card b{font:800 1.0625rem/1.25 var(--display);color:var(--fg)}
+.xp-card > span{font-size:.9rem;line-height:1.45;color:var(--muted)}
+.xp-card > span b{font:inherit;font-weight:700;color:var(--purple)}
+.xp-dots{display:flex;justify-content:center;gap:6px}
+.xp-dots i{width:7px;height:7px;border-radius:50%;background:var(--line2);transition:background .2s,width .2s}
+.xp-dots i.on{width:18px;border-radius:4px;background:var(--purple)}
+@media (min-width:601px){.xp-card{flex-basis:72%}}
+.bk-count{margin:0;font:700 .75rem/1.2 var(--display);letter-spacing:.14em;text-transform:uppercase;color:var(--purple)}
+.bk-count:focus{outline:none}
+.bk-top{display:flex;align-items:center;gap:14px}
+.bk-start{width:100%;margin-top:4px}
+/* Pre-book (out-of-town stops): just pick services, no prices or job details */
+#book-form.is-prebook .picks small,#book-form.is-prebook .bundle,#book-form.is-prebook #clean-extra,#book-form.is-prebook #notes-field,
+#book-form.is-prebook #quote,#book-form.is-prebook .assure-mini,#book-form.is-prebook .bk-sched,#book-form.is-prebook .total-line{display:none!important}
+.pre-fine{display:none;margin:0;text-align:center}
+#book-form.is-autopre .pre-fine{display:block}
+.bk-match{margin:-4px 0 0;text-align:center}
+#book-form.is-prebook .bk-match{display:none}
+.area-note{margin:0;padding:12px 14px;border-radius:12px;background:var(--lilac-soft);border:1px solid rgba(112,18,244,.2);color:var(--fg);font-size:.875rem;line-height:1.45}
+.area-note[hidden]{display:none}
+.area-note b{color:var(--purple)}
+#book-form.is-prebook .pre-fine{display:block}
+.bk-half{margin:0;text-align:center;font-size:.9375rem;line-height:1.45;color:var(--fg)}
+.bk-half b{color:var(--purple)}
+/* What you get: all four at a glance, two by two */
+.bk-intro .xp-rail{display:grid;grid-template-columns:1fr 1fr;gap:16px 12px;overflow:visible;margin:0;padding:0}
+.bk-intro .xp-card{padding:0}
+.bk-intro .xp-pic{margin-bottom:6px;border-radius:14px}
+.bk-intro .xp-card b{font-size:.9375rem;line-height:1.25}
+.bk-intro .xp-card > span{font-size:.8125rem;line-height:1.4}
+.bk-intro .xp-dots{display:none}
+.bk-start-note{margin:-6px 0 0;text-align:center}
+.bk-back{border:1px solid var(--line2);background:#fff;border-radius:10px;padding:8px 12px;font:600 .875rem var(--display);color:var(--fg);cursor:pointer;flex:none;white-space:nowrap}
+.bring > .legend{display:none}
+.bundle{margin:8px 0 14px}
+.bundle-h{display:block;margin-bottom:8px;font:700 .75rem var(--display);letter-spacing:.14em;text-transform:uppercase;color:var(--purple)}
+.bundle-ladder{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.bundle-ladder li{padding:10px 6px;border:1.5px solid var(--line2);border-radius:12px;background:#fff;text-align:center;transition:background .2s,border-color .2s}
+.bundle-ladder b{display:block;font:800 1.0625rem/1.1 var(--display);color:var(--purple)}
+.bundle-ladder span{display:block;margin-top:3px;font-size:.8125rem;line-height:1.2;color:var(--muted)}
+.bundle-ladder li.is-on{background:var(--purple);border-color:var(--purple)}
+.bundle-ladder li.is-on b,.bundle-ladder li.is-on span{color:#fff}
+@media (prefers-reduced-motion:reduce){.bundle-ladder li{transition:none}}
+.bk-back:hover{border-color:var(--purple);color:var(--purple)}
+.sheet-card #book-form .bk-next{min-height:54px}
+#note1:empty,#note2:empty{display:none}
+.sheet-card h3{font-size:1.5rem;padding-right:40px}
+.sheet-card .btn{width:100%;min-height:52px}
+.sheet-x{position:absolute;top:12px;right:12px;width:44px;height:44px;border-radius:10px;border:1.5px solid var(--line2);background:transparent;color:var(--muted);font-size:1.375rem;line-height:1;cursor:pointer}
+@media (max-width:600px){.sheet{place-items:end center;padding:0}.sheet-card{border-radius:18px 18px 0 0;max-height:92dvh;padding-bottom:calc(20px + env(safe-area-inset-bottom,0px))}}
+
+/* Name picker: a click-through form with a live van preview */
+#name-sheet .sheet-card:has(.nf){width:min(960px,100%)}
+.nf{display:grid;gap:16px;grid-template-columns:minmax(0,1fr);grid-template-areas:"top" "main" "van" "nav"}
+.nf-top{grid-area:top;display:flex;align-items:center;gap:12px;padding-right:52px;min-height:28px}
+.nf-count{font:700 .75rem/1 var(--display);letter-spacing:.14em;text-transform:uppercase;color:var(--purple);white-space:nowrap}
+.nf-bar{flex:1;height:4px;border-radius:4px;background:var(--line);overflow:hidden}
+.nf-bar i{display:block;height:100%;width:20%;border-radius:inherit;background:var(--purple);transition:width .35s}
+.nf-main{grid-area:main;display:grid;gap:14px;align-content:start}
+.nf-step{display:grid;gap:14px}
+.nf-step[hidden]{display:none}
+.sheet-card .nf h3{padding-right:0}
+.nf h3:focus{outline:none}
+.nf-van{grid-area:van;display:grid;gap:10px;align-content:start}
+.nf-nav{grid-area:nav;display:flex;gap:10px}
+.sheet-card .nf-nav .btn{width:auto;flex:1 1 auto}
+.sheet-card .nf-nav .nf-back{flex:0 0 auto;padding:0 22px}
+.nf-nav [hidden]{display:none}
+.nf-next.is-off{opacity:.45}
+.nf .note:empty{display:none}
+.nf-views{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;padding:4px;border-radius:12px;background:var(--soft);border:1px solid var(--line)}
+.nf-views button{min-height:40px;border:0;border-radius:9px;background:transparent;font:600 .8125rem/1.1 var(--display);color:var(--muted);cursor:pointer;padding:0 4px}
+.nf-views button[aria-pressed=true]{background:#fff;color:var(--purple);box-shadow:0 1px 4px rgba(30,10,70,.16)}
+.nf-views button:focus-visible{outline:2px solid var(--purple);outline-offset:1px}
+.nf-stage{position:relative;aspect-ratio:2/1;border-radius:14px;border:1px solid var(--line);background:radial-gradient(120% 80% at 50% 100%,#e9e2fa 0,#f6f3fd 55%,#fcfbff 100%);perspective:1100px;overflow:hidden}
+.nf-turn{position:absolute;inset:0}
+.vw{position:absolute;inset:3% 2%}
+.vw[hidden]{display:none}
+.vw svg{display:block;width:100%;height:100%;overflow:visible}
+.spot{cursor:pointer;outline:none}
+.spot-box{fill:rgba(155,92,255,.08);stroke:var(--lilac);stroke-width:1.4;stroke-dasharray:5 4;transition:fill .2s}
+.spot:hover .spot-box{fill:rgba(155,92,255,.2)}
+.spot:focus-visible .spot-box{stroke:var(--purple);stroke-width:2.4}
+.spot-hint{font-family:var(--body);font-weight:600;fill:#7a4fd6;text-anchor:middle;pointer-events:none}
+.nm{font-family:Caveat,"Bradley Hand","Segoe Print",cursive;font-weight:700;fill:#17142a;text-anchor:middle;dominant-baseline:middle;pointer-events:none}
+.spot.filled .spot-hint{display:none}
+.spot.ghost .nm{fill-opacity:.5}
+.spot.pulse .spot-box{animation:nf-pulse 1.4s ease-in-out infinite}
+@keyframes nf-pulse{50%{fill:rgba(155,92,255,.26);stroke:var(--purple)}}
+.spot-ok{display:none}
+.spot.on .spot-ok{display:inline}
+.spot.on .spot-box{fill:rgba(112,18,244,.04);stroke:var(--purple);stroke-width:2;stroke-dasharray:none}
+.nf-status{font-size:.875rem;line-height:1.45;color:var(--muted);text-align:center;min-height:1.45em}
+.nf-status.ok{color:var(--purple);font-weight:600}
+.bring{display:grid;gap:12px;padding-top:6px}
+.bring-pic{margin:0;border-radius:14px;border:1px solid var(--line);background:radial-gradient(120% 80% at 50% 100%,#e9e2fa 0,#f6f3fd 55%,#fcfbff 100%);overflow:hidden}
+.bring-pic svg{display:block;width:100%;height:auto}
+.bring-q{font:600 1.0625rem/1.4 var(--display);color:var(--fg)}
+.whose{display:grid;gap:10px}
+.whose-opt{display:grid;grid-template-columns:20px minmax(0,1fr);gap:12px;align-items:start;padding:14px 16px;border:1.5px solid var(--line2);border-radius:14px;background:#fff;cursor:pointer;transition:border-color .15s,background .15s}
+.whose-opt input{accent-color:var(--purple);width:18px;height:18px;margin:2px 0 0}
+.whose-opt b{display:block;font:700 1rem/1.3 var(--display);color:var(--fg)}
+.whose-opt small{display:block;margin-top:4px;font-size:.875rem;line-height:1.45;color:var(--muted)}
+.whose-opt:has(input:checked){border-color:var(--purple);background:var(--lilac-soft)}
+.whose-opt:has(input:checked) b{color:var(--purple)}
+.whose-opt:has(input:focus-visible){outline:2px solid var(--purple);outline-offset:2px}
+.consent[hidden]{display:none}
+.getphoto{gap:12px;padding-top:4px}
+.getphoto legend{padding:0;margin-bottom:12px}
+.getphoto-note{font-size:.875rem;margin:0}
+.yn{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.yn-opt{display:flex;align-items:center;justify-content:center;gap:8px;min-height:52px;border:1.5px solid var(--line2);border-radius:12px;font:600 1rem var(--display);cursor:pointer;background:#fff;transition:border-color .15s,background .15s}
+.yn-opt input{accent-color:var(--purple);width:18px;height:18px;margin:0}
+.yn-opt:has(input:checked){border-color:var(--purple);background:var(--lilac-soft);color:var(--purple)}
+.yn-opt:has(input:focus-visible){outline:2px solid var(--purple);outline-offset:2px}
+.bring-more{display:grid;gap:12px;grid-template-columns:minmax(0,1fr)}
+.bring-more .nf-van{grid-area:auto}
+.bring-more[hidden]{display:none}
+.book-send{transition:opacity .2s,box-shadow .2s,transform .2s}
+.book-send.is-off{opacity:.5}
+.book-send.is-ready{box-shadow:0 0 0 4px rgba(112,18,244,.18),0 12px 28px rgba(112,18,244,.35);animation:send-glow 1.6s ease-in-out 2}
+@keyframes send-glow{50%{box-shadow:0 0 0 8px rgba(112,18,244,.12),0 14px 32px rgba(112,18,244,.45)}}
+@media (prefers-reduced-motion:reduce){.book-send.is-ready{animation:none}}
+.nf-done-van{border-radius:14px;border:1px solid var(--line);background:radial-gradient(120% 80% at 50% 100%,#e9e2fa 0,#f6f3fd 55%,#fcfbff 100%);padding:10px}
+.nf-done-van svg{display:block;width:100%;height:auto}
+.nf-done-van .spot-box,.nf-done-van .spot-hint,.nf-done-van .spot .spot-ok,.nf-done-van .spot-hit{display:none}
+@media (min-width:780px){
+  .nf{grid-template-columns:minmax(0,5fr) minmax(0,7fr);grid-template-areas:"top top" "main van" "nav van";column-gap:32px;row-gap:18px}
+  .nf-nav{align-self:end}
+}
+@media (max-width:779px){.nf:not([data-step="2"]) .nf-van{display:none}}
+/* Step 1 is just the name: no van yet, narrower card on desktop */
+.nf[data-step="1"] .nf-van{display:none}
+@media (min-width:780px){
+  .nf[data-step="1"]{grid-template-columns:minmax(0,1fr);grid-template-areas:"top" "main" "nav"}
+  #name-sheet .sheet-card:has(.nf[data-step="1"]){width:min(560px,100%)}
+}
+.nf-pick b{color:var(--purple);font-weight:600}
+/* Tap hint: a hand tapping the first box until an area is picked */
+.tap-hint{pointer-events:none}
+.tap-hand{animation:tap-hand 1.6s ease-in-out infinite}
+.tap-hand path{fill:#fff;stroke:#17142a;stroke-width:1.8;stroke-linejoin:round}
+.tap-ring{fill:none;stroke:var(--purple);stroke-width:2.2;opacity:0;transform-box:fill-box;transform-origin:center;animation:tap-ring 1.6s ease-out infinite}
+@keyframes tap-hand{0%,100%{transform:translate(5px,7px)}40%,55%{transform:translate(0,0)}}
+@keyframes tap-ring{0%,38%{transform:scale(.3);opacity:0}46%{opacity:.95}100%{transform:scale(2.4);opacity:0}}
+@media (prefers-reduced-motion:reduce){.tap-hand,.tap-ring{animation:none}.tap-ring{opacity:.6}}
+/* Phones: the van sits directly above the name box, so when the keyboard opens
+   and the phone scrolls the box into view, the van is right there above it */
+@media (max-width:779px){
+  .nf{display:flex;flex-direction:column;gap:14px}
+  .nf-main,.nf-step:not([hidden]){display:contents}
+  .nf-top{order:0}
+  .nf-step>h3{order:1}
+  .nf-step>.muted{order:2}
+  .nf>.nf-van{order:3}
+  .nf-step>*{order:4}
+  .nf .two{grid-template-columns:1fr 1fr;gap:12px}
+  .nf .note{order:5}
+  .nf-nav{order:6}
+  .bring-more .nf-van{order:-1}
+  .nf-van{display:flex;flex-direction:column;gap:8px}
+  .bring-more .nf-van .nf-stage{order:1}
+  .bring-more .nf-van .nf-views{order:2}
+  .nf-van .nf-status{order:3;font-size:.8125rem}
+  .nf-views button{min-height:36px}
+}
+@media (max-width:440px){.nf-x{display:none}}
+@media (prefers-reduced-motion:reduce){.spot.pulse .spot-box{animation:none}}
+
+/* Footer + mobile bar */
+.band-foot{background:var(--paper);margin-bottom:-2px}
+footer{padding-block:48px;font-size:.875rem;color:var(--muted)}
+.foot{display:flex;justify-content:space-between;gap:28px;flex-wrap:wrap;align-items:flex-end}
+.foot .logo{width:220px}
+.foot p{margin-top:14px}
+.foot-r{display:grid;gap:6px;text-align:right}
+.foot-r a{color:#fff;font:600 .9375rem var(--display)}
+@media (max-width:600px){.foot-r{text-align:left}.how-blurb{display:none}}
+.sticky{display:none}
+@media (max-width:720px){
+  .sticky{display:flex;gap:10px;position:fixed;inset:auto 0 0;z-index:40;transform:translateY(110%);opacity:0;pointer-events:none;transition:transform .3s ease,opacity .3s ease;padding:12px max(16px,env(safe-area-inset-right,0px)) calc(12px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px));background:rgba(14,16,18,.94);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-top:1px solid rgba(255,255,255,.12)}
+  .sticky.on{transform:none;opacity:1;pointer-events:auto}
+  .sticky .btn{flex:1}
+  .sticky .btn:not(.btn-primary){color:#fff;border-color:rgba(255,255,255,.28)}
+  footer{padding-bottom:120px}
+}
+</style>
+</head>
+<body>
+
+{{SYMBOLS}}
+
+<nav class="nav dark" aria-label="Main">
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="Panels for Purpose, home"><svg class="logo logo-w" viewBox="{{LOCK_VB}}" aria-hidden="true"><use href="#lockup"/></svg><small>by Solar Fox</small></a>
+    <div class="nav-r">
+      <a class="btn btn-sm" href="#top" data-share>Share</a>
+      <a class="btn btn-primary btn-sm" href="#book" data-open="book-sheet">Book your spot</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero dark" id="top">
+  <div class="wrap">
+    <span class="status">Austin to the Rockies · 2027</span>
+    <h1><svg class="logo logo-w" viewBox="{{LOCK_VB}}" role="img" aria-label="Panels for Purpose"><use href="#lockup"/><line x1="484" y1="26" x2="462" y2="188" stroke="#fff" stroke-opacity=".55" stroke-width="4" stroke-linecap="round"/></svg></h1>
+    <p class="tagline">Every panel brings <span class="hl">more light.</span></p>
+    <p class="lede">I'm driving across America offering solar panel cleaning and other exterior services, with <strong>half of every job going to families facing Alzheimer's and dementia.</strong></p>
+    <div class="ctas">
+      <a class="btn btn-primary" href="#book" data-open="book-sheet"><svg class="ico-s" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>Book your spot</a>
+      <button class="btn btn-lilac" type="button" data-open="name-sheet"><svg class="ico-s" viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 16.5V9a2 2 0 0 1 2-2h9.5l4 4.5h1.5a2 2 0 0 1 2 2v3h-2"/><path d="M14 7v4.5h4M2.5 16.5h3M10.5 16.5h3"/><circle cx="8" cy="17" r="2"/><circle cx="16" cy="17" r="2"/></svg>Add a name to the van</button>
+    </div>
+  </div>
+  <div class="scene">
+    <div class="scene-photo">{{VANFX}}</div>
+    <div class="sched-wrap">
+    <button class="sched-nav prev" type="button" aria-label="Earlier stops" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+    <ol class="sched" aria-label="Tour schedule" tabindex="0">
+      <li class="now"><span class="tag">Start</span><span class="dot" aria-hidden="true"></span><b>Austin, TX</b><span class="when" data-dates>January 2027</span></li>
+      <li class="next"><span class="tag">Next</span><span class="dot" aria-hidden="true"></span><b>San Antonio, TX</b><span class="when">Jan–Feb</span></li>
+      <li><span class="tag"></span><span class="dot" aria-hidden="true"></span><b>Houston, TX</b><span class="when">February</span></li>
+      <li><span class="tag"></span><span class="dot" aria-hidden="true"></span><b>Dallas, TX</b><span class="when">February</span></li>
+      <li><span class="tag"></span><span class="dot" aria-hidden="true"></span><b>Arizona</b><span class="when">March</span></li>
+      <li><span class="tag"></span><span class="dot" aria-hidden="true"></span><b>Nevada</b><span class="when">April</span></li>
+      <li class="mile"><span class="tag">June 21</span><span class="dot" aria-hidden="true"></span><b>California</b><span class="when">April–June</span></li>
+      <li><span class="tag"></span><span class="dot" aria-hidden="true"></span><b>Utah</b><span class="when">July</span></li>
+      <li class="finish"><span class="tag">Finish</span><span class="dot" aria-hidden="true"></span><b>Colorado</b><span class="when">July 2027</span></li>
+    </ol>
+    <button class="sched-nav next" type="button" aria-label="Later stops" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+    </div>
+    <p class="sched-more"><a href="https://claude.ai/artifact/XmqbTXcXGCe26ugaizqTWw" target="_top">See every stop</a><span aria-hidden="true">·</span><button type="button" data-open="city-sheet">Request your city</button></p>
+  </div>
+  <div class="wrap hero-end">
+    <div class="facts-row">
+      <div><b>50%</b><span>of every job given</span></div>
+      <div><b id="h-jobs">0</b><span>jobs done</span></div>
+      <div><b id="h-raised">$0</b><span>raised so far</span></div>
+    </div>
+  </div>
+</header>
+{{BAND_HERO}}
+
+<section id="mission">
+  <div class="wrap">
+    <div class="mission-head">
+      <span class="label">Our mission</span>
+      <h2>Bring light to families facing Alzheimer's.</h2>
+      <p>Through Panels for Purpose, we offer solar panel cleaning and other exterior services to fund real support and raise awareness for families navigating Alzheimer’s and dementia.</p>
+      <p>When this disease enters the picture, it comes at you fast, and there’s a lot to figure out. It’s not just about adjusting as a family to provide the best care, but also figuring out how to keep living, thriving, and protecting your own mental health as a caregiver so it doesn’t consume your life too.</p>
+      <p>We also want to bring more awareness to the gaps in Medicaid and what it actually takes to support quality memory care.</p>
+      <blockquote class="mission-quote"><p>Most people don’t see how stretched the system is <span>until their own family is in it.</span></p></blockquote>
+      <p>If more people understood the reality, we’d put a lot more priority on funding care for our elders than on flashy city projects.</p>
+      <p>Half of every job goes directly toward helping these families and building a community where nobody feels alone on this journey.</p>
+    </div>
+  </div>
+</section>
+
+<section id="how" class="soft">
+  <div class="wrap">
+    <div class="how">
+      <span class="label">How it works</span>
+      <h2 class="how-title">Two ways to help.</h2>
+      <p class="how-lead">Do one, or do both.</p>
+      <ol class="how-steps">
+        <li>
+          <h4>Book a service</h4>
+          <div class="how-two">
+            <div class="svc-grid"><a class="svc-tile" href="#book" data-book="sv-clean" aria-label="Book solar panels"><img src="img/svc-solar.webp" width="800" height="600" loading="lazy" alt=""><span>Solar panels</span></a><a class="svc-tile" href="#book" data-book="sv-window" aria-label="Book windows"><img src="img/svc-window.webp" width="800" height="600" loading="lazy" alt=""><span>Windows</span></a><a class="svc-tile" href="#book" data-book="sv-gutter" aria-label="Book gutters"><img src="img/svc-gutter.webp" width="800" height="600" loading="lazy" alt=""><span>Gutters</span></a><a class="svc-tile" href="#book" data-book="sv-wash" aria-label="Book pressure washing"><img src="img/svc-wash.webp" width="800" height="600" loading="lazy" alt=""><span>Pressure washing</span></a><a class="svc-tile" href="#book" data-book="sv-car" aria-label="Book car wash"><img src="img/svc-car.webp" width="800" height="600" loading="lazy" alt=""><span>Car wash</span></a><a class="svc-tile" href="#book" data-book="sv-conduit" aria-label="Book painted conduit"><img src="img/svc-conduit.webp" width="800" height="600" loading="lazy" alt=""><span>Painted conduit</span></a></div>
+            <div class="how-two-copy">
+              <p class="how-blurb">Book a cleaning for your home: solar panels, windows, gutters, pressure washing and more. You pay after the job is done, and half of what you pay goes to families facing dementia.</p>
+              <p class="shirt-offer" data-shirt hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 3.5L4 6l-2 4.5 3.2 1.6L6.5 10v10.5h11V10l1.3 2.1 3.2-1.6L20 6l-4.5-2.5c-.6 1.4-1.9 2.3-3.5 2.3S9.1 4.9 8.5 3.5z"/></svg><span><b>Free tour T-shirt</b> for the first <span data-shirt-total>10</span> <span data-shirt-city>Austin</span> bookings<span data-shirt-left></span></span></p>
+              <div class="how-links"><a href="#book" data-open="book-sheet">Book your spot</a></div>
+            </div>
+          </div>
+        </li>
+        <li>
+          <h4>Add a name to the van &amp; share</h4>
+          <div class="names-panel dark">
+            <div class="names-copy">
+              <span class="label">Names on the van</span>
+              <h3>Bring someone you love along for the ride.</h3>
+              <p>Add the name of someone who has lived with Alzheimer's or dementia: a parent, grandparent, friend or neighbor, here now or remembered. Their name goes on the van and comes on this adventure with us, to places they may not be able to go anymore.</p>
+              <p>You can also honor the people who care for them: a caregiver or nurse who has been an angel, a care home that treats residents like family, or anyone doing great things for this cause.</p>
+              <p class="fine">Please only add a name with permission from them, their family or the care home.</p>
+            </div>
+            <figure class="how-van"><svg viewBox="0 0 640 320" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The Panels for Purpose van with names on its side, and a hand peeling the backing off a new name, Grandpa Joe">
+<defs>
+<radialGradient id="vp-sh"><stop offset="0" stop-color="#1a1530" stop-opacity=".34"/><stop offset=".6" stop-color="#1a1530" stop-opacity=".14"/><stop offset="1" stop-color="#1a1530" stop-opacity="0"/></radialGradient>
+<linearGradient id="vp-flap" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#ddd7ea"/><stop offset="1" stop-color="#ffffff"/></linearGradient>
+<filter id="vp-ds" x="-30%" y="-30%" width="160%" height="170%"><feDropShadow dx="0" dy="3" stdDeviation="3" flood-color="#1a1530" flood-opacity=".25"/></filter>
+</defs>
+<ellipse cx="277.1" cy="298.2" rx="268" ry="17" fill="url(#vp-sh)" transform="rotate(3.2 277.1 298.2)"/>
+<image href="img/van-name-p.webp" x="39.5" y="6.0" width="561" height="300.2"/>
+<g font-family="Caveat, 'Bradley Hand', 'Segoe Print', cursive" font-weight="700" fill="#17142a" fill-opacity=".85" text-anchor="middle">
+<text x="107.9" y="180.9" font-size="24" transform="rotate(-3 107.9 180.9)">Rose</text>
+<text x="364.9" y="196.4" font-size="19" transform="rotate(-1 364.9 196.4)">Dad</text>
+</g>
+<g transform="rotate(-2.2 236 182)">
+<text x="234" y="191" font-family="Caveat, 'Bradley Hand', 'Segoe Print', cursive" font-weight="700" font-size="30" fill="#17142a" text-anchor="middle" textLength="124" lengthAdjust="spacingAndGlyphs">Grandpa Joe</text>
+<path d="M162 165H292L312 179V200H162Z" fill="#fff" fill-opacity=".3" stroke="#bdb5cc" stroke-width="1"/>
+<path d="M292 165L312 179Q322 160 331 146Q309 148 292 165Z" fill="url(#vp-flap)" stroke="#bdb5cc" stroke-width="1" filter="url(#vp-ds)"/>
+</g>
+<g transform="translate(331 146) rotate(-58) scale(.42)" filter="url(#vp-ds)"><path d="M186 -40H760V34H186Z" fill="#7012f4"/><path d="M96 -40H190V34H96Z" fill="#7012f4"/><path d="M92 -42H102V36H92Z" fill="#5b0bd0"/><path d="M94 -36Q60 -40 40 -30Q30 -24 34 -16L92 -2Z" fill="#eab793" stroke="#c48a64" stroke-width="1.4" stroke-linejoin="round"/><path d="M92 -8Q60 -14 18 -10Q4 -9 3 -2Q3 5 16 5Q56 6 92 8Z" fill="#eab793" stroke="#c48a64" stroke-width="1.4" stroke-linejoin="round"/><path d="M92 6Q66 8 52 14Q42 19 48 26Q60 30 92 26Z" fill="#eab793" stroke="#c48a64" stroke-width="1.4" stroke-linejoin="round"/><path d="M92 22Q72 26 62 32Q56 38 64 40Q78 40 94 34Z" fill="#eab793" stroke="#c48a64" stroke-width="1.4" stroke-linejoin="round"/><path d="M58 -32Q30 -28 12 -20Q2 -16 6 -10Q10 -6 20 -10Q40 -18 62 -20Z" fill="#eab793" stroke="#c48a64" stroke-width="1.4" stroke-linejoin="round"/><path d="M94 -38Q110 -38 110 -2Q110 34 94 36Z" fill="#eab793"/></g>
+</svg></figure>
+            <div class="van-card" id="names">
+              <div class="count" id="n-count">0</div>
+              <p class="muted" id="n-label">names on the van so far</p>
+              <div class="name-group" id="n-van-wrap" hidden><span class="name-tag">On the van</span><div class="name-chips" id="n-chips"></div></div>
+              <div class="name-group" id="n-soon-wrap" hidden><span class="name-tag" id="n-soon-tag">Riding soon</span><div class="name-chips soon" id="n-soon"></div></div>
+              <button class="btn btn-lilac" type="button" data-open="name-sheet">Add a name to the van</button>
+              <a class="van-card-share" href="#top" data-share>Share this page</a>
+            </div>
+          </div>
+        </li>
+      </ol>
+      <p class="how-foot">Every dollar raised is posted on this page. <a href="#impact">See where the money goes</a></p>
+    </div>
+  </div>
+</section>
+
+<section id="why" class="dark">
+  <div class="wrap">
+    <div class="story-copy">
+      <span class="label">Why I'm doing this</span>
+      <h2>Inspired by my dad.</h2>
+      <p>My dad has early-onset Alzheimer's and lives in memory care. Our family knows what it's like to watch someone you love go through this. Every time I visit, I see how hard his caregivers work, and how much they do with how little.</p>
+      <p>I clean solar panels for a living, so I'm turning that work into support for people like my dad, the caregivers who look after them, and families like mine. If your family is going through this too, this is for you.</p>
+      <p class="pull">Every job counts twice: once on your roof, and once for a family that needs it.</p>
+      <span class="sig">Founder, Solar Fox</span>
+    </div>
+  </div>
+</section>
+
+<section id="journey" class="soft">
+  <div class="wrap follow" id="follow">
+    <div class="follow-head">
+      <span class="label">Follow the journey</span>
+      <h2>Ride along from Austin to the Rockies.</h2>
+      <p class="muted">New videos and photos from every stop. Follow along and watch the names on the van go places.</p>
+    </div>
+    <div class="follow-links" id="follow-links"></div>
+    <h3 class="follow-sub">Latest from the road</h3>
+    <div class="follow-feed" id="follow-feed"></div>
+  </div>
+</section>
+
+<section id="impact">
+  <div class="wrap impact">
+    <div class="impact-head">
+      <span class="label">Where the money goes</span>
+      <h2>Every dollar, posted here.</h2>
+      <p>Half of the service price of every completed, paid job goes to helping families facing dementia, starting with respite care so Austin caregivers can take a real break. I'm finalizing our nonprofit partner now, and every gift will be listed here with its receipt.</p>
+    </div>
+    <div class="panel" aria-label="Donation tracker">
+      <div class="raised" id="t-raised">$0</div>
+      <p class="muted">raised for families so far. No cap: every job from Austin to Colorado adds to it.</p>
+      <div class="impact-stats">
+        <div><b id="t-jobs">0</b><span>jobs completed</span></div>
+        <div><b id="t-names">0</b><span>names on the van</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<section id="faq" class="soft">
+  <div class="wrap split">
+    <div class="split-head">
+      <span class="label">Questions</span>
+      <h2>Good questions.</h2>
+    </div>
+    <div class="faq">
+      <details><summary>Where does the money go?</summary><p>Half of the service price of every completed, paid job goes to helping families facing Alzheimer's and dementia, starting with respite care for Austin caregivers. I'm finalizing our nonprofit partner, and every gift will be posted on this page with its receipt. With a bundle discount, it's half of the discounted price.</p></details>
+      <details><summary>When does the name go on the van?</summary><p>As soon as one of these happens: a friend you shared this page with books a cleaning and names them under "Who sent you?", you book a cleaning yourself, or you choose the $100 ride-along. Then I'll add your loved one's name to the van, take a photo and send it to you.</p></details>
+      <details><summary>Can I add a name if my loved one has passed away?</summary><p>Yes. Names of people who are living with dementia now and people we remember are both welcome. Please only add a name with your family's permission.</p></details>
+      <details><summary>Why June 21?</summary><p>It's the summer solstice, the day with the most light. For families living with dementia, many days feel dark, so we'll mark the brightest day of the year on the road in California, then finish the tour in Colorado in July.</p></details>
+      <details><summary>Is cleaning really worth it?</summary><p>Pollen, dust and bird droppings block sunlight, so dirty panels make less power. In Central Texas, cedar season alone can leave a visible film. Cleaning brings output closer to what you paid for.</p></details>
+      <details><summary>Do I need to be home?</summary><p>No. If I can reach the roof safely, you'll get a text and photos when I'm done.</p></details>
+    </div>
+  </div>
+</section>
+
+{{BAND_FOOT}}
+<footer class="dark">
+  <div class="wrap foot">
+    <div>
+      <a href="#top" aria-label="Panels for Purpose, back to top"><svg class="logo logo-w" viewBox="{{LOCK_VB}}" aria-hidden="true"><use href="#lockup"/></svg></a>
+      <p>Every panel brings more light. A Solar Fox campaign.</p>
+    </div>
+    <div class="foot-r">
+      <a href="tel:+17373770010">737-377-0010</a>
+      <a href="mailto:info@solarfoxservices.com">info@solarfoxservices.com</a>
+      <span>© 2026 Solar Fox</span>
+    </div>
+  </div>
+</footer>
+
+<div class="sheet" id="book-sheet" hidden>
+  <div class="sheet-back" data-close></div>
+  <div class="sheet-card" role="dialog" aria-modal="true" aria-labelledby="book-title">
+    <button class="sheet-x" type="button" data-close aria-label="Close">×</button>
+    <form id="book-form" novalidate>
+      <h3 id="book-title">Book your Austin visit</h3>
+      <div class="bk-step bk-intro" data-bstep="0">
+      {{XP}}
+      <p class="bk-half"><b>Half</b> of what you pay goes to families facing Alzheimer's and dementia.</p>
+      <button class="btn btn-primary bk-next bk-start" type="button" data-next="1">Start my booking</button>
+      <p class="fine bk-start-note">About 2 minutes · No payment now</p>
+      <p class="fine bk-match">Not in Austin? We'll match you to your tour stop.</p>
+      </div>
+      <div class="bk-step" data-bstep="1" hidden>
+      <div class="bk-top">
+        <button class="bk-back" type="button" data-to="0" aria-label="Back to what comes with your booking">&#8592; Back</button>
+        <p class="bk-count" tabindex="-1" id="bk-step1-title">Step 1 of 3 · Your services</p>
+      </div>
+      <p class="muted bk-sched">I'll reach out within 24 hours to schedule.</p>
+      <ul class="assure-mini"><li>No payment now</li><li>Upfront pricing</li><li>You talk to me</li></ul>
+      <fieldset>
+        <span class="legend">What do you need?</span>
+        <div class="bundle" aria-label="Bundle and save">
+          <span class="bundle-h">Bundle and save</span>
+          <ol class="bundle-ladder">
+            <li data-tier="2"><b>$25 off</b><span>2 services</span></li>
+            <li data-tier="3"><b>$50 off</b><span>3 services</span></li>
+            <li data-tier="4"><b>$75 off</b><span>4 or more</span></li>
+          </ol>
+        </div>
+        <div class="picks">
+          <label class="pick" for="sv-clean"><input id="sv-clean" type="checkbox" name="svc" value="cleaning" checked> <span class="pick-t">Solar panel cleaning</span> <small>from $200</small></label>
+          <label class="pick" for="sv-window"><input id="sv-window" type="checkbox" name="svc" value="window"> <span class="pick-t">Window cleaning (outside)</span> <small>from $175</small></label>
+          <label class="pick" for="sv-gutter"><input id="sv-gutter" type="checkbox" name="svc" value="gutter"> <span class="pick-t">Gutter cleaning</span> <small>from $150</small></label>
+          <label class="pick" for="sv-wash"><input id="sv-wash" type="checkbox" name="svc" value="wash"> <span class="pick-t">Pressure washing</span> <small>from $100</small></label>
+          <label class="pick" for="sv-car"><input id="sv-car" type="checkbox" name="svc" value="car"> <span class="pick-t">Car wash</span> <small>from $115</small></label>
+          <label class="pick" for="sv-conduit"><input id="sv-conduit" type="checkbox" name="svc" value="conduit"> <span class="pick-t">Painted conduit</span> <small>from $150</small></label>
+        </div>
+        <div class="extra" id="clean-extra">
+          <span class="extra-title">Job details</span>
+          <div class="field" id="stories-field"><label for="f-stories">How many stories is your home?</label>
+            <select id="f-stories" required>
+              <option value="">Select</option>
+              <option value="1">1 story</option>
+              <option value="2">2 stories</option>
+              <option value="3">3 or more stories</option>
+            </select>
+          </div>
+          <div class="field" id="panels-field"><label for="f-panels">How many solar panels?</label><input id="f-panels" type="number" min="1" inputmode="numeric" placeholder="e.g. 24" required></div>
+          <div class="field" id="sqft-field"><label for="f-sqft">Home size (for gutters)</label>
+            <select id="f-sqft" required>
+              <option value="">Select</option>
+              <option value="2500">Up to 2,500 sq ft (most homes)</option>
+              <option value="3500">2,501 to 3,500 sq ft</option>
+              <option value="9999">Over 3,500 sq ft</option>
+              <option value="ns">Not sure</option>
+            </select>
+          </div>
+          <div class="field" id="conduit-field"><label for="f-conduit">Feet of conduit to paint</label>
+            <select id="f-conduit" required>
+              <option value="">Select</option>
+              <option value="40">Up to 40 ft (most homes)</option>
+              <option value="60">41 to 60 ft</option>
+              <option value="80">61 to 80 ft</option>
+              <option value="100">81 to 100 ft</option>
+              <option value="over">Over 100 ft</option>
+              <option value="ns">Not sure</option>
+            </select>
+          </div>
+          <div class="field" id="windows-field"><label for="f-windows">How many windows? (outside only)</label><input id="f-windows" type="number" min="1" inputmode="numeric" placeholder="e.g. 18" required></div>
+          <div class="field" id="washarea-field"><label for="f-washarea">Area to pressure wash (flat ground)</label>
+            <select id="f-washarea" required>
+              <option value="">Select</option>
+              <option value="300">Up to 300 sq ft, like a patio</option>
+              <option value="600">301 to 600 sq ft, like a 2-car driveway</option>
+              <option value="1000">601 to 1,000 sq ft</option>
+              <option value="big">Over 1,000 sq ft</option>
+              <option value="lot">A parking lot</option>
+            </select>
+          </div>
+          <div class="field" id="wash-field"><label for="f-wash">What needs pressure washing? (optional)</label><input id="f-wash" autocomplete="off" placeholder="Driveway, patio, walkway"></div>
+          <div class="field car-wide" id="carpkg-field"><span class="sublabel">Car wash package</span>
+            <div class="whose" role="radiogroup" aria-label="Car wash package">
+              <label class="whose-opt" for="f-pkg-wax"><input id="f-pkg-wax" type="radio" name="carpkg" value="wax" checked>
+                <span><b>Wash &amp; Wax</b><small class="pkg-price">$115 a vehicle</small><small>Full rinse, wheels and tires cleaned with their own brush, a two-bucket hand wash, a spot-free final rinse with pure water, a spray wax, streak-free outside glass and tire shine.</small></span></label>
+              <label class="whose-opt" for="f-pkg-ceramic"><input id="f-pkg-ceramic" type="radio" name="carpkg" value="ceramic">
+                <span><b>Ceramic Shine</b><small class="pkg-price">$160 a vehicle</small><small>Everything in the Wash &amp; Wax, plus bug and tar removal and a clay bar for smooth paint, with a spray ceramic sealant in place of the wax for more shine and water beading that lasts longer.</small></span></label>
+            </div>
+          </div>
+          <div class="field" id="cars-field"><label for="f-cars">How many vehicles?</label><input id="f-cars" type="number" min="0" max="20" inputmode="numeric" value="1"></div>
+          <label class="consent car-wide" for="f-big" id="big-field"><input id="f-big" type="checkbox"> I also have an RV, boat or oversized vehicle (photo quote)</label>
+          <p class="fine car-wide" id="car-fine">Outside of the vehicle only. We come to you.</p>
+        </div>
+      </fieldset>
+      <div class="field" id="notes-field"><label for="f-notes">Notes about the job <span class="opt">(optional)</span></label><textarea id="f-notes" rows="3" maxlength="600" placeholder="Spots that need extra attention, hard-to-reach panels, gate code, pets, anything I should know…"></textarea></div>
+      <div class="quote" id="quote">
+        <div id="q-rows"></div>
+        <div class="quote-total" aria-live="polite"><span>Your price</span><b id="q-total">—</b></div>
+        <p class="fine" id="q-note"></p>
+      </div>
+      <button class="btn btn-primary bk-next" type="button" data-next="2">Continue</button>
+      <p class="note" id="note1" aria-live="polite"></p>
+      </div>
+      <div class="bk-step" data-bstep="2" hidden>
+      <div class="bk-top">
+        <button class="bk-back" type="button" data-to="1" aria-label="Back to services">&#8592; Back</button>
+        <p class="bk-count" tabindex="-1" id="bk-step2-title">Step 2 of 3 · Your details</p>
+      </div>
+      <div class="two">
+        <div class="field"><label for="f-first">First name</label><input id="f-first" autocomplete="given-name" required></div>
+        <div class="field"><label for="f-last">Last name</label><input id="f-last" autocomplete="family-name" required></div>
+      </div>
+      <div class="two">
+        <div class="field"><label for="f-phone">Phone</label><input id="f-phone" type="tel" autocomplete="tel" required></div>
+        <div class="field"><label for="f-email">Email</label><input id="f-email" type="email" autocomplete="email" required></div>
+      </div>
+      <div class="field"><label for="f-street">Street address</label><input id="f-street" autocomplete="address-line1" placeholder="123 Main St" required></div>
+      <div class="addr">
+        <div class="field addr-city"><label for="f-city">City</label><input id="f-city" autocomplete="address-level2" placeholder="Austin" required></div>
+        <div class="field"><label for="f-state">State</label><select id="f-state" autocomplete="address-level1" required></select></div>
+        <div class="field"><label for="f-zip">ZIP</label><input id="f-zip" autocomplete="postal-code" inputmode="numeric" pattern="[0-9]{5}" maxlength="5" placeholder="78701" required></div>
+      </div>
+      <div class="field" id="shirt-field" data-shirt hidden><label for="f-shirt">Free T-shirt size <span class="opt">(while they last)</span></label>
+        <select id="f-shirt"><option value="">Select</option><option>S</option><option>M</option><option>L</option><option>XL</option><option>2XL</option><option>3XL</option><option value="No thanks">No thanks</option></select>
+      </div>
+      <div class="field"><label for="f-ref">Who sent you? (optional)</label><input id="f-ref" autocomplete="off" placeholder="A friend, or the name they're adding"></div>
+      <p class="area-note" id="area-note" aria-live="polite" hidden></p>
+      <button class="btn btn-primary bk-next" type="button" data-next="3">Continue</button>
+      <p class="note" id="note2" aria-live="polite"></p>
+      </div>
+      <div class="bk-step" data-bstep="3" hidden>
+      <div class="bk-top">
+        <button class="bk-back" type="button" data-to="2" aria-label="Back to your details">&#8592; Back</button>
+        <p class="bk-count" tabindex="-1" id="bk-step3-title">Step 3 of 3 · A name on the van</p>
+      </div>
+      <fieldset class="bring">
+        <span class="legend">Bring someone along</span>
+        <figure class="bring-pic">{{BKPEEL}}</figure>
+        <p class="bring-q">Whose name should ride on the van?</p>
+        <div class="whose" role="radiogroup" aria-label="Whose name should ride on the van">
+          <label class="whose-opt" for="f-bring-mine"><input id="f-bring-mine" type="radio" name="bring" value="mine">
+            <span><b>My name, as a thank-you</b><small>You're helping families facing Alzheimer's, and putting your name on the van is our way of saying thank you.</small></span></label>
+          <label class="whose-opt" for="f-bring-yes"><input id="f-bring-yes" type="radio" name="bring" value="yes">
+            <span><b>In honor of someone affected by Alzheimer's or dementia</b><small>A parent or grandparent living with it, someone you've lost to it, or a caregiver or nurse who looks after them.</small></span></label>
+          <label class="whose-opt" for="f-bring-no"><input id="f-bring-no" type="radio" name="bring" value="no"> <span><b>No thanks</b></span></label>
+        </div>
+        <div class="bring-more" id="bring-more" hidden>
+          <div class="field"><label for="f-vname">Name for the van</label><input id="f-vname" autocomplete="off" enterkeyhint="done" maxlength="24" placeholder="Grandpa Joe"></div>
+          {{BKVAN}}
+          <label class="consent" for="f-vok" id="vok-row"><input id="f-vok" type="checkbox"> I have permission from them, their family or the care home to put this name on the van.</label>
+        </div>
+      </fieldset>
+      <p class="total-line">Your price <b id="q-total2">—</b></p>
+      <button class="btn btn-primary book-send is-off" type="submit">Reserve my spot</button>
+      <p class="note" id="note">No payment now. I'll reach out within 24 hours.</p>
+      <p class="fine pre-fine">$25 holds your spot. It's refundable and comes off your price. You pay the rest after the job.</p>
+      </div>
+    </form>
+  </div>
+</div>
+
+<div class="sheet" id="share-sheet" hidden>
+  <div class="sheet-back" data-close></div>
+  <div class="sheet-card" role="dialog" aria-modal="true" aria-labelledby="share-title">
+    <button class="sheet-x" type="button" data-close aria-label="Close">×</button>
+    <form class="share-pop" onsubmit="return false">
+      <h3 id="share-title">Share Panels for Purpose</h3>
+      <p class="share-msg" id="share-msg"></p>
+      <div class="share-grid" id="sh-grid"></div>
+      <p class="fine sh-hint" id="sh-hint" aria-live="polite">Tag your posts #PanelsForPurpose.</p>
+      <p class="fine link-line" id="sh-url"></p>
+    </form>
+  </div>
+</div>
+
+<div class="sheet" id="city-sheet" hidden>
+  <div class="sheet-back" data-close></div>
+  <div class="sheet-card" role="dialog" aria-modal="true" aria-labelledby="city-title">
+    <button class="sheet-x" type="button" data-close aria-label="Close">×</button>
+    <form id="city-form" novalidate>
+      <h3 id="city-title">Bring Panels for Purpose to your city</h3>
+      <p class="muted">Tell me where you are and what you need. I'll reach out when the tour comes your way.</p>
+      <div class="two">
+        <div class="field"><label for="c-first">First name</label><input id="c-first" autocomplete="given-name" required></div>
+        <div class="field"><label for="c-last">Last name</label><input id="c-last" autocomplete="family-name" required></div>
+      </div>
+      <div class="field"><label for="c-phone">Phone</label><input id="c-phone" type="tel" autocomplete="tel" required></div>
+      <div class="field"><label for="c-street">Street address</label><input id="c-street" autocomplete="address-line1" placeholder="123 Main St" required></div>
+      <div class="addr">
+        <div class="field addr-city"><label for="c-city">City</label><input id="c-city" autocomplete="address-level2" required></div>
+        <div class="field"><label for="c-state">State</label><select id="c-state" autocomplete="address-level1" required></select></div>
+        <div class="field"><label for="c-zip">ZIP</label><input id="c-zip" autocomplete="postal-code" inputmode="numeric" pattern="[0-9]{5}" maxlength="5" required></div>
+      </div>
+      <fieldset>
+        <span class="legend">Which services do you want?</span>
+        <div class="picks">
+          <label class="pick" for="c-clean"><input id="c-clean" type="checkbox" name="csvc" value="Solar panel cleaning"> <span class="pick-t">Solar panel cleaning</span> <small>from $200</small></label>
+          <label class="pick" for="c-window"><input id="c-window" type="checkbox" name="csvc" value="Window cleaning (outside)"> <span class="pick-t">Window cleaning (outside)</span> <small>from $175</small></label>
+          <label class="pick" for="c-gutter"><input id="c-gutter" type="checkbox" name="csvc" value="Gutter cleaning"> <span class="pick-t">Gutter cleaning</span> <small>from $150</small></label>
+          <label class="pick" for="c-wash"><input id="c-wash" type="checkbox" name="csvc" value="Pressure washing"> <span class="pick-t">Pressure washing</span> <small>from $100</small></label>
+          <label class="pick" for="c-car"><input id="c-car" type="checkbox" name="csvc" value="Car wash"> <span class="pick-t">Car wash</span> <small>from $115</small></label>
+          <label class="pick" for="c-conduit"><input id="c-conduit" type="checkbox" name="csvc" value="Painted conduit"> <span class="pick-t">Painted conduit</span> <small>from $150</small></label>
+        </div>
+      </fieldset>
+      <button class="btn btn-primary" type="submit">Request my city</button>
+      <p class="note" id="c-note">No commitment. I'll reach out before the tour comes to you.</p>
+    </form>
+  </div>
+</div>
+
+<div class="sheet" id="name-sheet" hidden>
+  <div class="sheet-back" data-close></div>
+  <div class="sheet-card" role="dialog" aria-modal="true" aria-labelledby="name-title">
+    <button class="sheet-x" type="button" data-close aria-label="Close">×</button>
+    <form id="name-form" novalidate>
+      <div class="nf" data-step="1">
+        <div class="nf-top"><span class="nf-count" id="nf-count">Step 1 of 5</span><span class="nf-bar"><i id="nf-bar"></i></span></div>
+        <div class="nf-main">
+          <div class="nf-step" data-step="1">
+            <h3 id="name-title" tabindex="-1">What name would you like displayed on the van?</h3>
+            <p class="muted">Someone who has lived with Alzheimer's or dementia, or someone who cares for them, like a caregiver, nurse or care home. Type the name the way you want it written.</p>
+            <div class="field"><label for="m-loved">Name for the van</label><input id="m-loved" autocomplete="off" enterkeyhint="done" maxlength="24" placeholder="Grandpa Joe" required></div>
+          </div>
+          <div class="nf-step" data-step="2" hidden>
+            <h3 tabindex="-1">Where should <span class="nf-who">they</span> ride?</h3>
+            <p class="muted nf-pick">Choose a side of the van, then <b>tap a dashed box</b> to place the name.</p>
+          </div>
+          <div class="nf-step" data-step="3" hidden>
+            <h3 tabindex="-1">Who is <span class="nf-who">them</span> to you?</h3>
+            <div class="field"><label for="m-rel">They are</label>
+              <select id="m-rel" required aria-label="who they are to you">
+                <option value="">Select</option>
+                <option>My mom</option><option>My dad</option><option>My grandparent</option><option>My spouse or partner</option><option>My friend</option>
+                <option>A caregiver or nurse</option><option>A care home or facility</option><option>Someone helping the cause</option><option>Other</option>
+              </select>
+            </div>
+          </div>
+          <div class="nf-step" data-step="4" hidden>
+            <h3 tabindex="-1">And who's adding <span class="nf-who">them</span>?</h3>
+            <p class="muted">So we can send you a photo of the name on the van.</p>
+            <div class="two">
+              <div class="field"><label for="m-you">First name</label><input id="m-you" autocomplete="given-name" required></div>
+              <div class="field"><label for="m-last">Last name</label><input id="m-last" autocomplete="family-name" required></div>
+            </div>
+            <div class="field"><label for="m-phone">Phone</label><input id="m-phone" type="tel" autocomplete="tel" required></div>
+            <div class="field"><label for="m-street">Street address</label><input id="m-street" autocomplete="address-line1" placeholder="123 Main St" required></div>
+            <div class="addr">
+              <div class="field addr-city"><label for="m-city">City</label><input id="m-city" autocomplete="address-level2" placeholder="Austin" required></div>
+              <div class="field"><label for="m-state">State</label><select id="m-state" autocomplete="address-level1" required></select></div>
+              <div class="field"><label for="m-zip">ZIP</label><input id="m-zip" autocomplete="postal-code" inputmode="numeric" pattern="[0-9]{5}" maxlength="5" placeholder="78701" required></div>
+            </div>
+            <fieldset class="getphoto">
+              <legend class="bring-q">How would you like to get the photo?</legend>
+              <div class="yn">
+                <label class="yn-opt" for="m-get-text"><input type="radio" name="m-get" id="m-get-text" value="text" required> Text</label>
+                <label class="yn-opt" for="m-get-email"><input type="radio" name="m-get" id="m-get-email" value="email"> Email</label>
+              </div>
+              <p class="muted getphoto-note" id="m-text-note" hidden>We'll text it to the phone number above.</p>
+              <div class="field" id="m-email-box" hidden><label for="m-email">Your email</label><input id="m-email" type="email" autocomplete="email" placeholder="you@example.com"></div>
+            </fieldset>
+          </div>
+          <div class="nf-step" data-step="5" hidden>
+            <h3 tabindex="-1">One last thing</h3>
+            <label class="consent" for="m-ok"><input id="m-ok" type="checkbox" required> I have permission from them, their family or the care home to share this name on the van and on this page.</label>
+          </div>
+          <p class="note" id="m-note" aria-live="polite"></p>
+        </div>
+        {{NAMEVAN}}
+        <div class="nf-nav">
+          <button class="btn nf-back" type="button" data-nf="back" hidden>Back</button>
+          <button class="btn btn-primary nf-next is-off" type="button" data-nf="next">Continue</button>
+          <button class="btn btn-primary nf-send" type="submit" hidden>Add their name</button>
+        </div>
+      </div>
+    </form>
+  </div>
+</div>
+
+<div class="sticky" id="sticky" inert>
+  <a class="btn btn-primary" href="#book" data-open="book-sheet">Book your spot</a>
+  <a class="btn" href="#top" data-share>Share</a>
+</div>
+
+<script>
+{
+/* ===== EDIT THESE ===== */
+const TOUR = { dates: "January 2027" };                    // shown in the tour strip
+const CAMPAIGN = { raised: 0, jobs: 0 };                    // update as jobs are paid
+// Free tour T-shirts for the first bookings in each city. Lower "left" as jobs are done; at 0 the offer hides.
+const SHIRTS = { city: "Austin", total: 10, left: 10 };
+const NAMES = {                                             // names as written on the van, e.g. ["Rose", "Grandpa Joe"]
+  onVan: [],                                                // a booking came in: the name is on the van
+  ridingSoon: []                                            // added, waiting for a booking
+};
+const PAGE_URL = "https://claude.ai/artifact/1SQHMKnaGWZenm4bfcQ82t"; // the link people share
+const BOOK_PHONE = "7373770010";                            // your business phone, digits only
+// Finished forms are sent here automatically. Point it at your automation (for example Zapier, Make or Formspree)
+// that texts BOOK_PHONE and emails you. Until it's set, people still see the thank-you screen, but nothing is sent.
+const SUBMIT_URL = "";
+// Your social pages. Paste each link and handle; until a link is set, it shows "Coming soon".
+const SOCIAL = [
+  { key: "instagram", name: "Instagram", cta: "Follow", url: "", handle: "" },
+  { key: "youtube", name: "YouTube", cta: "Subscribe", url: "", handle: "" },
+  { key: "facebook", name: "Facebook", cta: "Follow", url: "", handle: "" }
+];
+// Latest videos and posts, newest first. Until you add some, "coming soon" cards show instead.
+// Example: { platform: "youtube", url: "https://youtube.com/watch?v=...", title: "Day 1 in Austin", img: "img/day1.webp", video: true }
+const LATEST = [];
+// The ride-along: a name on the van plus a postcard from every stop (one of the ways to put a name on the van). Half goes to families.
+const POSTCARDS = { price: "$100", url: "" };
+// Pre-book deposit for out-of-town stops. url: your Square or Stripe payment link (until then, you text them one).
+const PREBOOK_DEPOSIT = { amount: "$25", url: "" };                // price shown on the button, e.g. "$100"; url: your payment link
+/* ====================== */
+
+const $ = id => document.getElementById(id);
+const money = n => "$" + n.toLocaleString("en-US");
+const enc = encodeURIComponent;
+const prettyPhone = d => d.length === 10 ? `(${d.slice(0, 3)}) ${d.slice(3, 6)}-${d.slice(6)}` : d;
+document.querySelectorAll("[data-dates]").forEach(el => { el.textContent = TOUR.dates; });
+// Tour strip: every stop in one row. Arrows appear only when it doesn't all fit.
+(() => {
+  const wrap = document.querySelector(".sched-wrap"); if (!wrap) return;
+  const strip = wrap.querySelector(".sched"), prev = wrap.querySelector(".sched-nav.prev"), next = wrap.querySelector(".sched-nav.next");
+  const sync = () => {
+    const can = strip.scrollWidth > strip.clientWidth + 2;
+    wrap.classList.toggle("can-scroll", can); prev.hidden = next.hidden = !can;
+    prev.disabled = strip.scrollLeft < 4; next.disabled = strip.scrollLeft + strip.clientWidth > strip.scrollWidth - 4;
+  };
+  const go = dir => strip.scrollBy({ left: dir * strip.clientWidth * 0.8, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+  prev.addEventListener("click", () => go(-1)); next.addEventListener("click", () => go(1));
+  strip.addEventListener("keydown", e => { if (e.key === "ArrowLeft") { e.preventDefault(); go(-1); } if (e.key === "ArrowRight") { e.preventDefault(); go(1); } });
+  strip.addEventListener("scroll", sync, { passive: true });
+  new ResizeObserver(sync).observe(strip); sync();
+})();
+
+// Impact tracker
+$("t-raised").textContent = $("h-raised").textContent = money(CAMPAIGN.raised);
+$("h-jobs").textContent = CAMPAIGN.jobs.toLocaleString("en-US");
+$("t-jobs").textContent = CAMPAIGN.jobs.toLocaleString("en-US");
+$("t-names").textContent = NAMES.onVan.length.toLocaleString("en-US");
+
+// Names on the van
+const onVan = NAMES.onVan, soon = NAMES.ridingSoon;
+$("n-count").textContent = onVan.length.toLocaleString("en-US");
+$("n-label").textContent = !onVan.length && !soon.length ? "Be one of the first names on the van"
+  : onVan.length === 1 ? "name on the van so far" : "names on the van so far";
+const fillChips = (list, box, wrap) => {
+  if (!list.length) return;
+  list.slice(-24).forEach(n => { const c = document.createElement("span"); c.textContent = n; box.appendChild(c); });
+  wrap.hidden = false;
+};
+fillChips(onVan, $("n-chips"), $("n-van-wrap"));
+fillChips(soon, $("n-soon"), $("n-soon-wrap"));
+if (soon.length) $("n-soon-tag").textContent = `Riding soon · ${soon.length.toLocaleString("en-US")}`;
+
+// Copy helper: clipboard if allowed, otherwise select the text for press-and-hold
+async function copyText(text, btn, selectEl) {
+  const label = btn.textContent;
+  try { await navigator.clipboard.writeText(text); btn.textContent = "Copied"; }
+  catch (err) { if (selectEl) window.getSelection().selectAllChildren(selectEl); btn.textContent = "Press and hold to copy"; }
+  setTimeout(() => { btn.textContent = label; }, 2200);
+}
+
+// Share
+const SHARE_MSG = "Solar Fox is cleaning solar panels across the country, from Austin to the Rockies, and giving half of every job to families facing Alzheimer's and dementia. You can even add a loved one's name to the van:";
+const TAG = "#PanelsForPurpose";
+const SHARE_FULL = SHARE_MSG + " " + PAGE_URL + " " + TAG;
+$("share-msg").textContent = SHARE_FULL;
+// Booking showcase: dots that follow the swipe
+document.querySelectorAll(".xp").forEach(xp => {
+  const rail = xp.querySelector(".xp-rail"), dots = xp.querySelector(".xp-dots");
+  const cards = () => [...rail.children].filter(c => !c.hidden);
+  const draw = () => {
+    const cs = cards(); dots.innerHTML = cs.map(() => "<i></i>").join("");
+    let best = 0, bd = Infinity;
+    cs.forEach((c, i) => { const d = Math.abs(c.getBoundingClientRect().left - rail.getBoundingClientRect().left); if (d < bd) { bd = d; best = i; } });
+    dots.children[best] && dots.children[best].classList.add("on");
+  };
+  rail.addEventListener("scroll", () => requestAnimationFrame(draw), { passive: true });
+  window.addEventListener("resize", draw); setTimeout(draw, 0); xp._draw = draw;
+});
+// Free T-shirt offer: shows while shirts are left in the current city
+document.querySelectorAll("[data-shirt]").forEach(el => { el.hidden = !(SHIRTS.left > 0); });
+document.querySelectorAll("[data-shirt-total]").forEach(el => { el.textContent = SHIRTS.total; });
+document.querySelectorAll("[data-shirt-city]").forEach(el => { el.textContent = SHIRTS.city; });
+document.querySelectorAll("[data-shirt-left]").forEach(el => { el.textContent = ` · ${SHIRTS.left} of ${SHIRTS.total} left`; });
+document.querySelectorAll(".xp").forEach(xp => xp._draw && xp._draw());
+// Follow the journey: social buttons and the latest posts
+(() => {
+  const ICON = {
+    instagram: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6.5" width="18" height="13.5" rx="3"/><circle cx="12" cy="13.2" r="3.6"/><path d="M8.6 6.5l1.4-2.5h4l1.4 2.5"/></svg>',
+    youtube: '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M10.2 8.6l5.2 3.4-5.2 3.4z" fill="currentColor"/></svg>',
+    facebook: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.5 11v9h-3v-9zM7.5 11l3.6-6.6c1.5 0 2.6 1.1 2.2 2.7l-.7 2.9H18a2 2 0 0 1 2 2.3l-1.1 5.9a2 2 0 0 1-2 1.8H7.5"/></svg>'
+  };
+  const links = $("follow-links");
+  SOCIAL.forEach(sc => {
+    const el = document.createElement(sc.url ? "a" : "div");
+    el.className = "follow-link" + (sc.url ? "" : " is-soon");
+    if (sc.url) { el.href = sc.url; el.target = "_blank"; el.rel = "noopener"; }
+    el.innerHTML = `<span class="follow-ico">${ICON[sc.key]}</span><span class="follow-txt"><b></b><span></span></span><span class="follow-cta"></span>`;
+    el.querySelector("b").textContent = sc.name;
+    el.querySelector(".follow-txt span").textContent = sc.handle || (sc.url ? "" : "Coming soon");
+    el.querySelector(".follow-cta").textContent = sc.url ? sc.cta : "";
+    links.appendChild(el);
+  });
+  const feed = $("follow-feed");
+  const NAME = Object.fromEntries(SOCIAL.map(sc => [sc.key, sc.name]));
+  const items = LATEST.length ? LATEST.slice(0, 6) : [
+    { img: "img/hero-van.webp", title: "Day 1: the tour kicks off in Austin", soon: true },
+    { img: "img/cleaning-before-after.webp", title: "Before and after from the road", soon: true },
+    { img: "img/van-name-p.webp", title: "The first names go on the van", soon: true, cut: true }
+  ];
+  items.forEach(it => {
+    const el = document.createElement(it.url ? "a" : "div");
+    el.className = "feed-card" + (it.soon ? " soon" : "");
+    if (it.url) { el.href = it.url; el.target = "_blank"; el.rel = "noopener"; }
+    el.innerHTML = `<span class="feed-thumb${it.cut ? " cut" : ""}">${it.img ? '<img loading="lazy" alt="">' : ""}<span class="feed-tag"></span>${it.video ? '<span class="feed-play" aria-hidden="true"></span>' : ""}</span><span class="feed-body"><b></b><span class="feed-meta"></span></span>`;
+    if (it.img) el.querySelector("img").src = it.img;
+    el.querySelector(".feed-tag").textContent = it.soon ? "Coming January 2027" : (NAME[it.platform] || "");
+    el.querySelector("b").textContent = it.title;
+    el.querySelector(".feed-meta").textContent = it.soon ? "Follow along so you don't miss it" : (it.platform === "youtube" ? "Watch on YouTube" : "View on " + (NAME[it.platform] || "social"));
+    feed.appendChild(el);
+  });
+})();
+$("sh-url").textContent = PAGE_URL;
+// Share buttons, most-used apps first. Instagram and TikTok don't let websites pre-fill a post,
+// so those buttons copy the message, say what to do, and open the app.
+function buildShare(grid, hint, msg, opts = {}) {
+  const apps = [
+    { label: "Instagram", hot: true, copy: true, url: "https://www.instagram.com/", tip: "Copied! In Instagram, paste it in a message, or add the link to your story with a link sticker." },
+    { label: "TikTok", hot: true, copy: true, url: "https://www.tiktok.com/", tip: "Copied! In TikTok, paste it in a message or add the link to your bio." },
+    { label: "Snapchat", hot: true, url: "https://www.snapchat.com/share?link=" + enc(PAGE_URL) },
+    { label: "Text", url: "sms:?&body=" + enc(msg) },
+    { label: "Facebook", url: "https://www.facebook.com/sharer/sharer.php?u=" + enc(PAGE_URL) },
+    { label: "WhatsApp", url: "https://wa.me/?text=" + enc(msg), full: true },
+    { label: "X", url: "https://twitter.com/intent/tweet?text=" + enc(opts.short || msg) + (opts.short ? "&url=" + enc(PAGE_URL) : ""), full: true },
+    { label: "Email", url: "mailto:?subject=" + enc("Panels for Purpose") + "&body=" + enc(msg), full: true },
+    { label: "Copy link", copyOnly: PAGE_URL, full: true }
+  ].filter(a => opts.all || !a.full);
+  if (!opts.all) apps.push({ label: "Copy post", copyOnly: msg });
+  apps.forEach(a => {
+    const el = document.createElement(a.copyOnly ? "button" : "a");
+    el.className = "btn" + (a.hot ? " btn-lilac" : "");
+    el.textContent = a.label;
+    if (a.copyOnly) {
+      el.type = "button";
+      el.addEventListener("click", ev => copyText(a.copyOnly, ev.currentTarget, opts.selectEl || null));
+    } else {
+      el.href = a.url;
+      if (a.url.startsWith("http")) { el.target = "_blank"; el.rel = "noopener"; }
+      if (a.copy) el.addEventListener("click", () => {
+        navigator.clipboard?.writeText(msg).then(() => { hint.textContent = a.tip; }, () => { hint.textContent = "Copy the message first, then paste it in " + a.label + "."; });
+      });
+    }
+    grid.appendChild(el);
+  });
+}
+buildShare($("sh-grid"), $("sh-hint"), SHARE_FULL, { all: true, short: SHARE_MSG, selectEl: $("sh-url") });
+// "Share" buttons: phones open their own share menu; everywhere else opens the share pop-up
+document.querySelectorAll("[data-share]").forEach(a => a.addEventListener("click", e => {
+  e.preventDefault();
+  if (navigator.share && matchMedia("(pointer: coarse)").matches) navigator.share({ title: "Panels for Purpose", text: SHARE_FULL }).catch(() => {});
+  else openSheet("share-sheet");
+}));
+
+// Form helpers
+function firstInvalid(form) {
+  return [...form.querySelectorAll("[required]")].find(i => (i.type !== "checkbox" && !i.value.trim()) || !i.checkValidity());
+}
+function fieldName(form, el) {
+  return (el.getAttribute("aria-label") || form.querySelector(`label[for="${el.id}"]`)?.textContent || "every field").toLowerCase();
+}
+const STATES = ["AL","AK","AZ","AR","CA","CO","CT","DE","DC","FL","GA","HI","ID","IL","IN","IA","KS","KY","LA","ME","MD","MA","MI","MN","MS","MO","MT","NE","NV","NH","NJ","NM","NY","NC","ND","OH","OK","OR","PA","RI","SC","SD","TN","TX","UT","VT","VA","WA","WV","WI","WY"];
+$("f-state").innerHTML = '<option value="">Select</option>' + STATES.map(s => `<option${s === "TX" ? " selected" : ""}>${s}</option>`).join("");
+$("m-state").innerHTML = $("f-state").innerHTML;
+$("c-state").innerHTML = '<option value="">Select</option>' + STATES.map(s => `<option>${s}</option>`).join("");
+
+// Last step shared by every form: show the summary and let them text or copy it to you
+// Sends a finished form to your automation (text to your phone + email). Quietly does nothing until SUBMIT_URL is set.
+function sendSubmission(kind, text) {
+  if (!SUBMIT_URL) return;
+  fetch(SUBMIT_URL, { method: "POST", headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ kind, text, sentTo: BOOK_PHONE, page: PAGE_URL }) }).catch(() => {});
+}
+// Thank-you screen after a form is sent
+function doneScreen(form, title, message) {
+  form.innerHTML = `<div class="done-msg">
+    <span class="done-check" aria-hidden="true"></span>
+    <h3 data-k="t"></h3>
+    <p class="muted" data-k="m"></p>
+    <button class="btn btn-primary" type="button" data-close>Done</button>
+  </div>`;
+  form.querySelector('[data-k="t"]').textContent = title;
+  form.querySelector('[data-k="m"]').textContent = message;
+}
+
+// Name form finish: the request is sent automatically. Then three clear ways to put the name on the van.
+const ND_ICONS = {
+  share: '<svg class="nd-ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5.5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="18.5" r="2.5"/><path d="M8.2 10.8l7.6-4.1M8.2 13.2l7.6 4.1"/></svg>',
+  book: '<svg class="nd-ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>',
+  card: '<svg class="nd-ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M3 16l5-5 4 4 3-3 6 6"/><circle cx="15.5" cy="9" r="1.5"/></svg>'
+};
+function nameDone(form, o) {
+  form.innerHTML = `<div class="done-msg nd">
+    <h3 data-k="t"></h3>
+    <p class="muted" data-k="m"></p>
+    <div class="nd-pick" role="tablist" aria-label="Ways to put the name on the van">
+      <button type="button" role="tab" class="is-on" aria-selected="true" data-opt="share">${ND_ICONS.share}<span>Refer a friend</span></button>
+      <button type="button" role="tab" aria-selected="false" data-opt="book">${ND_ICONS.book}<span>Book a cleaning</span></button>
+      <button type="button" role="tab" aria-selected="false" data-opt="cards">${ND_ICONS.card}<span>Ride along</span></button>
+    </div>
+    <div class="nd-opts">
+      <div class="nd-opt is-on" data-opt="share" role="tabpanel">
+        <div class="nd-opt-h">${ND_ICONS.share}<b>Refer a friend</b></div>
+        <p class="nd-sub" data-k="s1"></p>
+        <div class="nd-act">
+          <button class="btn btn-primary" type="button" data-k="native">Share this page</button>
+          <div class="share-grid" data-k="grid"></div>
+          <p class="fine" data-k="hint" aria-live="polite"></p>
+        </div>
+      </div>
+      <div class="nd-opt" data-opt="book" role="tabpanel">
+        <div class="nd-opt-h">${ND_ICONS.book}<b>Book a cleaning</b></div>
+        <p class="nd-sub" data-k="s2"></p>
+        <div class="nd-act"><button class="btn btn-primary" type="button" data-k="book">Book a cleaning</button></div>
+      </div>
+      <div class="nd-opt" data-opt="cards" role="tabpanel">
+        <div class="nd-opt-h">${ND_ICONS.card}<b>Ride along</b></div>
+        <p class="nd-sub" data-k="s3"></p>
+        <div class="nd-act"><a class="btn btn-primary" data-k="cards" href="#top"></a></div>
+      </div>
+    </div>
+    <p class="fine" data-k="photo"></p>
+  </div>`;
+  const q = k => form.querySelector(`[data-k="${k}"]`), n = o.loved;
+  q("t").textContent = `We saved ${n}'s spot on the van`;
+  q("m").textContent = `Thank you, ${o.you}. Here's how to bring ${n} along. Pick any one of these:`;
+  q("s1").textContent = `Send this page to family, friends or neighbors. When one of them books a cleaning and writes ${n} under "Who sent you?", ${n} goes on the van.`;
+  q("s2").textContent = `Book a cleaning for your home: solar panels, windows, gutters and more. Once the job is done, ${n} goes on the van.`;
+  { const s3 = q("s3"), lead = document.createElement("b");
+    lead.textContent = `${POSTCARDS.price ? POSTCARDS.price + " · " : ""}${n} joins the adventure: `;
+    s3.textContent = "";
+    s3.append(lead, "their name on the van from Austin to the Rockies, and a postcard from every stop, so they can see places they may not get to visit anymore. This van will be featured on our social media pages and shared with news and media outlets all over the country."); }
+  q("photo").textContent = `Once ${n} is on the van, I'll ${o.how === "email" ? "email" : "text"} you a photo.`;
+  // Phones: three choices side by side; tap one to see it. Wider screens show all three at once.
+  form.querySelectorAll(".nd-pick [data-opt]").forEach(t => t.addEventListener("click", () => {
+    form.querySelectorAll(".nd-pick [data-opt]").forEach(b => { const on = b === t; b.classList.toggle("is-on", on); b.setAttribute("aria-selected", on); });
+    form.querySelectorAll(".nd-opt").forEach(pn => pn.classList.toggle("is-on", pn.dataset.opt === t.dataset.opt));
+  }));
+  const shot = document.createElement("div");
+  shot.className = "nf-done-van";
+  shot.appendChild(o.pic);
+  q("t").after(shot);
+
+  // Out of the tour area: no "Book a cleaning"; open on the option they chose
+  if (FAR) {
+    form.querySelector(".done-msg").classList.add("is-far");
+    form.querySelectorAll('[data-opt="book"]').forEach(el => el.remove());
+    if (FAR === "ride") form.querySelector('.nd-pick [data-opt="cards"]').click();
+  }
+
+  // 1. Share. Phones: the phone's own share menu, with app buttons under "More ways". Elsewhere: app buttons.
+  buildShare(q("grid"), q("hint"), o.ride, {});
+  if (navigator.share) {
+    q("grid").hidden = true;
+    q("native").addEventListener("click", () => navigator.share({ title: "Panels for Purpose", text: o.ride }).catch(() => {}));
+    const more = document.createElement("button");
+    more.type = "button"; more.className = "nd-link"; more.textContent = "More ways to share";
+    more.addEventListener("click", () => { q("grid").hidden = false; more.remove(); });
+    q("grid").before(more);
+  } else q("native").hidden = true;
+
+  // 2. Book: the booking form opens with the same name and spot already filled in
+  if (q("book")) q("book").addEventListener("click", () => {
+    closeSheets();
+    openSheet("book-sheet");
+    $("f-bring-yes").checked = true;
+    $("f-vname").value = n;
+    $("f-vok").checked = true;
+    bk = { view: o.claim.view, claim: o.claim };
+    bkSync();
+  });
+
+  // 3. Postcards: your payment link once it's set; until then, it sends you a request and you follow up
+  const cards = q("cards");
+  cards.textContent = "Ride along" + (POSTCARDS.price ? ` · ${POSTCARDS.price}` : "");
+  if (POSTCARDS.url) { cards.href = POSTCARDS.url; cards.target = "_blank"; cards.rel = "noopener"; }
+  else cards.addEventListener("click", e => {
+    e.preventDefault();
+    sendSubmission("postcards", o.text + "\nWants: " + n + "'s ride-along" + (POSTCARDS.price ? ` (${POSTCARDS.price})` : ""));
+    q("s3").textContent = `Got it! I'll ${o.how === "email" ? "email" : "text"} you a link for ${n}'s ride-along.`;
+    cards.remove();
+  });
+}
+
+// Job details each service needs: stories (solar, gutters, conduit), panels (solar), home size (gutters),
+// feet of conduit, window count, area to pressure wash, number of vehicles.
+const homeExtra = () => $("clean-extra"), panelsField = () => $("panels-field");
+const DETAIL_IDS = ["f-stories", "f-panels", "f-sqft", "f-conduit", "f-windows", "f-washarea", "f-cars", "f-big", "f-pkg-wax", "f-pkg-ceramic"];
+function syncDetails() {
+  if (isPrebook()) {   // pre-book: services only, nothing else to fill in here
+    homeExtra().hidden = true;
+    ["f-stories", "f-panels", "f-sqft", "f-conduit", "f-windows", "f-washarea", "f-cars"].forEach(id => { $(id).required = false; });
+    return;
+  }
+  const on = id => $(id).checked;
+  const show = (field, input, yes) => { $(field).hidden = !yes; if (input) $(input).required = yes; };
+  const solar = on("sv-clean"), gutter = on("sv-gutter"), conduit = on("sv-conduit");
+  const win = on("sv-window"), wash = on("sv-wash"), car = on("sv-car");
+  const stories = solar || gutter || conduit;
+  homeExtra().hidden = !(stories || win || wash || car);
+  show("stories-field", "f-stories", stories);
+  show("panels-field", "f-panels", solar);
+  show("sqft-field", "f-sqft", gutter);
+  show("conduit-field", "f-conduit", conduit);
+  show("windows-field", "f-windows", win);
+  show("washarea-field", "f-washarea", wash);
+  show("wash-field", null, wash);
+  ["carpkg-field", "cars-field", "big-field", "car-fine"].forEach(id => show(id, null, car));
+}
+
+// ===== Live price. EDIT THESE if tour prices change. =====
+// d.s stories, d.p panels, d.sqft home size, d.ft feet of conduit, d.win windows, d.area wash area, d.cars vehicles.
+// Each calc returns a price, "need" (a detail is missing), "quote" or "photo" (photo quote).
+// Prices end in 0 or 5, except per-unit rates (solar per panel), which are charged exactly.
+const WASH = { 300: 100, 600: 150, 1000: 200 };   // pressure washing, flat ground, by area
+const MIN_JOB = 100;                              // no job under $100
+// Car wash packages: one price per vehicle, any car, SUV, truck or van. RVs, boats and oversized: photo quote.
+const CAR_PKG = { wax: { name: "Wash & Wax", price: 115 }, ceramic: { name: "Ceramic Shine", price: 160 } };
+const carCount = d => d.cars ? `${d.cars} vehicle${d.cars > 1 ? "s" : ""}` : "";
+const SVC = [
+  { id: "sv-clean", name: "Solar panel cleaning", detail: d => d.p ? `${d.p} panels` : "",
+    calc: d => !d.s ? "need" : d.s > 2 ? "quote" : !d.p ? "need" : d.s === 1 ? Math.max(200, 9 * d.p) : Math.max(250, 10 * d.p) },
+  { id: "sv-window", name: "Window cleaning", detail: d => d.win ? `${d.win} windows` : "",
+    calc: d => !d.win ? "need" : d.win <= 15 ? 175 : d.win <= 25 ? 225 : 275 + 50 * Math.ceil(Math.max(0, d.win - 35) / 10) },
+  { id: "sv-gutter", name: "Gutter cleaning", detail: () => "",
+    calc: d => !d.s ? "need" : d.s > 2 ? "quote" : !d.sqft ? "need" : d.sqft === "ns" || d.sqft > 3500 ? "quote" : d.sqft > 2500 ? 250 : d.s === 1 ? 150 : 200 },
+  { id: "sv-wash", name: "Pressure washing", detail: () => "",
+    calc: d => !d.area ? "need" : WASH[d.area] || "photo" },
+  { id: "sv-car", name: "Car wash", detail: d => [CAR_PKG[d.pkg].name, carCount(d)].filter(Boolean).join(" · "),
+    calc: d => !CAR_PKG[d.pkg] ? "need" : d.cars ? d.cars * CAR_PKG[d.pkg].price : d.big ? "photo" : "need" },
+  { id: "sv-conduit", name: "Painted conduit", detail: () => "",
+    calc: d => !d.s ? "need" : d.s > 2 ? "quote" : !d.ft ? "need" : d.ft === "over" ? "quote"
+      : (d.s === 1 ? 150 : 225) + 50 * Math.ceil(Math.max(0, (d.ft === "ns" ? 40 : +d.ft) - 40) / 20) }
+];
+const usd = n => "$" + n.toLocaleString("en-US", { minimumFractionDigits: n % 1 ? 2 : 0, maximumFractionDigits: 2 });
+const bundleOff = n => n >= 4 ? 75 : n === 3 ? 50 : n === 2 ? 25 : 0; // bundle discount in dollars (2 services $25, 3 $50, 4+ $75)
+function isPrebook() { const f = document.getElementById("book-form"); return !!f && f.classList.contains("is-prebook"); }
+const carMissing = () => { if (isPrebook() || !$("sv-car").checked) return false; const d = jobDetails(); return !d.cars && !d.big; };
+function jobDetails() {
+  const num = id => Math.max(0, parseInt($(id).value, 10) || 0);
+  return { s: num("f-stories"), p: num("f-panels"), sqft: $("f-sqft").value === "ns" ? "ns" : num("f-sqft"), ft: $("f-conduit").value,
+           win: num("f-windows"), area: $("f-washarea").value, cars: Math.min(20, num("f-cars")),
+           big: $("f-big").checked, pkg: (document.querySelector('#book-form input[name="carpkg"]:checked') || {}).value || "" };
+}
+function updateQuote() {
+  const d = jobDetails();
+  let sum = 0, need = false, quote = false;
+  const picked = SVC.filter(x => $(x.id).checked);
+  const vals = {};
+  const rows = picked.map(x => {
+    const v = vals[x.id] = x.calc(d);
+    if (typeof v === "number") sum += v;
+    else if (v === "need") need = true;
+    else quote = true;
+    const shown = typeof v === "number" ? usd(v) : v === "need" ? "—" : v === "photo" ? "Photo quote" : "Quoted";
+    const more = typeof v === "number" ? x.detail(d) : "";
+    return `<div class="quote-row"><span>${x.name}${more ? " · " + more : ""}</span><b>${shown}</b></div>`;
+  });
+  if ($("sv-car").checked && d.big && typeof vals["sv-car"] === "number") {
+    quote = true;
+    rows.push(`<div class="quote-row"><span>RV, boat or oversized vehicle</span><b>Photo quote</b></div>`);
+  }
+  const tier = Math.min(picked.length, 4);
+  document.querySelectorAll("#book-form .bundle-ladder li").forEach(li => {
+    const n = +li.dataset.tier, on = n === tier;
+    li.querySelector("b").textContent = usd(bundleOff(n)) + " off";
+    li.classList.toggle("is-on", on);
+    if (on) li.setAttribute("aria-current", "true"); else li.removeAttribute("aria-current");
+  });
+  const save = bundleOff(picked.length);
+  const off = Math.min(save, sum);
+  let pay = sum - off;
+  const lifted = pay > 0 && pay < MIN_JOB && !quote;
+  if (lifted) pay = MIN_JOB;
+  if (save) rows.push(`<div class="quote-row save"><span>Bundle discount</span><b>${need || !off ? usd(save) + " off" : "−" + usd(off)}</b></div>`);
+  $("q-rows").innerHTML = rows.join("");
+  let total, note = "";
+  if (!rows.length) { total = "$0"; note = "Choose a service to see your price."; }
+  else if (need) { total = "—"; note = "Add your job details above to see your price."; }
+  else {
+    total = pay ? usd(pay) + (quote ? " + quote" : "") : "Quoted";
+    if (pay) note = `Half of this, ${usd(pay / 2)}, goes to families facing dementia.`;
+    if (lifted) note += ` The minimum job is ${usd(MIN_JOB)}.`;
+    if (picked.length < 4) note += ` Add a ${["", "second", "third", "fourth"][picked.length]} service to save ${usd(bundleOff(picked.length + 1))}.`;
+    const tall = d.s > 2 && picked.some(x => ["sv-clean", "sv-gutter", "sv-conduit"].includes(x.id));
+    if (tall) note += " Homes with 3 or more stories are quoted.";
+    else if (vals["sv-gutter"] === "quote") note += d.sqft === "ns"
+      ? " Not sure of your home size? No problem. I'll quote your gutters from the address you enter, or on site."
+      : " Gutters on homes over 3,500 sq ft are quoted.";
+    if (!tall && vals["sv-conduit"] === "quote") note += " Conduit runs over 100 ft are quoted.";
+    if (vals["sv-wash"] === "photo") note += " For over 1,000 sq ft or a parking lot, I'll ask for a photo and send your price.";
+    if ($("sv-car").checked && d.big) note += " For an RV, boat or oversized vehicle, I'll ask for a photo and send your price.";
+    if (quote) note += " Half of quoted work goes to families too.";
+    if (d.ft === "ns" && typeof vals["sv-conduit"] === "number") note += " I'll measure the conduit on site and confirm the price before I start.";
+  }
+  $("q-total").textContent = $("q-total2").textContent = total;
+  $("q-note").textContent = note.trim();
+}
+// Listen on the form itself so the price keeps updating after the popup is reset
+$("book-form").addEventListener("change", e => { if (e.target.name === "svc") syncDetails(); if (e.target.name === "svc" || DETAIL_IDS.includes(e.target.id)) updateQuote(); });
+$("book-form").addEventListener("input", e => { if (DETAIL_IDS.includes(e.target.id)) updateQuote(); });
+syncDetails();
+updateQuote();
+
+// Booking: "Bring someone along" question with its own van picker
+let bk = { view: "passenger", claim: null }, bkSeq = 0;
+const bkForm = () => $("book-form");
+const bkQ = sel => bkForm().querySelector(sel);
+const bkAll = sel => [...bkForm().querySelectorAll(sel)];
+const bkAnswer = () => (bkQ('input[name="bring"]:checked') || {}).value || "";
+const bkName = () => ($("f-vname") ? $("f-vname").value.trim() : "");
+function bkRender() {
+  const more = $("bring-more");
+  if (!more || more.hidden) return;
+  const name = bkName();
+  more.querySelectorAll(".vw").forEach(v => {
+    const here = v.dataset.view, show = here === bk.view, claimHere = bk.claim && bk.claim.view === here;
+    v.hidden = !show;
+    v.querySelectorAll(".spot").forEach((sp, i) => {
+      const on = !!(claimHere && bk.claim.i === i), ghost = !on && !claimHere && !!name && i === 0;
+      sp.classList.toggle("on", on); sp.classList.toggle("ghost", ghost);
+      sp.classList.toggle("filled", on || ghost); sp.classList.toggle("pulse", ghost && !bk.claim);
+      sp.setAttribute("aria-pressed", on);
+      const t = sp.querySelector(".nm"); t.textContent = (on || ghost) ? name : "";
+      if (show) nfFit(t);
+    });
+  });
+  more.querySelectorAll(".nf-views button").forEach(b => b.setAttribute("aria-pressed", b.dataset.view === bk.view));
+  const st = $("bk-status");
+  st.classList.toggle("ok", !!bk.claim);
+  st.textContent = bk.claim ? `\u2713 Saved: ${nfSpotText(bk.claim)}.` + (bk.claim.view !== bk.view ? " Tap another box to move it." : "")
+    : name ? `Tap a dashed box to add ${name} there.` : "Type a name, then tap a dashed box to add it there.";
+  placeTapHint(more, !bk.claim && !!name);
+}
+function bkTurn(to) {
+  if (to === bk.view) return;
+  const turn = $("bring-more").querySelector(".nf-turn"), seq = ++bkSeq;
+  const d = (NF_RING.indexOf(to) - NF_RING.indexOf(bk.view) + 4) % 4 <= 2 ? 1 : -1;
+  turn.getAnimations().forEach(a => a.cancel());
+  if (nfReduced.matches || !turn.animate) { bk.view = to; bkRender(); return; }
+  turn.animate([{ transform: "rotateY(0)", opacity: 1 }, { transform: `rotateY(${-d * 85}deg)`, opacity: .2 }], { duration: 170, easing: "ease-in" })
+    .finished.then(() => {
+      if (seq !== bkSeq) return;
+      bk.view = to; bkRender();
+      turn.animate([{ transform: `rotateY(${d * 85}deg)`, opacity: .2 }, { transform: "rotateY(0)", opacity: 1 }], { duration: 240, easing: "ease-out" });
+    }, () => {});
+}
+function bkMissing() {
+  const a = bkAnswer();
+  if (!a) return { msg: "Please choose whose name should ride on the van.", el: $("f-bring-mine") };
+  if (a === "no") return null;
+  if (!bkName()) return { msg: "Please type the name for the van.", el: $("f-vname") };
+  if (!bk.claim) return { msg: "Tap a dashed box on the van to place the name.", el: null };
+  if (a === "yes" && !$("f-vok").checked) return { msg: "Please confirm you have permission to put this name on the van.", el: $("f-vok") };
+  return null;
+}
+function bkSync() {
+  const a = bkAnswer(), more = $("bring-more");
+  if (!more) return;
+  const named = a === "yes" || a === "mine";
+  more.hidden = !named;
+  $("vok-row").hidden = a !== "yes";
+  if (a === "mine" && !$("f-vname").value.trim()) {   // start with their own name; they can change it
+    const fn = $("f-first").value.trim(), ln = $("f-last").value.trim();
+    $("f-vname").value = [fn, ln ? ln[0] + "." : ""].filter(Boolean).join(" ").slice(0, 24);
+  }
+  $("f-vname").placeholder = a === "mine" ? "Your name" : "Grandpa Joe";
+  if (named) { more.querySelectorAll("image.vimg").forEach(im => { if (!im.getAttribute("href")) im.setAttribute("href", im.dataset.href); }); bkRender(); }
+  const ready = !!a && !bkMissing();
+  const btn = bkQ(".book-send");
+  btn.classList.toggle("is-off", !ready);
+  btn.classList.toggle("is-ready", ready);
+}
+function bkReset() { bk = { view: "passenger", claim: null }; bkSeq++; bkSync(); }
+bkForm().addEventListener("change", e => { if (e.target.name === "bring" || e.target.id === "f-vok") { $("note").textContent = ""; bkSync(); } });
+bkForm().addEventListener("input", e => { if (e.target.id === "f-vname") { bkRender(); bkSync(); } });
+bkForm().addEventListener("click", e => {
+  const tog = e.target.closest(".bring-more .nf-views button");
+  const sp = e.target.closest(".bring-more .spot");
+  if ((tog || sp) && document.activeElement === $("f-vname")) $("f-vname").blur();  // close the phone keyboard
+  if (tog) { bkTurn(tog.dataset.view); return; }
+  if (sp) { bk.claim = { view: sp.closest(".vw").dataset.view, i: +sp.dataset.i, label: sp.dataset.label }; $("note").textContent = ""; bkRender(); bkSync(); }
+});
+bkForm().addEventListener("keydown", e => {
+  if (e.target.id === "f-vname" && e.key === "Enter") { e.preventDefault(); e.target.blur(); return; }  // "done" closes the keyboard
+  const sp = e.target.closest && e.target.closest(".bring-more .spot");
+  if (sp && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); sp.dispatchEvent(new MouseEvent("click", { bubbles: true })); }
+});
+
+// Booking
+function bookingText() {
+  const val = id => $(id).value.trim();
+  const home = [];
+  if (!homeExtra().hidden) {
+    const pick = id => $(id).selectedOptions[0].textContent;
+    if (!$("stories-field").hidden) home.push(pick("f-stories"));
+    if (!panelsField().hidden) home.push(val("f-panels") + " panels");
+    if (!$("sqft-field").hidden) home.push($("f-sqft").value === "ns" ? "home size not sure (quote gutters from address)" : "home " + pick("f-sqft"));
+    if (!$("conduit-field").hidden) home.push("conduit " + pick("f-conduit"));
+    if (!$("windows-field").hidden) home.push(val("f-windows") + " windows");
+    if (!$("washarea-field").hidden) home.push("wash area " + pick("f-washarea"));
+    if (!$("cars-field").hidden) { const d = jobDetails();
+      home.push("car wash " + [CAR_PKG[d.pkg] ? CAR_PKG[d.pkg].name : "", carCount(d), d.big ? "plus an RV, boat or oversized vehicle (photo quote)" : ""].filter(Boolean).join(", ")); }
+  }
+  return [
+    PREBOOK ? `Panels for Purpose pre-booking: ${PREBOOK.stop}${PREBOOK.when ? " (" + PREBOOK.when + ")" : ""}`
+      : AUTO ? `Panels for Purpose pre-booking (matched from their address): ${AUTO.stop}${AUTO.when ? " (" + AUTO.when + ")" : ""}`
+      : "Panels for Purpose booking",
+    "Name: " + val("f-first") + " " + val("f-last"),
+    "Phone: " + val("f-phone"),
+    "Email: " + val("f-email"),
+    `Address: ${val("f-street")}, ${val("f-city")}, ${val("f-state")} ${val("f-zip")}`,
+    val("f-ref") ? "Sent by: " + val("f-ref") : "",
+    val("f-notes") ? "Notes: " + val("f-notes") : "",
+    (SHIRTS.left > 0 || isPrebook() || AUTO) && val("f-shirt") ? "Free T-shirt: " + val("f-shirt") : "",
+    (isPrebook() ? "Interested in: " : "Services: ") + SVC.filter(x => $(x.id).checked).map(x => x.name).join(", "),
+    home.length ? "Job details: " + home.join(", ") : "",
+    !$("wash-field").hidden && val("f-wash") ? "Pressure wash: " + val("f-wash") : "",
+    bkAnswer() === "yes" ? `Name for the van: ${val("f-vname")}, in honor of someone affected (${nfSpotText(bk.claim)})`
+      : bkAnswer() === "mine" ? `Name for the van: ${val("f-vname")}, their own name as a thank-you (${nfSpotText(bk.claim)})` : "Name for the van: no",
+    isPrebook() ? `Deposit: ${PREBOOK_DEPOSIT.amount}, refundable, holds the spot${PREBOOK_DEPOSIT.url ? "" : " (text them the payment link)"}` : "Price: " + $("q-total").textContent,
+    AUTO ? `Deposit: ${PREBOOK_DEPOSIT.amount}, refundable, holds the spot${PREBOOK_DEPOSIT.url ? "" : " (text them the payment link)"}` : ""
+  ].filter(Boolean).join("\n");
+}
+// Booking: step 1 (services and price) -> Continue -> step 2 (your details)
+["input", "change"].forEach(ev => $("book-form").addEventListener(ev, e => {
+  if (e.target.closest('[data-bstep="1"]')) $("note1").textContent = "";
+  if (e.target.closest('[data-bstep="2"]')) $("note2").textContent = "";
+}));
+function bkGoStep(n) {
+  const f = $("book-form");
+  f.querySelectorAll(".bk-step").forEach(st => { st.hidden = +st.dataset.bstep !== n; });
+  f.closest(".sheet-card").scrollTop = 0;
+  if (n >= 1) $("bk-step" + n + "-title").focus({ preventScroll: true });
+  else f.querySelector(".bk-start").focus({ preventScroll: true });
+}
+$("book-form").addEventListener("click", e => {
+  const back = e.target.closest(".bk-back");
+  if (back) { bkGoStep(+back.dataset.to); return; }
+  const next = e.target.closest(".bk-next");
+  if (!next) return;
+  const f = $("book-form");
+  if (next.dataset.next === "1") { bkGoStep(1); return; }   // what you get -> services
+  if (next.dataset.next === "3") {           // step 2 -> 3: check the contact details
+    const s2 = f.querySelector('[data-bstep="2"]'), bad2 = firstInvalid(s2);
+    if (bad2) { $("note2").textContent = "Please add your " + fieldName(f, bad2) + "."; bad2.focus(); return; }
+    $("note2").textContent = "";
+    if (!isPrebook()) {
+      const area = areaForAddress();
+      if (area === "outside") { sendCityRequest(f); return; }   // not on the route: one tap sends a city request
+      if (area && area !== "austin") setAutoPrebook(PREBOOK_STOPS[area]); else clearAutoPrebook();
+    }
+    bkGoStep(3);
+    return;
+  }
+  const s1 = f.querySelector('[data-bstep="1"]'), note = $("note1");
+  if (!f.querySelector('input[name="svc"]:checked')) { note.textContent = "Choose at least one service."; $("sv-clean").focus(); return; }
+  const bad = firstInvalid(s1);
+  const S1_MSG = { "f-panels": "Please add how many panels you have.", "f-stories": "Please choose how many stories your home has.",
+    "f-sqft": "Please choose your home size.", "f-conduit": "Please choose about how many feet of conduit.",
+    "f-windows": "Please add how many windows.", "f-washarea": "Please choose the area to pressure wash.", "f-cars": "Please add how many vehicles." };
+  if (bad) { note.textContent = S1_MSG[bad.id] || "Please fill in the details above."; bad.focus(); return; }
+  if (carMissing()) { note.textContent = "Please add at least one vehicle to wash."; $("f-cars").focus(); return; }
+  note.textContent = "";
+  bkGoStep(2);
+});
+$("book-form").addEventListener("submit", e => {
+  e.preventDefault();
+  const f = e.currentTarget;
+  if (!f.querySelector('input[name="svc"]:checked')) { bkGoStep(1); $("note1").textContent = "Choose at least one service."; $("sv-clean").focus(); return; }
+  const bad = firstInvalid(f);
+  if (bad && bad.closest('[data-bstep="1"]')) { bkGoStep(1); $("note1").textContent = "Please fill in the details above."; bad.focus(); return; }
+  if (carMissing()) { bkGoStep(1); $("note1").textContent = "Please add at least one vehicle to wash."; $("f-cars").focus(); return; }
+  if (bad && bad.closest('[data-bstep="2"]')) { bkGoStep(2); $("note2").textContent = "Please add your " + fieldName(f, bad) + "."; bad.focus(); return; }
+  if (bad) { $("note").textContent = "Please add your " + fieldName(f, bad) + " to reserve your spot."; bad.focus(); return; }
+  const why = bkMissing();
+  if (why) { $("note").textContent = why.msg; if (why.el) why.el.focus({ preventScroll: false }); return; }
+  const text = bookingText(), first = $("f-first").value.trim();
+  const vname = bkAnswer() === "yes" || bkAnswer() === "mine" ? $("f-vname").value.trim() : "";
+  sendSubmission("booking", text);
+  const pre = isPrebook() || !!AUTO, dep = PREBOOK_DEPOSIT, stopInfo = PREBOOK || AUTO;
+  doneScreen(f, pre ? `You're pre-booked, ${first}!` : `You're all set, ${first}!`, (pre
+      ? (dep.url
+        ? `Last step: pay the ${dep.amount} deposit to hold your ${stopInfo.place} spot. It's refundable and comes off your price. When the dates are set, I'll confirm yours.`
+        : `I'll text you a secure link to pay the ${dep.amount} deposit that holds your ${stopInfo.place} spot. It's refundable and comes off your price. When the dates are set, I'll confirm yours${AUTO ? "" : " and your price"}.`)
+      : "I got your booking request and I'll reach out within 24 hours to schedule your visit. You pay after the job is done.")
+    + (vname ? ` And I'll put ${vname}'s name on the van.` : ""));
+  if (pre && dep.url) {   // the deposit link sits above Done
+    const pay = document.createElement("a"), done = f.querySelector(".done-msg [data-close]");
+    pay.className = "btn btn-primary"; pay.href = dep.url; pay.target = "_blank"; pay.rel = "noopener";
+    pay.textContent = `Pay ${dep.amount} deposit`;
+    done.classList.remove("btn-primary"); done.before(pay);
+  }
+  f.closest(".sheet-card").scrollTop = 0;
+  sheetState["book-sheet"].done = true;
+});
+
+// Sheets: open, close, and reset after a finished request
+const sheetState = {};
+document.querySelectorAll(".sheet").forEach(sh => { sheetState[sh.id] = { html: sh.querySelector("form").innerHTML, done: false }; });
+let lastFocus = null;
+function openSheet(id) {
+  const sh = $(id), st = sheetState[id];
+  const restored = st.done;
+  if (st.done) { sh.querySelector("form").innerHTML = st.html; st.done = false; if (id === "book-sheet") { clearAutoPrebook(); syncDetails(); updateQuote(); bkReset(); } }
+  lastFocus = document.activeElement;
+  sh.hidden = false;
+  document.body.classList.add("locked");
+  if (id === "name-sheet") { nfImages(); if (restored) nfReset(); else nfRender(); }
+  // Booking always opens at the top, on what comes with the booking, before the form
+  if (id === "book-sheet") applyPrebook();
+  if (id === "book-sheet" && $("book-form").querySelector(".bk-step")) { bkGoStep(0); return; }
+  const first = sh.querySelector("form input");
+  if (first && !(id === "name-sheet" && nf.step > 1)) first.focus();
+}
+function closeSheets() {
+  document.querySelectorAll(".sheet").forEach(sh => { sh.hidden = true; });
+  document.body.classList.remove("locked");
+  if (lastFocus) lastFocus.focus();
+}
+document.querySelectorAll("[data-open]").forEach(b => b.addEventListener("click", e => { e.preventDefault(); FAR = null; openSheet(b.dataset.open); }));
+document.querySelectorAll("[data-book]").forEach(b => b.addEventListener("click", e => {
+  e.preventDefault();
+  openSheet("book-sheet");
+  document.querySelectorAll('#book-form input[name="svc"]').forEach(c => { c.checked = c.id === b.dataset.book; });
+  syncDetails(); updateQuote();
+}));
+// Phone slider dots for the service cards
+(() => {
+  const row = $("svc-cards"), dots = $("svc-dots");
+  if (!row || !dots) return;
+  const items = [...row.children];
+  items.forEach(card => {
+    const d = document.createElement("button");
+    d.type = "button";
+    d.setAttribute("aria-label", "Show " + card.querySelector("h5").textContent);
+    d.addEventListener("click", () => row.scrollTo({ left: card.offsetLeft - row.offsetLeft - 72, behavior: "smooth" }));
+    dots.appendChild(d);
+  });
+  const mark = () => {
+    const step = items[1] ? items[1].offsetLeft - items[0].offsetLeft : 1;
+    const i = Math.max(0, Math.min(items.length - 1, Math.round(row.scrollLeft / step)));
+    [...dots.children].forEach((d, k) => d.setAttribute("aria-current", k === i ? "true" : "false"));
+  };
+  row.addEventListener("scroll", () => requestAnimationFrame(mark), { passive: true });
+  mark();
+})();
+document.querySelectorAll(".sheet").forEach(sh => sh.addEventListener("click", e => { if (e.target.closest("[data-close]")) closeSheets(); }));
+document.addEventListener("keydown", e => { if (e.key === "Escape") closeSheets(); });
+
+// City request
+$("city-form").addEventListener("submit", e => {
+  e.preventDefault();
+  const f = e.currentTarget;
+  const bad = firstInvalid(f);
+  if (bad) { $("c-note").textContent = "Please add your " + fieldName(f, bad) + "."; bad.focus(); return; }
+  const picked = [...f.querySelectorAll('input[name="csvc"]:checked')].map(i => i.value);
+  if (!picked.length) { $("c-note").textContent = "Choose at least one service."; $("c-clean").focus(); return; }
+  const v = id => $(id).value.trim();
+  const city = v("c-city"), first = v("c-first");
+  const text = ["Panels for Purpose city request", "Name: " + v("c-first") + " " + v("c-last"), "Phone: " + v("c-phone"),
+    `Address: ${v("c-street")}, ${city}, ${v("c-state")} ${v("c-zip")}`, "Services: " + picked.join(", ")].join("\n");
+  sendSubmission("city", text);
+  doneScreen(f, `Thank you, ${first}!`, `I got your request. I'll reach out when Panels for Purpose comes to ${city}.`);
+  sheetState["city-sheet"].done = true;
+});
+
+// Name for the van: a click-through form with a live van preview
+const nfForm = $("name-form");
+const NF_STEPS = 5;
+const NF_VIEW = { rear: "rear", front: "front", driver: "driver side", passenger: "passenger side" };
+const NF_RING = ["passenger", "front", "driver", "rear"];      // walking around the van
+const nfq = sel => nfForm.querySelector(sel);
+const nfAll = sel => [...nfForm.querySelectorAll(sel)];
+const nfReduced = matchMedia("(prefers-reduced-motion: reduce)");
+let nf = { step: 1, view: "passenger", claim: null }, nfSeq = 0;
+const nfName = () => ($("m-loved") ? $("m-loved").value.trim() : "");
+const nfSpotText = c => `${NF_VIEW[c.view]}, ${c.label}`;
+
+function nfFit(t) {
+  const w = +t.dataset.w, h = +t.dataset.h, base = h * 0.82;
+  t.setAttribute("font-size", base);
+  const len = t.textContent ? t.getComputedTextLength() : 0;
+  if (len > w * 0.9) t.setAttribute("font-size", (base * w * 0.9 / len).toFixed(1));
+}
+// Draws a small hand tapping the first open box in the view that's showing
+const SVGNS = "http://www.w3.org/2000/svg";
+function placeTapHint(root, show) {
+  if (!root) return;
+  root.querySelectorAll(".tap-hint").forEach(n => n.remove());
+  if (!show) return;
+  const sp = root.querySelector(".vw:not([hidden]) .spot.ghost") || root.querySelector(".vw:not([hidden]) .spot");
+  if (!sp) return;
+  const box = sp.querySelector(".spot-box"), a = k => +box.getAttribute(k);
+  const x = a("x") + a("width") * .82, y = a("y") + a("height") * .8;
+  const g = document.createElementNS(SVGNS, "g");
+  g.setAttribute("class", "tap-hint");
+  g.setAttribute("transform", `translate(${x} ${y})`);
+  g.innerHTML = '<circle class="tap-ring" r="9"/><g class="tap-hand"><path transform="scale(1.45)" d="M-4.5 4A4.5 4.5 0 0 1 4.5 4L4.5 15A3.3 3.3 0 0 1 11 16.5A3 3 0 0 1 17 19A2.6 2.6 0 0 1 22 23L22 30Q22 38 14 39L4 39Q-2 39 -5 33L-11 24Q-13 20.5 -9.5 19.5Q-7 19 -4.5 22Z"/></g>';
+  sp.parentNode.appendChild(g);
+}
+function nfRender() {
+  if (!nfq(".nf")) return;
+  const name = nfName();
+  nfAll(".vw").forEach(v => {
+    const here = v.dataset.view, show = here === nf.view;
+    v.hidden = !show;
+    const claimHere = nf.claim && nf.claim.view === here;
+    v.querySelectorAll(".spot").forEach((sp, i) => {
+      const on = !!(claimHere && nf.claim.i === i);
+      const ghost = !on && !claimHere && !!name && i === 0;
+      sp.classList.toggle("on", on);
+      sp.classList.toggle("ghost", ghost);
+      sp.classList.toggle("filled", on || ghost);
+      sp.classList.toggle("pulse", ghost && !nf.claim);
+      sp.setAttribute("aria-pressed", on);
+      const t = sp.querySelector(".nm");
+      t.textContent = (on || ghost) ? name : "";
+      if (show) nfFit(t);
+    });
+  });
+  nfAll(".nf-views button").forEach(b => b.setAttribute("aria-pressed", b.dataset.view === nf.view));
+  const st = $("nf-status");
+  st.classList.toggle("ok", !!nf.claim);
+  if (nf.claim) st.textContent = `✓ Saved: ${nfSpotText(nf.claim)}.` + (nf.claim.view !== nf.view ? " Tap another box to move it." : "");
+  else st.textContent = name ? `Tap a dashed box to add ${name} there.` : "Type a name, then tap a dashed box to add it there.";
+  nfAll(".nf-who").forEach(el => { el.textContent = name || "them"; });
+  nfq(".nf-next").classList.toggle("is-off", (nf.step === 1 && !name) || (nf.step === 2 && !nf.claim) || (nf.step === 3 && !$("m-rel").value));
+  placeTapHint(nfForm, nf.step === 2 && !nf.claim && !!name);
+}
+function nfTurn(to) {
+  if (to === nf.view) return;
+  const turn = nfq(".nf-turn"), seq = ++nfSeq;
+  const d = (NF_RING.indexOf(to) - NF_RING.indexOf(nf.view) + 4) % 4 <= 2 ? 1 : -1;
+  turn.getAnimations().forEach(a => a.cancel());
+  if (nfReduced.matches || !turn.animate) { nf.view = to; nfRender(); return; }
+  turn.animate([{ transform: "rotateY(0)", opacity: 1 }, { transform: `rotateY(${-d * 85}deg)`, opacity: .2 }], { duration: 170, easing: "ease-in" })
+    .finished.then(() => {
+      if (seq !== nfSeq) return;
+      nf.view = to; nfRender();
+      turn.animate([{ transform: `rotateY(${d * 85}deg)`, opacity: .2 }, { transform: "rotateY(0)", opacity: 1 }], { duration: 240, easing: "ease-out" });
+    }, () => {});
+}
+function nfGo(n) {
+  nf.step = n;
+  nfq(".nf").dataset.step = n;
+  nfAll(".nf-step").forEach(sec => { sec.hidden = +sec.dataset.step !== n; });
+  $("nf-count").textContent = `Step ${n} of ${NF_STEPS}`;
+  $("nf-bar").style.width = (n / NF_STEPS * 100) + "%";
+  nfq(".nf-back").hidden = n === 1;
+  nfq(".nf-next").hidden = n === NF_STEPS;
+  nfq(".nf-send").hidden = n !== NF_STEPS;
+  $("m-note").textContent = "";
+  nfRender();
+  nfForm.closest(".sheet-card").scrollTop = 0;
+  const sec = nfq(`.nf-step[data-step="${n}"]`);
+  (n === 1 ? $("m-loved") : sec.querySelector("h3")).focus({ preventScroll: true });
+}
+function nfNext() {
+  const note = $("m-note");
+  if (nf.step === 1 && !nfName()) { note.textContent = "Please type a name for the van."; $("m-loved").focus(); return; }
+  if (nf.step === 2 && !nf.claim) { note.textContent = "Tap a dashed box on the van to place the name."; return; }
+  const sec = nfq(`.nf-step[data-step="${nf.step}"]`);
+  const bad = firstInvalid(sec);
+  if (bad) {
+    note.textContent = bad.name === "m-get" ? "Please choose how you'd like to get the photo."
+      : (bad.tagName === "SELECT" ? "Please choose " : "Please add ") + fieldName(nfForm, bad) + ".";
+    bad.focus(); return;
+  }
+  nfGo(nf.step + 1);
+}
+// The van photos load only when someone opens the form
+function nfImages() { nfAll("image.vimg").forEach(im => { if (!im.getAttribute("href")) im.setAttribute("href", im.dataset.href); }); }
+function nfReset() { nf = { step: 1, view: "passenger", claim: null }; nfSeq++; if (nfq(".nf")) { nfGo(1); nfGetSync(); } }
+
+nfForm.addEventListener("input", e => { $("m-note").textContent = ""; if (e.target.id === "m-loved") nfRender(); });
+nfForm.addEventListener("change", e => {
+  if (e.target.id === "m-rel") { $("m-note").textContent = ""; nfRender(); }
+  if (e.target.name === "m-get") { $("m-note").textContent = ""; nfGetSync(); }
+});
+// "How would you like to get the photo?": only the chosen option's fields show, and only those are required
+function nfGetSync() {
+  const how = nfForm.querySelector('input[name="m-get"]:checked')?.value || "";
+  $("m-text-note").hidden = how !== "text";
+  $("m-email-box").hidden = how !== "email";
+  $("m-email").required = how === "email";
+}
+nfForm.addEventListener("click", e => {
+  const tog = e.target.closest(".nf-views button");
+  const sp = e.target.closest(".spot");
+  if ((tog || sp) && document.activeElement === $("m-loved")) $("m-loved").blur();  // close the phone keyboard
+  if (tog) { nfTurn(tog.dataset.view); return; }
+  if (sp) { nf.claim = { view: sp.closest(".vw").dataset.view, i: +sp.dataset.i, label: sp.dataset.label }; $("m-note").textContent = ""; nfRender(); return; }
+  const nav = e.target.closest("[data-nf]");
+  if (nav) { if (nav.dataset.nf === "back") nfGo(Math.max(1, nf.step - 1)); else nfNext(); }
+});
+nfForm.addEventListener("keydown", e => {
+  if (e.target.id === "m-loved" && e.key === "Enter") {   // "done" closes the keyboard; moves on once a spot is picked
+    e.preventDefault(); e.target.blur();
+    if (nfName()) nfNext();
+    return;
+  }
+  const sp = e.target.closest && e.target.closest(".spot");
+  if (sp && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); sp.dispatchEvent(new MouseEvent("click", { bubbles: true })); }
+});
+if (document.fonts) document.fonts.ready.then(nfRender);
+
+nfForm.addEventListener("submit", e => {
+  e.preventDefault();
+  if (nf.step < NF_STEPS) { nfNext(); return; }       // Enter key on an earlier step moves forward
+  const f = e.currentTarget;
+  const bad = firstInvalid(f);
+  if (bad) {
+    const step = +bad.closest(".nf-step").dataset.step;
+    if (step !== nf.step) nfGo(step);
+    $("m-note").textContent = bad.type === "checkbox" ? "Please confirm you have permission to share this name." : "Please add " + fieldName(f, bad) + ".";
+    bad.focus(); return;
+  }
+  if (!nf.claim) { nfGo(2); $("m-note").textContent = "Tap a dashed box on the van to place the name."; return; }
+  const v = id => $(id).value.trim();
+  const loved = v("m-loved"), rel = v("m-rel"), you = v("m-you"), last = v("m-last"), phone = v("m-phone");
+  const address = `${v("m-street")}, ${v("m-city")}, ${v("m-state")} ${v("m-zip")}`;
+  const how = f.querySelector('input[name="m-get"]:checked')?.value;
+  const sendBy = how === "email" ? "Email to " + v("m-email") : "Text to " + phone;
+  const spotText = nfSpotText(nf.claim);
+  // Keep a picture of their name in its spot for the thank-you screen
+  nf.view = nf.claim.view; nfRender();
+  const pic = nfq(`.vw[data-view="${nf.claim.view}"] svg`).cloneNode(true);
+  pic.querySelectorAll(".spot").forEach(sp => { sp.removeAttribute("tabindex"); sp.removeAttribute("role"); sp.removeAttribute("aria-pressed"); sp.removeAttribute("aria-label"); });
+  pic.setAttribute("aria-label", `${loved}'s name on the ${spotText}`);
+  const text = ["Panels for Purpose: a name for the van", "Name: " + loved, "Area on the van: " + spotText, rel ? "Who they are: " + rel : "", "From: " + you + " " + last, "Phone: " + phone, "Address: " + address,
+    "Send the photo by: " + sendBy, "Permission to share the name: yes"].filter(Boolean).join("\n");
+  // Personal share: people share their own story far more than ours
+  const ride = `I'm bringing ${loved} along on the Panels for Purpose van, a cleaning tour from Austin to the Rockies where half of every job goes to families facing Alzheimer's and dementia. If you book a cleaning, put ${loved} under "Who sent you?" and their name goes on the van: ${PAGE_URL} ${TAG}`;
+  sendSubmission("name", text);
+  nameDone(f, { loved, you, pic, ride, how, text, claim: { ...nf.claim } });
+  f.closest(".sheet-card").scrollTop = 0;
+  sheetState["name-sheet"].done = true;
+});
+
+// Give / Carry / Shine a light: swipe sideways on phones, with dots that follow the swipe
+const track = document.querySelector(".pillars"), dotsBox = $("pillar-dots");
+if (track && dotsBox) {
+const cards = [...track.children];
+cards.forEach((card, i) => {
+  const d = document.createElement("button");
+  d.type = "button";
+  d.setAttribute("aria-label", "Show " + card.querySelector("h3").textContent);
+  d.addEventListener("click", () => track.scrollTo({ left: card.offsetLeft - track.offsetLeft - 20, behavior: "smooth" }));
+  dotsBox.appendChild(d);
+});
+function markDot() {
+  const step = cards[1] ? cards[1].offsetLeft - cards[0].offsetLeft : 1;
+  const i = Math.max(0, Math.min(cards.length - 1, Math.round(track.scrollLeft / step)));
+  [...dotsBox.children].forEach((d, k) => d.setAttribute("aria-current", k === i ? "true" : "false"));
+}
+track.addEventListener("scroll", () => requestAnimationFrame(markDot), { passive: true });
+markDot();
+}
+
+// Phone bar: show Book / Share as soon as the hero buttons scroll up out of view
+const stickyBar = $("sticky");
+const heroCtas = document.querySelector(".hero .ctas");
+if ("IntersectionObserver" in window && heroCtas) {
+  new IntersectionObserver(([e]) => {
+    const show = !e.isIntersecting && e.boundingClientRect.top < 80;  // passed (above the top bar), not below the fold
+    stickyBar.classList.toggle("on", show);
+    stickyBar.inert = !show;
+  }, { rootMargin: "-76px 0px 0px 0px" }).observe(heroCtas);
+} else { stickyBar.classList.add("on"); stickyBar.inert = false; }
+
+// Driving van: pause the motion while it's off screen to save battery
+const vanFx = $("vf");
+if (vanFx && "IntersectionObserver" in window) {
+  new IntersectionObserver(([e]) => vanFx.classList.toggle("still", !e.isIntersecting)).observe(vanFx);
+}
+
+// The QR code on the van links here with #add-name: open the name form right away
+// Pre-book from the tour dates page: #prebook-houston-tx, #prebook-arizona ...
+// (claude.ai passes only a plain #name to the page, so each stop has its own name here)
+const PREBOOK_STOPS = {
+  "san-antonio-tx": { stop: "San Antonio, TX", when: "Jan–Feb" },
+  "houston-tx":     { stop: "Houston, TX",     when: "February" },
+  "dallas-tx":      { stop: "Dallas, TX",      when: "February" },
+  "arizona":        { stop: "Arizona",         when: "March" },
+  "nevada":         { stop: "Nevada",          when: "April" },
+  "california":     { stop: "California",      when: "April–June" },
+  "utah":           { stop: "Utah",            when: "July" },
+  "colorado":       { stop: "Colorado",        when: "July" }
+};
+const STATE_CODES = { Arizona: "AZ", Nevada: "NV", California: "CA", Utah: "UT", Colorado: "CO", Texas: "TX" };
+function prebookFromHash() {
+  const m = /^#prebook-([a-z0-9-]+)$/.exec(location.hash);
+  if (!m) return null;
+  // A stop not in the list still works: "#prebook-el-paso-tx" becomes "El Paso, TX"
+  const known = PREBOOK_STOPS[m[1]], words = m[1].split("-");
+  const guess = words.length > 1 && words.at(-1).length === 2
+    ? words.slice(0, -1).map(w => w[0].toUpperCase() + w.slice(1)).join(" ") + ", " + words.at(-1).toUpperCase()
+    : words.map(w => w[0].toUpperCase() + w.slice(1)).join(" ");
+  const stop = known ? known.stop : guess, when = known ? known.when : "";
+  const [city, st] = stop.split(",").map(x => x.trim());
+  return { stop, when, city: st ? city : "", state: st || STATE_CODES[stop] || "", place: st ? city : stop };
+}
+var PREBOOK = prebookFromHash();
+
+// ===== Which tour stop an address belongs to =====
+// Texas by the first 3 digits of the ZIP; other states by state. Austin area books now; a tour stop pre-books;
+// anywhere else becomes a city request.
+const ZIP_STOPS = { "786": "austin", "787": "austin", "780": "san-antonio-tx", "781": "san-antonio-tx", "782": "san-antonio-tx",
+  "770": "houston-tx", "771": "houston-tx", "772": "houston-tx", "773": "houston-tx", "774": "houston-tx", "775": "houston-tx",
+  "750": "dallas-tx", "751": "dallas-tx", "752": "dallas-tx", "753": "dallas-tx", "760": "dallas-tx", "761": "dallas-tx", "762": "dallas-tx" };
+const STATE_STOPS = { AZ: "arizona", NV: "nevada", CA: "california", UT: "utah", CO: "colorado" };
+var AUTO = null;   // a pre-booking matched from the address, when they started from "Book your spot"
+function areaForAddress() {
+  const st = $("f-state").value, zip = $("f-zip").value.trim();
+  if (!st) return null;
+  if (st === "TX") return /^\d{5}$/.test(zip) ? (ZIP_STOPS[zip.slice(0, 3)] || "outside") : null;
+  return STATE_STOPS[st] || "outside";
+}
+function placeFromAddress() {
+  const c = $("f-city").value.trim(), st = $("f-state").value;
+  return c ? `${c}, ${st}` : st;
+}
+function updateAreaNote() {
+  const note = $("area-note"); if (!note || isPrebook()) return;
+  const area = areaForAddress(), btn = document.querySelector('#book-form [data-next="3"]');
+  const shirt = $("shirt-field"), opt = shirt.querySelector(".opt");
+  note.hidden = !area || area === "austin";
+  btn.textContent = area === "outside" ? "Request my city" : "Continue";
+  const stop = area && area !== "austin" && area !== "outside" ? PREBOOK_STOPS[area] : null;
+  shirt.hidden = !(stop || (SHIRTS.left > 0 && area !== "outside"));
+  if (opt) opt.textContent = stop ? "(with your pre-book)" : "(while they last)";
+  if (stop) {
+    const pl = stop.stop.split(",")[0];
+    note.innerHTML = `<b>Pre-booking ${pl}${stop.when ? " · " + stop.when : ""}.</b> `;
+    note.append(`The tour isn't in your area yet, so this saves your spot. ${PREBOOK_DEPOSIT.amount} holds it. It's refundable and comes off your price.`);
+  } else if (area === "outside") {
+    note.innerHTML = "<b></b> ";
+    note.querySelector("b").textContent = `We're not coming to ${placeFromAddress()} yet.`;
+    note.append("Request your city and I'll let you know first when a stop gets added near you.");
+  }
+}
+function setAutoPrebook(stop) {
+  const f = $("book-form"); if (!stop) return clearAutoPrebook();
+  const [city, st] = stop.stop.split(",").map(x => x.trim());
+  AUTO = { stop: stop.stop, when: stop.when, place: st ? city : stop.stop };
+  f.classList.add("is-autopre");
+  $("book-title").textContent = `Pre-book ${AUTO.place}`;
+  const send = f.querySelector(".book-send"); if (send) send.textContent = `Pre-book now · ${PREBOOK_DEPOSIT.amount}`;
+  const fine = f.querySelector(".pre-fine");
+  if (fine) fine.textContent = `${PREBOOK_DEPOSIT.amount} holds your spot. It's refundable and comes off your price. You pay the rest after the job.`;
+  $("note").textContent = "";
+}
+function clearAutoPrebook() {
+  const f = $("book-form"); if (!f || isPrebook()) return;
+  AUTO = null; f.classList.remove("is-autopre");
+  if ($("book-title")) $("book-title").textContent = "Book your Austin visit";
+  const send = f.querySelector(".book-send"); if (send) send.textContent = "Reserve my spot";
+}
+// Out of the tour area: a way to help from anywhere, which leads into "Add a name" with their details filled in
+var FAR = null;
+function addFarSupport(f, keep, where) {
+  const box = document.createElement("div");
+  box.className = "far";
+  box.innerHTML = `<button class="btn btn-primary" type="button" data-k="far-open" aria-expanded="false">See how to support from anywhere</button>
+    <div class="far-opts" hidden>
+      <p class="far-lead"></p>
+      <div class="far-opt"><b>Refer a friend</b><span>Know someone in Austin or a tour city? When they book a service and write your name under "Who sent you?", a name you choose goes on the van.</span>
+        <button class="btn" type="button" data-far="share">Refer a friend</button></div>
+      <div class="far-opt"><b>$100 ride-along</b><span>Put a loved one's name on the van, and they'll get a postcard from every stop, so they can see places they may not get to visit anymore.</span>
+        <button class="btn btn-primary" type="button" data-far="ride">Ride along · ${POSTCARDS.price || "$100"}</button></div>
+    </div>`;
+  box.querySelector(".far-lead").textContent = `You don't have to be on the route to be part of this. Two ways to help from ${where}:`;
+  const done = f.querySelector(".done-msg [data-close]");
+  done.classList.remove("btn-primary"); done.before(box);
+  const open = box.querySelector('[data-k="far-open"]'), opts = box.querySelector(".far-opts");
+  open.addEventListener("click", () => { opts.hidden = false; open.remove(); opts.querySelector("[data-far]").focus({ preventScroll: true }); });
+  box.querySelectorAll("[data-far]").forEach(b => b.addEventListener("click", () => {
+    FAR = b.dataset.far;
+    closeSheets(); openSheet("name-sheet");
+    const fill = { "m-you": keep.first, "m-last": keep.last, "m-phone": keep.phone, "m-street": keep.street, "m-city": keep.city, "m-zip": keep.zip, "m-email": keep.email };
+    Object.entries(fill).forEach(([id, v]) => { const el = $(id); if (el && !el.value) el.value = v; });
+    if ($("m-state") && keep.state) $("m-state").value = keep.state;
+  }));
+}
+
+// Not on the route: send a city request with everything they already gave us, then thank them
+function sendCityRequest(f) {
+  const lines = bookingText().split("\n").filter(l => !/^(Panels for Purpose|Name for the van|Price|Deposit)/.test(l));
+  sendSubmission("city", ["Panels for Purpose city request (from the booking form)", ...lines].join("\n"));
+  const first = $("f-first").value.trim();
+  const keep = Object.fromEntries(["first", "last", "phone", "email", "street", "city", "state", "zip"].map(k => [k, $("f-" + k).value.trim()]));
+  const where = placeFromAddress();
+  doneScreen(f, `Thanks, ${first}!`, `The tour isn't coming to ${where} yet, but your request is in. When enough people nearby ask, I'll add a stop and you'll hear first.`);
+  addFarSupport(f, keep, where);
+  f.closest(".sheet-card").scrollTop = 0;
+  sheetState["book-sheet"].done = true;
+}
+$("book-form").addEventListener("input", e => { if (["f-zip", "f-city"].includes(e.target.id)) updateAreaNote(); });
+$("book-form").addEventListener("change", e => { if (e.target.id === "f-state") updateAreaNote(); });
+addEventListener("hashchange", () => { const pb = prebookFromHash(); if (pb) { PREBOOK = pb; openSheet("book-sheet"); } });
+function applyPrebook() {
+  if (!PREBOOK || !$("book-title")) return;
+  const f = $("book-form"), amt = PREBOOK_DEPOSIT.amount;
+  f.classList.add("is-prebook");
+  $("book-title").textContent = `Pre-book ${PREBOOK.place}`;
+  const startBtn = f.querySelector(".bk-start");
+  if (startBtn) startBtn.textContent = `Pre-book · ${amt} to hold your spot`;
+  const start = f.querySelector(".bk-start-note");
+  if (start) start.textContent = (PREBOOK.when ? `${PREBOOK.when} · ` : "") + "About 2 minutes · Refundable, and it comes off your price";
+  const leg = f.querySelector('[data-bstep="1"] .legend'); if (leg) leg.textContent = "What are you interested in?";
+  // Everyone who pre-books gets a free tour shirt
+  f.querySelectorAll("[data-shirt-city]").forEach(el => { el.parentElement.textContent = "Yours free when you pre\u2011book."; });
+  $("shirt-field").hidden = false;
+  const shirtOpt = $("shirt-field").querySelector(".opt");
+  if (shirtOpt) shirtOpt.textContent = "(with your pre-book)";
+  if (PREBOOK.city && !$("f-city").value) $("f-city").value = PREBOOK.city;
+  if (PREBOOK.state) $("f-state").value = PREBOOK.state;
+  if (!PREBOOK.city) $("f-city").placeholder = "Your city";
+  const send = f.querySelector(".book-send");
+  if (send) send.textContent = `Pre-book now · ${amt}`;
+  $("note").textContent = "";
+  const fine = f.querySelector(".pre-fine");
+  if (fine) fine.textContent = `${amt} holds your spot. It's refundable and comes off your price. You pay the rest after the job.`;
+  syncDetails(); updateQuote();
+}
+if (location.hash === "#add-name") openSheet("name-sheet");
+if (location.hash === "#book" || PREBOOK) openSheet("book-sheet");
+if (location.hash === "#city") openSheet("city-sheet");
+}
+</script>
+</body>
+</html>

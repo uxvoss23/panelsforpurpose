@@ -1,0 +1,90 @@
+{
+ "v": 3,
+ "createdOnFiles": {
+  "v": 1,
+  "at": "2026-12-10T17:37:08Z"
+ },
+ "title": "Panels for Purpose socks",
+ "launch": {
+  "view": "canvas"
+ },
+ "pages": [],
+ "boards": {
+  "Main.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 600,
+   "h": 720,
+   "title": "01 \u00b7 Solar grid"
+  },
+  "02-big-p.dc.html": {
+   "x": 680,
+   "y": 0,
+   "w": 600,
+   "h": 720,
+   "title": "02 \u00b7 The big P"
+  },
+  "03-ribbons.dc.html": {
+   "x": 1360,
+   "y": 0,
+   "w": 600,
+   "h": 720,
+   "title": "03 \u00b7 Ribbons all over"
+  },
+  "04-more-light.dc.html": {
+   "x": 2040,
+   "y": 0,
+   "w": 600,
+   "h": 720,
+   "title": "04 \u00b7 Every panel brings more light"
+  },
+  "05-tour-stripes.dc.html": {
+   "x": 0,
+   "y": 840,
+   "w": 600,
+   "h": 720,
+   "title": "05 \u00b7 Tour stripes"
+  },
+  "06-inspired.dc.html": {
+   "x": 680,
+   "y": 840,
+   "w": 600,
+   "h": 720,
+   "title": "06 \u00b7 Inspired by my dad"
+  },
+  "07-route.dc.html": {
+   "x": 1360,
+   "y": 840,
+   "w": 600,
+   "h": 720,
+   "title": "07 \u00b7 The route"
+  },
+  "08-argyle.dc.html": {
+   "x": 2040,
+   "y": 840,
+   "w": 600,
+   "h": 720,
+   "title": "08 \u00b7 Purple argyle"
+  }
+ },
+ "order": [
+  "Main.dc.html",
+  "02-big-p.dc.html",
+  "03-ribbons.dc.html",
+  "04-more-light.dc.html",
+  "05-tour-stripes.dc.html",
+  "06-inspired.dc.html",
+  "07-route.dc.html",
+  "08-argyle.dc.html"
+ ],
+ "notes": {
+  "heading": {
+   "x": 0,
+   "y": -300,
+   "text": "Panels for Purpose \u00b7 8 sock ideas",
+   "kind": "title1",
+   "maxW": 2640
+  }
+ },
+ "designSystems": []
+}

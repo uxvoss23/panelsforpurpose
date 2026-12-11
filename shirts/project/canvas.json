@@ -1,0 +1,212 @@
+{
+ "v": 3,
+ "attachments": {},
+ "boards": {
+  "Main.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 1280,
+   "h": 720,
+   "title": "01 \u00b7 The tour tee"
+  },
+  "02-big-p.dc.html": {
+   "x": 1360,
+   "y": 0,
+   "w": 600,
+   "h": 720,
+   "title": "02 \u00b7 The big P"
+  },
+  "03-classic.dc.html": {
+   "x": 0,
+   "y": 840,
+   "w": 1280,
+   "h": 720,
+   "title": "03 \u00b7 The classic"
+  },
+  "04-stacked.dc.html": {
+   "x": 1360,
+   "y": 840,
+   "w": 600,
+   "h": 720,
+   "title": "04 \u00b7 Stacked logo"
+  },
+  "05-half.dc.html": {
+   "x": 2040,
+   "y": 840,
+   "w": 600,
+   "h": 720,
+   "title": "05 \u00b7 Half of every job"
+  },
+  "06-inspired-by-my-dad.dc.html": {
+   "x": 0,
+   "y": 1680,
+   "w": 600,
+   "h": 720,
+   "title": "06 \u00b7 Inspired by my dad"
+  },
+  "07-solar-grid.dc.html": {
+   "x": 680,
+   "y": 1680,
+   "w": 600,
+   "h": 720,
+   "title": "07 \u00b7 Solar grid"
+  },
+  "08-swoosh.dc.html": {
+   "x": 0,
+   "y": 2520,
+   "w": 600,
+   "h": 720,
+   "title": "08 \u00b7 White tee"
+  },
+  "08b-swoosh-black.dc.html": {
+   "x": 680,
+   "y": 2520,
+   "w": 600,
+   "h": 720,
+   "title": "08 \u00b7 Black tee"
+  },
+  "08c-swoosh-white-long.dc.html": {
+   "x": 1360,
+   "y": 2520,
+   "w": 600,
+   "h": 720,
+   "title": "08 \u00b7 White long sleeve"
+  },
+  "08d-swoosh-black-long.dc.html": {
+   "x": 2040,
+   "y": 2520,
+   "w": 600,
+   "h": 720,
+   "title": "08 \u00b7 Black long sleeve"
+  },
+  "09-the-van.dc.html": {
+   "x": 0,
+   "y": 3360,
+   "w": 600,
+   "h": 720,
+   "title": "09 \u00b7 The van"
+  },
+  "10-crew.dc.html": {
+   "x": 680,
+   "y": 3360,
+   "w": 1280,
+   "h": 720,
+   "title": "10 \u00b7 The crew"
+  },
+  "11-they-ride-with-us.dc.html": {
+   "x": 0,
+   "y": 4200,
+   "w": 1280,
+   "h": 720,
+   "title": "11 \u00b7 They ride with us"
+  },
+  "12-the-route.dc.html": {
+   "x": 1360,
+   "y": 4200,
+   "w": 600,
+   "h": 720,
+   "title": "12 \u00b7 The route"
+  },
+  "13-more-light.dc.html": {
+   "x": 2040,
+   "y": 4200,
+   "w": 600,
+   "h": 720,
+   "title": "13 \u00b7 Every panel brings more light"
+  },
+  "14-the-ribbon.dc.html": {
+   "x": 0,
+   "y": 5040,
+   "w": 600,
+   "h": 720,
+   "title": "14 \u00b7 The ribbon"
+  },
+  "15-where-it-started.dc.html": {
+   "x": 680,
+   "y": 5040,
+   "w": 600,
+   "h": 720,
+   "title": "15 \u00b7 Where it started"
+  },
+  "16-passport.dc.html": {
+   "x": 1360,
+   "y": 5040,
+   "w": 1280,
+   "h": 720,
+   "title": "16 \u00b7 Passport stamps"
+  },
+  "17-on-repeat.dc.html": {
+   "x": 0,
+   "y": 5880,
+   "w": 600,
+   "h": 720,
+   "title": "17 \u00b7 On repeat"
+  },
+  "18-city-stop.dc.html": {
+   "x": 680,
+   "y": 5880,
+   "w": 600,
+   "h": 720,
+   "title": "18 \u00b7 City stop (one per city)"
+  },
+  "19-full-hearts.dc.html": {
+   "x": 1360,
+   "y": 5880,
+   "w": 600,
+   "h": 720,
+   "title": "19 \u00b7 Clean panels, full hearts"
+  },
+  "20-longest-day.dc.html": {
+   "x": 2040,
+   "y": 5880,
+   "w": 600,
+   "h": 720,
+   "title": "20 \u00b7 The longest day"
+  }
+ },
+ "createdOnFiles": {
+  "at": "2026-12-10T16:09:08Z",
+  "v": 1
+ },
+ "designSystems": [],
+ "launch": {
+  "view": "canvas"
+ },
+ "notes": {
+  "heading": {
+   "kind": "title1",
+   "maxW": 2640,
+   "text": "Panels for Purpose \u00b7 20 shirt ideas",
+   "w": 240,
+   "x": 0,
+   "y": -300
+  }
+ },
+ "order": [
+  "Main.dc.html",
+  "02-big-p.dc.html",
+  "03-classic.dc.html",
+  "04-stacked.dc.html",
+  "05-half.dc.html",
+  "06-inspired-by-my-dad.dc.html",
+  "07-solar-grid.dc.html",
+  "08-swoosh.dc.html",
+  "08b-swoosh-black.dc.html",
+  "08c-swoosh-white-long.dc.html",
+  "08d-swoosh-black-long.dc.html",
+  "09-the-van.dc.html",
+  "10-crew.dc.html",
+  "11-they-ride-with-us.dc.html",
+  "12-the-route.dc.html",
+  "13-more-light.dc.html",
+  "14-the-ribbon.dc.html",
+  "15-where-it-started.dc.html",
+  "16-passport.dc.html",
+  "17-on-repeat.dc.html",
+  "18-city-stop.dc.html",
+  "19-full-hearts.dc.html",
+  "20-longest-day.dc.html"
+ ],
+ "pages": [],
+ "title": "Panels for Purpose tour shirts"
+}
