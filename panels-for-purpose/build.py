@@ -1,7 +1,7 @@
 import json, random, math, sys
 sys.path.insert(0, '/home/claude/qr')
 from qr import encode, svg_path
-QR_URL = 'https://claude.ai/artifact/1SQHMKnaGWZenm4bfcQ82t#add-name'
+QR_URL = 'https://panelsforpurpose.com/#add-name'
 QG, QV, QM = encode(QR_URL, 'Q')
 S = json.load(open('/home/claude/pfp-gen/shapes.json'))
 WS = json.load(open('/home/claude/pfp-gen/wm_split.json'))

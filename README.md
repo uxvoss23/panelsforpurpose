@@ -10,7 +10,27 @@ is not connected yet. See "Blockers" below.
 
 ---
 
-## Live pages (claude.ai artifacts)
+## Website: panelsforpurpose.com (GitHub Pages)
+
+The public site now lives at **panelsforpurpose.com**, served by GitHub Pages from the **`gh-pages`** branch,
+which is a copy of the **`site/`** folder on `main`. claude.ai hosting is being retired.
+
+| Address | File |
+| --- | --- |
+| panelsforpurpose.com | `site/index.html` (+ `site/img/`) |
+| panelsforpurpose.com/links (Instagram bio) | `site/links/index.html` |
+| panelsforpurpose.com/tour | `site/tour/index.html` |
+| panelsforpurpose.com/add | `site/add/index.html` |
+| panelsforpurpose.com/why | `site/why/index.html` |
+
+To change the site: edit the source (`panels-for-purpose/index.template.html`, then `build.py`; or the page files in
+`links/`), copy the result into `site/`, commit to `main`, then publish with
+`git subtree split --prefix site -b gh-pages && git push -f origin gh-pages` (gh-pages only ever mirrors `site/`).
+`site/CNAME` must stay. Forms still need a destination (`SUBMIT_URL`): a webhook (Zapier/Make) or a form service.
+
+---
+
+## Old claude.ai pages (being retired)
 
 | Page | Live URL | Source in this repo | Visibility |
 | --- | --- | --- | --- |
