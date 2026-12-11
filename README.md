@@ -93,7 +93,7 @@ Every price ends in 0 or 5, except per-unit rates. No job under $100.
 | Car wash (outside, we come to you) | Wash & Wax $115 per vehicle, Ceramic Shine $160 per vehicle, any vehicle; RVs, boats, oversized = photo quote |
 | 3+ story homes | Quoted |
 | Bundle | $25 off 2 services, $50 off 3, $75 off 4 or more |
-| Deposit | $25, refundable, out-of-town only, applied to the price. None in Austin. Customer pays after the job. |
+| Deposit | $25, out-of-town only, applied to the price. Full refund up to 14 days before the van arrives in that city (when the stop is locked); after that a cancellation sends the $25 to the families. Switching days or passing the spot to a friend is free. If the stop is cancelled, automatic refund. None in Austin. Customer pays the rest after the job. |
 | Ride-along | $100: a loved one's name on the van + a postcard from every stop |
 
 Regular Solar Fox price (not tour): $9 a panel, $179 minimum.

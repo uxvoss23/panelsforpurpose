@@ -101,7 +101,7 @@ h1{margin:4px 0 0;font:800 clamp(2.25rem,9vw,3rem)/1 var(--display);letter-spaci
   <p class="sub">One van, January to July 2027, celebrating the longest day, June 21, on the road in California. Half of every job goes to families facing Alzheimer's.</p>
 </header>
 <ol class="dates" id="dates"></ol>
-<p class="explain">Cities in each state are set by where bookings come in, and exact dates follow. Tap <b>Pre-book</b> to save your spot. No payment now: I'll confirm your date once the schedule is set.</p>
+<p class="explain">Cities in each state are set by where bookings come in, and exact dates follow. Tap <b>Pre-book</b> to save your spot with a $25 deposit that comes off your price, refundable up to 14 days before we arrive. I'll confirm your date once the schedule is set.</p>
 <div class="cta">
   <a class="btn btn-primary" id="add-name">Add a name to the van<small>Bring someone you love along for the ride</small></a>
 </div>
@@ -172,7 +172,7 @@ TOUR.forEach(s => {
   const btn = s.status === "now" ? ["Book", SITE + "#book", ""]
             : s.status === "reserving" || s.status === "planned" || s.status === "finish" ? ["Pre-book", pre, " soft"]
             : s.status === "ask" ? ["Notify me", "#notify", " ghost"] : null;
-  const meter = s.status === "reserving" ? `<span class="meter"><i style="width:${Math.min(100, Math.round(100 * (s.reserved || 0) / s.goal))}%"></i></span><em class="dep">${DEPOSIT.amount} refundable deposit, taken off your price. The rest after the job.</em>` : "";
+  const meter = s.status === "reserving" ? `<span class="meter"><i style="width:${Math.min(100, Math.round(100 * (s.reserved || 0) / s.goal))}%"></i></span><em class="dep">${DEPOSIT.amount} deposit, taken off your price. Refundable up to 14 days before we arrive.</em>` : "";
   li.innerHTML = `<div class="cal"><b></b><span></span></div><div class="where"><b></b><span></span>${meter}</div>${btn ? `<a class="go${btn[2]}"></a>` : ""}`;
   li.querySelector(".cal b").textContent = s.badge;
   li.querySelector(".cal span").textContent = s.status === "ask" ? "" : "2027";

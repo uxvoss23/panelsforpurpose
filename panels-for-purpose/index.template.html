@@ -924,6 +924,7 @@ footer{padding-block:48px;font-size:.875rem;color:var(--muted)}
       <details><summary>Can I add a name if my loved one has passed away?</summary><p>Yes. Names of people who are living with dementia now and people we remember are both welcome. Please only add a name with your family's permission.</p></details>
       <details><summary>Why June 21?</summary><p>It's the summer solstice, the day with the most light. For families living with dementia, many days feel dark, so we'll mark the brightest day of the year on the road in California, then finish the tour in Colorado in July.</p></details>
       <details><summary>Is cleaning really worth it?</summary><p>Pollen, dust and bird droppings block sunlight, so dirty panels make less power. In Central Texas, cedar season alone can leave a visible film. Cleaning brings output closer to what you paid for.</p></details>
+      <details><summary>What if I need to cancel a pre-booking?</summary><p>Your $25 deposit holds your spot and comes off your price. You get a full refund up to 14 days before we arrive in your city. That's when we lock the stop and commit to the trip, so after that a cancellation means your $25 goes to families facing Alzheimer's and dementia. You can still switch days or pass your spot to a friend, and if we cancel a stop, your deposit comes back automatically. In Austin there's no deposit.</p></details>
       <details><summary>Do I need to be home?</summary><p>No. If I can reach the roof safely, you'll get a text and photos when I'm done.</p></details>
     </div>
   </div>
@@ -1099,7 +1100,7 @@ footer{padding-block:48px;font-size:.875rem;color:var(--muted)}
       <p class="total-line">Your price <b id="q-total2">—</b></p>
       <button class="btn btn-primary book-send is-off" type="submit">Reserve my spot</button>
       <p class="note" id="note">No payment now. I'll reach out within 24 hours.</p>
-      <p class="fine pre-fine">$25 holds your spot. It's refundable and comes off your price. You pay the rest after the job.</p>
+      <p class="fine pre-fine">$25 holds your spot and comes off your price. Full refund up to 14 days before we arrive in your city. After that we've committed to the trip, so a cancellation sends your $25 to families facing Alzheimer's and dementia.</p>
       </div>
     </form>
   </div>
@@ -1255,6 +1256,12 @@ const LATEST = [];
 // The ride-along: a name on the van plus a postcard from every stop (one of the ways to put a name on the van). Half goes to families.
 const POSTCARDS = { price: "$100", url: "https://square.link/u/fsRU4bPL" };
 // Pre-book deposit for out-of-town stops. url: your Square or Stripe payment link (until then, you text them one).
+// Deposit rule: full refund until a city is locked 14 days before arrival; after that a cancellation goes to the families.
+const REFUND_DAYS = 14;
+function depositTerms() {
+  const a = PREBOOK_DEPOSIT.amount;
+  return `${a} holds your spot and comes off your price. Full refund up to ${REFUND_DAYS} days before we arrive in your city. After that we've committed to the trip, so a cancellation sends your ${a} to families facing Alzheimer's and dementia.`;
+}
 const PREBOOK_DEPOSIT = { amount: "$25", url: "https://square.link/u/VgLQBdbL" };                // price shown on the button, e.g. "$100"; url: your payment link
 /* ====================== */
 
@@ -1775,8 +1782,8 @@ function bookingText() {
     !$("wash-field").hidden && val("f-wash") ? "Pressure wash: " + val("f-wash") : "",
     bkAnswer() === "yes" ? `Name for the van: ${val("f-vname")}, in honor of someone affected (${nfSpotText(bk.claim)})`
       : bkAnswer() === "mine" ? `Name for the van: ${val("f-vname")}, their own name as a thank-you (${nfSpotText(bk.claim)})` : "Name for the van: no",
-    isPrebook() ? `Deposit: ${PREBOOK_DEPOSIT.amount}, refundable, holds the spot${PREBOOK_DEPOSIT.url ? "" : " (text them the payment link)"}` : "Price: " + $("q-total").textContent,
-    AUTO ? `Deposit: ${PREBOOK_DEPOSIT.amount}, refundable, holds the spot${PREBOOK_DEPOSIT.url ? "" : " (text them the payment link)"}` : ""
+    isPrebook() ? `Deposit: ${PREBOOK_DEPOSIT.amount}, refundable until ${REFUND_DAYS} days before the stop, holds the spot${PREBOOK_DEPOSIT.url ? "" : " (text them the payment link)"}` : "Price: " + $("q-total").textContent,
+    AUTO ? `Deposit: ${PREBOOK_DEPOSIT.amount}, refundable until ${REFUND_DAYS} days before the stop, holds the spot${PREBOOK_DEPOSIT.url ? "" : " (text them the payment link)"}` : ""
   ].filter(Boolean).join("\n");
 }
 // Booking: step 1 (services and price) -> Continue -> step 2 (your details)
@@ -1838,8 +1845,8 @@ $("book-form").addEventListener("submit", e => {
   const pre = isPrebook() || !!AUTO, dep = PREBOOK_DEPOSIT, stopInfo = PREBOOK || AUTO;
   doneScreen(f, pre ? `You're pre-booked, ${first}!` : `You're all set, ${first}!`, (pre
       ? (dep.url
-        ? `Last step: pay the ${dep.amount} deposit to hold your ${stopInfo.place} spot. It's refundable and comes off your price. When the dates are set, I'll confirm yours.`
-        : `I'll text you a secure link to pay the ${dep.amount} deposit that holds your ${stopInfo.place} spot. It's refundable and comes off your price. When the dates are set, I'll confirm yours${AUTO ? "" : " and your price"}.`)
+        ? `Last step: pay the ${dep.amount} deposit to hold your ${stopInfo.place} spot. It comes off your price, with a full refund up to ${REFUND_DAYS} days before we arrive. When the dates are set, I'll confirm yours.`
+        : `I'll text you a secure link to pay the ${dep.amount} deposit that holds your ${stopInfo.place} spot. It comes off your price, with a full refund up to ${REFUND_DAYS} days before we arrive. When the dates are set, I'll confirm yours${AUTO ? "" : " and your price"}.`)
       : "I got your booking request and I'll reach out within 24 hours to schedule your visit. You pay after the job is done.")
     + (vname ? ` And I'll put ${vname}'s name on the van.` : ""));
   if (pre && dep.url) {   // the deposit link sits above Done
@@ -2190,7 +2197,7 @@ function updateAreaNote() {
   if (stop) {
     const pl = stop.stop.split(",")[0];
     note.innerHTML = `<b>Pre-booking ${pl}${stop.when ? " · " + stop.when : ""}.</b> `;
-    note.append(`The tour isn't in your area yet, so this saves your spot. ${PREBOOK_DEPOSIT.amount} holds it. It's refundable and comes off your price.`);
+    note.append(`The tour isn't in your area yet, so this saves your spot. ${PREBOOK_DEPOSIT.amount} holds it, refundable up to ${REFUND_DAYS} days before we arrive.`);
   } else if (area === "outside") {
     note.innerHTML = "<b></b> ";
     note.querySelector("b").textContent = `We're not coming to ${placeFromAddress()} yet.`;
@@ -2205,7 +2212,7 @@ function setAutoPrebook(stop) {
   $("book-title").textContent = `Pre-book ${AUTO.place}`;
   const send = f.querySelector(".book-send"); if (send) send.textContent = `Pre-book now · ${PREBOOK_DEPOSIT.amount}`;
   const fine = f.querySelector(".pre-fine");
-  if (fine) fine.textContent = `${PREBOOK_DEPOSIT.amount} holds your spot. It's refundable and comes off your price. You pay the rest after the job.`;
+  if (fine) fine.textContent = depositTerms();
   $("note").textContent = "";
 }
 function clearAutoPrebook() {
@@ -2264,7 +2271,7 @@ function applyPrebook() {
   const startBtn = f.querySelector(".bk-start");
   if (startBtn) startBtn.textContent = `Pre-book · ${amt} to hold your spot`;
   const start = f.querySelector(".bk-start-note");
-  if (start) start.textContent = (PREBOOK.when ? `${PREBOOK.when} · ` : "") + "About 2 minutes · Refundable, and it comes off your price";
+  if (start) start.textContent = (PREBOOK.when ? `${PREBOOK.when} · ` : "") + `About 2 minutes · Refundable up to ${REFUND_DAYS} days out`;
   const leg = f.querySelector('[data-bstep="1"] .legend'); if (leg) leg.textContent = "What are you interested in?";
   // Everyone who pre-books gets a free tour shirt
   f.querySelectorAll("[data-shirt-city]").forEach(el => { el.parentElement.textContent = "Yours free when you pre\u2011book."; });
@@ -2278,7 +2285,7 @@ function applyPrebook() {
   if (send) send.textContent = `Pre-book now · ${amt}`;
   $("note").textContent = "";
   const fine = f.querySelector(".pre-fine");
-  if (fine) fine.textContent = `${amt} holds your spot. It's refundable and comes off your price. You pay the rest after the job.`;
+  if (fine) fine.textContent = depositTerms();
   syncDetails(); updateQuote();
 }
 if (location.hash === "#add-name") openSheet("name-sheet");
