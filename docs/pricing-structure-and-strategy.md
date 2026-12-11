@@ -65,7 +65,7 @@ Every price ends in 0 or 5, except per-unit rates: solar is charged exactly, so 
 
 Car washes are outside only, at the customer's place. Wash & Wax is a full rinse, wheels and tires cleaned with their own brush, a two-bucket hand wash, a spot-free pure-water rinse, spray wax, streak-free outside glass and tire shine. Ceramic Shine adds bug and tar removal and a clay bar, with a spray ceramic sealant in place of the wax.
 
-Your research puts parking lots at about $0.08 to $0.25 per sq ft, a guide for those photo quotes. The regular Solar Fox price is $9 a panel with a $179 minimum, so the one-story tour price matches it from 23 panels up.
+Your research puts parking lots at about $0.08 to $0.25 per sq ft, a guide for those photo quotes. If a customer picks "Not sure" for home size, gutters are quoted from their address. "Not sure" on conduit is priced as up to 40 ft and confirmed on site. The regular Solar Fox price is $9 a panel with a $179 minimum, so the one-story tour price matches it from 23 panels up.
 
 ## Discounts, deposits and the free shirt
 
@@ -75,11 +75,11 @@ Your research puts parking lots at about $0.08 to $0.25 per sq ft, a guide for t
 | Referral | A friend books and writes your name under "Who sent you?"; your chosen name goes on the van | Nothing but van space |
 | Deposit | $25, refundable, out-of-town cities only, applied to the price. No deposit in Austin | Nothing; it's part of the job total |
 | Payment | The customer pays the balance after the job is done | Card fees, about 3% |
-| Free tour shirt | First 10 bookings in each city | One shirt each (cost pending the printer quotes) |
+| Free tour shirt | First 10 Austin bookings, and everyone who pre-books an out-of-town stop | One shirt each (cost pending the printer quotes) |
 
 The bundle pays for itself whenever it adds a service. Adding $150 gutters to a $200 solar job costs you $12.50 in discount and still adds $62.50 to your half, plus $62.50 for families, with no extra driving.
 
-The 120 shirts cover about 12 cities at 10 per city, which fits the route. Treat them as the marketing budget for the tour: they come out of your half, never the families'.
+The 120 shirts cover Austin's first 10 bookings plus every pre-booker. If pre-booking goes well, one city could use more than 10, so leave room to reorder. The shirts are the tour's marketing budget: they come out of your half, never the families'.
 
 ## The $100 ride-along
 
@@ -126,7 +126,7 @@ The strategy is to know a city is worth the trip before you leave: pre-bookings 
 5. **Cluster the jobs.** Group bookings by neighborhood and day. Ask every customer to send a neighbor, who writes their name under "Who sent you?"
 6. **Reach people who don't need a cleaning.** The $100 ride-along lets anyone take part, anywhere, including people honoring someone with dementia.
 7. **Let sponsors carry the road.** Ask local businesses or hotels to cover a city's lodging or fuel. Every dollar they cover stays in your half; the families' half never pays for the trip.
-8. **Use the free shirts as urgency.** "First 10 bookings in Houston get the tour shirt" gives people a reason to book now instead of later.
+8. **Use the free shirts as urgency.** "Pre-book Houston and the tour shirt is yours" gives people a reason to commit now instead of later.
 
 ## Open decisions
 
