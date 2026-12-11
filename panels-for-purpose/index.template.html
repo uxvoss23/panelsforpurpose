@@ -430,6 +430,7 @@ fieldset{border:0;margin:0;padding:0;display:grid;gap:8px}
 .nd-ico{width:34px;height:34px;flex:none;padding:7px;border-radius:10px;background:var(--lilac-soft);fill:none;stroke:var(--purple);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .nd-opt .nd-sub{margin:0}
 .nd-act{margin-top:auto;display:grid;gap:8px}
+.nd-nr{margin:0;text-align:center}
 .nd .fine:empty{display:none}
 .nd-pick{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
 .nd-pick button{display:grid;justify-items:center;gap:6px;padding:12px 6px;border-radius:14px;border:1.5px solid var(--line2);background:#fff;font:700 .8125rem/1.2 var(--display);color:var(--fg);cursor:pointer;transition:border-color .15s,background .15s}
@@ -925,6 +926,7 @@ footer{padding-block:48px;font-size:.875rem;color:var(--muted)}
       <details><summary>Why June 21?</summary><p>It's the summer solstice, the day with the most light. For families living with dementia, many days feel dark, so we'll mark the brightest day of the year on the road in California, then finish the tour in Colorado in July.</p></details>
       <details><summary>Is cleaning really worth it?</summary><p>Pollen, dust and bird droppings block sunlight, so dirty panels make less power. In Central Texas, cedar season alone can leave a visible film. Cleaning brings output closer to what you paid for.</p></details>
       <details><summary>What if I need to cancel a pre-booking?</summary><p>Your $25 deposit holds your spot and comes off your price. You get a full refund up to 14 days before we arrive in your city. That's when we lock the stop and commit to the trip, so after that a cancellation means your $25 goes to families facing Alzheimer's and dementia. You can still switch days or pass your spot to a friend, and if we cancel a stop, your deposit comes back automatically. In Austin there's no deposit.</p></details>
+      <details><summary>Can I get a refund on a ride-along?</summary><p>Ride-alongs are non-refundable once the name is on the van. Half of every ride-along goes to families facing Alzheimer's and dementia.</p></details>
       <details><summary>Do I need to be home?</summary><p>No. If I can reach the roof safely, you'll get a text and photos when I'm done.</p></details>
     </div>
   </div>
@@ -1480,7 +1482,7 @@ function nameDone(form, o) {
       <div class="nd-opt" data-opt="cards" role="tabpanel">
         <div class="nd-opt-h">${ND_ICONS.card}<b>Ride along</b></div>
         <p class="nd-sub" data-k="s3"></p>
-        <div class="nd-act"><a class="btn btn-primary" data-k="cards" href="#top"></a></div>
+        <div class="nd-act"><a class="btn btn-primary" data-k="cards" href="#top"></a><p class="fine nd-nr">Ride-alongs are non-refundable once the name is on the van.</p></div>
       </div>
     </div>
     <p class="fine" data-k="photo"></p>
@@ -2232,7 +2234,7 @@ function addFarSupport(f, keep, where) {
       <div class="far-opt"><b>Refer a friend</b><span>Know someone in Austin or a tour city? When they book a service and write your name under "Who sent you?", a name you choose goes on the van.</span>
         <button class="btn" type="button" data-far="share">Refer a friend</button></div>
       <div class="far-opt"><b>$100 ride-along</b><span>Put a loved one's name on the van, and they'll get a postcard from every stop, so they can see places they may not get to visit anymore.</span>
-        <button class="btn btn-primary" type="button" data-far="ride">Ride along · ${POSTCARDS.price || "$100"}</button></div>
+        <button class="btn btn-primary" type="button" data-far="ride">Ride along · ${POSTCARDS.price || "$100"}</button><p class="fine nd-nr">Ride-alongs are non-refundable once the name is on the van.</p></div>
     </div>`;
   box.querySelector(".far-lead").textContent = `You don't have to be on the route to be part of this. Two ways to help from ${where}:`;
   const done = f.querySelector(".done-msg [data-close]");
