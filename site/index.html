@@ -1541,10 +1541,10 @@ $("m-state").innerHTML = $("f-state").innerHTML;
 $("c-state").innerHTML = '<option value="">Select</option>' + STATES.map(s => `<option>${s}</option>`).join("");
 
 // Last step shared by every form: show the summary and let them text or copy it to you
-// Sends a finished form to your automation (text to your phone + email). Quietly does nothing until SUBMIT_URL is set.
+// Sends a finished form to the Google Sheet (integrations/google-sheet/Code.gs in the repo). Does nothing until SUBMIT_URL is set.
 function sendSubmission(kind, text) {
   if (!SUBMIT_URL) return;
-  fetch(SUBMIT_URL, { method: "POST", headers: { "Content-Type": "application/json" },
+  fetch(SUBMIT_URL, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" },
     body: JSON.stringify({ kind, text, sentTo: BOOK_PHONE, page: PAGE_URL }) }).catch(() => {});
 }
 // Thank-you screen after a form is sent
