@@ -52,9 +52,12 @@ a{color:inherit;text-decoration:none}
 .svc-track b{position:absolute;left:8px;right:8px;bottom:7px;z-index:1;font:700 .75rem/1.2 var(--display)}
 @keyframes svc-slide{to{transform:translateX(-50%)}}
 @media (prefers-reduced-motion:reduce){.svc-track{animation:none}}
-/* Tour dates tile: the stops scroll by, like a small preview of the tour dates page */
-.tourfill{position:absolute;inset:0;z-index:-2;overflow:hidden;background:#111216;padding:14px 9px 0;-webkit-mask-image:linear-gradient(180deg,transparent,#000 16%,#000 50%,rgba(0,0,0,.3) 100%);mask-image:linear-gradient(180deg,transparent,#000 16%,#000 50%,rgba(0,0,0,.3) 100%)}
-.tl{display:block;animation:tl-up 26s linear infinite}
+/* Book a service tile: a button-style label so it's clear where to tap */
+.tile .cta{position:absolute;left:50%;bottom:14px;transform:translateX(-50%);display:inline-flex;align-items:center;gap:8px;padding:12px 18px 12px 22px;border-radius:999px;background:var(--purple);color:#fff;font:800 1.0625rem/1 var(--display);white-space:nowrap;box-shadow:0 6px 18px rgba(112,18,244,.45),inset 0 0 0 1px rgba(255,255,255,.18)}
+.tile .cta svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+/* Tour dates tile: a still list of the first stops, like a small preview of the tour dates page */
+.tourfill{position:absolute;inset:0;z-index:-2;overflow:hidden;background:#111216;padding:14px 9px 0;-webkit-mask-image:linear-gradient(180deg,#000 56%,transparent 86%);mask-image:linear-gradient(180deg,#000 56%,transparent 86%)}
+.tl{display:block}
 .tl i{display:flex;align-items:center;gap:7px;margin-bottom:5px;padding:5px 6px;border-radius:9px;background:#1b1c22;border:1px solid rgba(255,255,255,.1);font-style:normal}
 .tl i.now{border-color:var(--purple)}
 .tl i.finish{background:#24173f;border-color:rgba(155,92,255,.45)}
@@ -64,8 +67,6 @@ a{color:inherit;text-decoration:none}
 .tl span{min-width:0}
 .tl b{display:block;font:700 .6875rem/1.2 var(--display);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .tl small{display:block;font:500 .5625rem/1.25 var(--body);color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-@keyframes tl-up{to{transform:translateY(-50%)}}
-@media (prefers-reduced-motion:reduce){.tl{animation:none}}
 /* sections */
 h2{margin:30px 4px 12px;font:800 1.375rem/1.2 var(--display)}
 .rail{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -16px;padding:0 16px 4px;scroll-padding-inline:16px;scrollbar-width:none}
@@ -108,7 +109,7 @@ a.fol:hover{border-color:var(--lilac)}
       <span class="svcfill" aria-hidden="true"><span class="svc-track" id="svc-track"></span></span>
       <span class="badge purple"><svg viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg></span>
       <span class="promo" id="promo" hidden></span>
-      <span class="lbl">Book a service<small>Solar, windows, gutters & more · Half goes to families</small></span>
+      <span class="cta">Book a service<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
     </a>
     <a class="tile" data-go="add">
       <span class="vanfill"><svg class="vansvg" aria-hidden="true" viewBox="0 0 640 320" xmlns="http://www.w3.org/2000/svg" aria-label="The Panels for Purpose van with names on its side, and a hand peeling the backing off a new name, Grandpa Joe">
@@ -177,7 +178,7 @@ const NOW_BOOKING = "Now booking Austin";
 // Free tour T-shirts: everyone who pre-books, and the first 10 customers in each tour city.
 // "city" is where the van is now. Lower "left" as jobs are done, and set it back to 10 in each new city.
 const SHIRTS = { city: "Austin", total: 10, left: 10 };
-// Tour dates tile: the stops that scroll by on it. Keep these in step with the tour dates page.
+// Tour dates tile: the stops listed on it. Keep these in step with the tour dates page.
 // [month, place, line under it, "now" for where we're booking, "finish" for the last stop]
 const TOUR_PREVIEW = [
   ["Jan", "Austin, TX",      "Booking now · January", "now"],
@@ -208,14 +209,13 @@ document.querySelectorAll("[data-go]").forEach(a => { a.href = PAGES[a.dataset.g
 $("now").textContent = NOW_BOOKING;
 $("promo").hidden = false;
 $("promo").textContent = SHIRTS.left > 0 ? `Free T-shirt · ${SHIRTS.left} left in ${SHIRTS.city}` : "Free T-shirt when you pre-book";
-// Two copies of the list, so the scroll loops without a jump
-[0, 1].forEach(() => TOUR_PREVIEW.forEach(([month, place, note, kind]) => {
+TOUR_PREVIEW.forEach(([month, place, note, kind]) => {
   const i = document.createElement("i");
   if (kind) i.className = kind;
   i.innerHTML = "<em></em><span><b></b><small></small></span>";
   i.querySelector("em").textContent = month; i.querySelector("b").textContent = place; i.querySelector("small").textContent = note;
   $("tour-list").appendChild(i);
-}));
+});
 // Book a service tile: the same service cards, twice over so the slide loops without a jump
 [0, 1].forEach(() => SERVICES.forEach(([name, img]) => {
   const s = document.createElement("span");
