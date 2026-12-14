@@ -97,9 +97,9 @@ def showcase():
         (tee_scene(), "Free tour T-shirt",
          'For the first <span data-shirt-total>10</span> <span data-shirt-city>Austin</span> bookings<b data-shirt-left></b>', ' data-shirt hidden'),
         ("{{XPPEEL}}", "A name on the van",
-         "Your name, or one you're honoring, on the van. I'll send you a photo.", ""),
+         "Your name, or one you're honoring, on the van.", ""),
         (postcard_fan(), "Postcards from the road",
-         "A digital postcard from every stop, with the name you chose on the van.", ""),
+         "A postcard from every stop, with the name you chose on the van.", ""),
     ]
     items = "".join(f'<li class="xp-card"{extra}><div class="xp-pic">{pic}</div><b>{t}</b><span>{d}</span></li>' for pic, t, d, extra in cards)
     return f'''<div class="xp">
