@@ -14,7 +14,7 @@ def spot(i, label, x, y, w, h, th, tilt=-2, tx=None, ty=None):
             f'<g class="spot-ok" transform="translate({x + w - 1} {y + 1})"><circle r="8" fill="{PURPLE}"/>'
             '<path d="M-3.6 .2l2.4 2.4 4.4-4.8" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></g></g>')
 
-VER = {'rear': '?v=2'}
+VER = {'rear': '?v=2', 'driver': '?v=2'}
 def photo(name):
     return f'<image class="vimg" data-href="img/nv-{name}.webp{VER.get(name, "")}" x="0" y="0" width="640" height="320" preserveAspectRatio="xMidYMid slice"/>'
 
@@ -30,16 +30,10 @@ PASSENGER = [
     ('front door',       415, 166,  81, 31, 12, -2, None, None),
     ('front fender',     513, 158,  46, 33, 11,  2, None, None),
 ]
-DRIVER = [
-    ('bottom, back',     361, 152, 204, 44, 13,  2, None, None),
-    ('top strip, back',  362,  54, 200, 30, 11, -2, None, None),
-    ('top strip, front', 231,  54, 126, 30, 11,  2, None, None),
-    ('back corner',      515,  88,  48, 60, 11, -2, None, None),
-    ('next to the logo', 234,  88,  29, 62, 11,  2, None, None),
-    ('side panel',       231, 151, 126, 46, 13, -2, None, None),
-    ("driver's door",    144, 166,  81, 31, 12,  2, None, None),
-    ('front fender',      81, 158,  46, 33, 11, -2, None, None),
-]
+# The driver side is the passenger side mirrored, so both sides have the same sections at the same size.
+DRIVER_LABELS = {'sliding door': 'side panel', 'front door': "driver's door"}
+DRIVER = [(DRIVER_LABELS.get(l, l), 640 - x - w, y, w, h, th, -t, None if tx is None else 640 - tx, ty)
+          for (l, x, y, w, h, th, t, tx, ty) in PASSENGER]
 def side(name, spots):
     return photo(name) + ''.join(spot(i, l, x, y, w, h, th, t, tx, ty) for i, (l, x, y, w, h, th, t, tx, ty) in enumerate(spots))
 def passenger():
