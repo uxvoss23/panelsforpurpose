@@ -12,7 +12,7 @@ The rest of the pricing exists to make that rule pay for itself:
 - **Bundle discounts** ($25 off two services, $50 off three, $75 off four or more) to raise the size of each ticket while the van is already in the driveway.
 - **A $25 refundable deposit outside Austin** so a pre-booking is a real commitment, and each city's count tells you whether the trip is worth making.
 - **Pay after the job** so trust is never the reason someone doesn't book.
-- **A $100 ride-along** so people who don't need a cleaning can still put a name on the van: their own, or someone they love who is facing dementia.
+- **A $75 ride-along** so people who don't need a cleaning can still put a name on the van: their own, or someone they love who is facing dementia.
 
 The biggest risk is that the half you keep has to cover the whole road trip, so each city needs enough bookings before you drive there (see A city week in numbers).
 
@@ -24,7 +24,7 @@ Half means 50% of what the customer pays, after any discount, not half of profit
 | --- | --- | --- |
 | A $200 solar cleaning (one story, up to 22 panels) | $100 | $100 |
 | Solar, 20 panels + gutters, 1 story ($200 + $150 − $25 bundle) | $162.50 | $162.50 |
-| The $100 ride-along | $50 | $50 |
+| The $75 ride-along | $37.50 | $37.50 |
 | A $25 deposit, once applied to the job | Counted in the job total | Counted in the job total |
 | A refunded deposit | $0 | $0 |
 
@@ -81,9 +81,9 @@ The bundle pays for itself whenever it adds a service. Adding $150 gutters to a 
 
 The 120 shirts cover Austin's first 10 bookings plus every pre-booker. If pre-booking goes well, one city could use more than 10, so leave room to reorder. The shirts are the tour's marketing budget: they come out of your half, never the families'.
 
-## The $100 ride-along
+## The $75 ride-along
 
-The ride-along is $100: $50 goes to families and $50 is yours. It has two ways in, and every page that sells it should offer both.
+The ride-along is $75: $37.50 goes to families and $37.50 is yours. It has two ways in, and every page that sells it should offer both.
 
 - **Show your support.** We'd love to have your name on the van as a thank-you for giving to the cause. You get a photo of it and a postcard from every stop.
 - **Bring someone along.** If someone you love is living with Alzheimer's or dementia, they can join the adventure. Their name rides on the van from Austin to the Rockies, and a postcard from every stop brings them places they may not be able to travel to anymore.
@@ -124,7 +124,7 @@ The strategy is to know a city is worth the trip before you leave: pre-bookings 
 3. **Set a go/no-go minimum.** At the sample numbers, 12 bookings covers the road and 15 makes the week worth it. Short of the minimum a few weeks out, push that city harder, merge it with a nearby stop, or refund the deposits.
 4. **Raise the ticket, not the count.** Bundles, a gutter or conduit add-on at checkout, and two-story pricing make each stop worth more without more driving.
 5. **Cluster the jobs.** Group bookings by neighborhood and day. Ask every customer to send a neighbor, who writes their name under "Who sent you?"
-6. **Reach people who don't need a cleaning.** The $100 ride-along lets anyone take part, anywhere, including people honoring someone with dementia.
+6. **Reach people who don't need a cleaning.** The $75 ride-along lets anyone take part, anywhere, including people honoring someone with dementia.
 7. **Let sponsors carry the road.** Ask local businesses or hotels to cover a city's lodging or fuel. Every dollar they cover stays in your half; the families' half never pays for the trip.
 8. **Use the free shirts as urgency.** "Pre-book Houston and the tour shirt is yours" gives people a reason to commit now instead of later.
 
@@ -138,5 +138,5 @@ The strategy is to know a city is worth the trip before you leave: pre-bookings 
 - [ ] Cause-marketing rules in each state on the route, checked with an accountant or attorney
 - [ ] Tips policy (recommended: tips are separate from the price)
 - [ ] How many ride-along names the van can hold
-- [ ] Payment links for the $25 deposit and the $100 ride-along
+- [ ] Payment links for the $25 deposit and the $75 ride-along
 - [ ] Shirt cost, from the five printer quotes

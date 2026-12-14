@@ -69,7 +69,7 @@ and writes `index.html`. Fonts: Inter Tight, Inter, Caveat (Google Fonts).
 | --- | --- | --- |
 | `SUBMIT_URL` | `""` | Where every form is POSTed as JSON `{kind, text, sentTo, page}`. **Empty = nothing is sent.** |
 | `PREBOOK_DEPOSIT` | `{amount:"$25", url:""}` | Out-of-town deposit. Add a Square/Stripe link and a "Pay $25 deposit" button appears. |
-| `POSTCARDS` | `{price:"$100", url:""}` | The ride-along. Add a payment link to take payment directly. |
+| `POSTCARDS` | `{price:"$75", url:"https://square.link/u/fsRU4bPL"}` | The ride-along. Add a payment link to take payment directly. |
 | `SHIRTS` | Austin, 10 of 10 left | Free shirt for the first 10 Austin bookings. Every pre-booker gets one. |
 | `TOUR.dates` | January 2027 | Shown under Austin in the tour strip. |
 | `SVC`, `WASH`, `CAR_PKG`, `MIN_JOB`, `bundleOff` | see prices below | Live quote in the booking form. |
@@ -94,7 +94,7 @@ Every price ends in 0 or 5, except per-unit rates. No job under $100.
 | 3+ story homes | Quoted |
 | Bundle | $25 off 2 services, $50 off 3, $75 off 4 or more |
 | Deposit | $25, out-of-town only, applied to the price. Full refund up to 14 days before the van arrives in that city (when the stop is locked); after that a cancellation sends the $25 to the families. Switching days or passing the spot to a friend is free. If the stop is cancelled, automatic refund. None in Austin. Customer pays the rest after the job. |
-| Ride-along | $100: a loved one's name on the van + a postcard from every stop. Non-refundable once the name is on the van. |
+| Ride-along | $75: a loved one's name on the van + a postcard from every stop. Non-refundable once the name is on the van. |
 
 Regular Solar Fox price (not tour): $9 a panel, $179 minimum.
 
@@ -114,17 +114,17 @@ Only the Texas cities are named; cities in other states depend on bookings.
   address → name on the van → "Reserve my spot".
 - **Address routing** (after step 2): Austin ZIPs (786/787) book normally. A tour-stop address becomes a pre-booking
   for that stop ("Pre-book now · $25", free shirt). Anywhere else: "Request my city" sends a city request in one tap,
-  then shows "See how to support from anywhere" (Refer a friend, or the $100 ride-along), which opens Add a name with
+  then shows "See how to support from anywhere" (Refer a friend, or the $75 ride-along), which opens Add a name with
   their details filled in and hides "Book a cleaning".
 - **Pre-book from the tour dates page** (`#prebook-<stop>`): quick flow with services only (no prices), contact,
   name on the van, then "Pre-book now · $25". Every pre-booker gets a free shirt.
 - **Add a name to the van**: name → spot on the van → relationship → contact → consent → finish with three ways:
-  Refer a friend, Book a cleaning, Ride along ($100).
+  Refer a friend, Book a cleaning, Ride along ($75).
 
 ## Wording the owner chose (keep these)
 
 - Don't say whether the name on the van is hand-written or printed: "put … on the van".
-- Ride-along line on the site: "$100 · {Name} joins the adventure: their name on the van from Austin to the Rockies,
+- Ride-along line on the site: "$75 · {Name} joins the adventure: their name on the van from Austin to the Rockies,
   and a postcard from every stop, so they can see places they may not get to visit anymore. This van will be featured
   on our social media pages and shared with news and media outlets all over the country."
 - Add a name page, ride-along bullet: "we'll put your loved one's name on the van, and they'll get a postcard from
@@ -154,7 +154,7 @@ Socials: Instagram, TikTok and Facebook are `panelsforpurpose`; YouTube not set 
 
 1. **Form delivery.** `SUBMIT_URL` is empty, so no booking, pre-booking, city request or ride-along reaches the owner.
    Options: the artifact's `db` capability (store submissions in the page), or a Zapier/Make webhook (text and email).
-2. **Payment links** (Square or Stripe) for the $25 deposit and the $100 ride-along.
+2. **Payment links** (Square or Stripe) for the $25 deposit and the $75 ride-along.
 3. **Deposit refund rule** (suggested: full refund up to 48 hours before the visit).
 4. **Share the four link pages** (they're private); the site's "See every stop" points at the private tour page.
 

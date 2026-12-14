@@ -944,7 +944,7 @@ footer{padding-block:48px;font-size:.875rem;color:var(--muted)}
     </div>
     <div class="faq">
       <details><summary>Where does the money go?</summary><p>Half of the service price of every completed, paid job goes to helping families facing Alzheimer's and dementia, starting with respite care for Austin caregivers. I'm finalizing our nonprofit partner, and every gift will be posted on this page with its receipt. With a bundle discount, it's half of the discounted price.</p></details>
-      <details><summary>When does the name go on the van?</summary><p>As soon as one of these happens: a friend you shared this page with books a cleaning and names them under "Who sent you?", you book a cleaning yourself, or you choose the $100 ride-along. Then I'll add your loved one's name to the van, take a photo and send it to you.</p></details>
+      <details><summary>When does the name go on the van?</summary><p>As soon as one of these happens: a friend you shared this page with books a cleaning and names them under "Who sent you?", you book a cleaning yourself, or you choose the $75 ride-along. Then I'll add your loved one's name to the van, take a photo and send it to you.</p></details>
       <details><summary>Can I add a name if my loved one has passed away?</summary><p>Yes. Names of people who are living with dementia now and people we remember are both welcome. Please only add a name with your family's permission.</p></details>
       <details><summary>Why June 21?</summary><p>It's the summer solstice, the day with the most light. For families living with dementia, many days feel dark, so we'll mark the brightest day of the year on the road in California, then finish the tour in Colorado in July.</p></details>
       <details><summary>Is cleaning really worth it?</summary><p>Pollen, dust and bird droppings block sunlight, so dirty panels make less power. In Central Texas, cedar season alone can leave a visible film. Cleaning brings output closer to what you paid for.</p></details>
@@ -1379,7 +1379,7 @@ const SOCIAL = [
 // Example: { platform: "youtube", url: "https://youtube.com/watch?v=...", title: "Day 1 in Austin", img: "img/day1.webp", video: true }
 const LATEST = [];
 // The ride-along: a name on the van plus a postcard from every stop (one of the ways to put a name on the van). Half goes to families.
-const POSTCARDS = { price: "$100", url: "https://square.link/u/fsRU4bPL" };
+const POSTCARDS = { price: "$75", url: "https://square.link/u/fsRU4bPL" };
 // Pre-book deposit for out-of-town stops. url: your Square or Stripe payment link (until then, you text them one).
 // Deposit rule: full refund until a city is locked 14 days before arrival; after that a cancellation goes to the families.
 const REFUND_DAYS = 14;
@@ -2357,8 +2357,8 @@ function addFarSupport(f, keep, where) {
       <p class="far-lead"></p>
       <div class="far-opt"><b>Refer a friend</b><span>Know someone in Austin or a tour city? When they book a service and write your name under "Who sent you?", a name you choose goes on the van.</span>
         <button class="btn" type="button" data-far="share">Refer a friend</button></div>
-      <div class="far-opt"><b>$100 ride-along</b><span>Put a loved one's name on the van, and they'll get a postcard from every stop, so they can see places they may not get to visit anymore.</span>
-        <button class="btn btn-primary" type="button" data-far="ride">Ride along · ${POSTCARDS.price || "$100"}</button><p class="fine nd-nr">Ride-alongs are non-refundable once the name is on the van.</p></div>
+      <div class="far-opt"><b>${POSTCARDS.price || "$75"} ride-along</b><span>Put a loved one's name on the van, and they'll get a postcard from every stop, so they can see places they may not get to visit anymore.</span>
+        <button class="btn btn-primary" type="button" data-far="ride">Ride along · ${POSTCARDS.price || "$75"}</button><p class="fine nd-nr">Ride-alongs are non-refundable once the name is on the van.</p></div>
     </div>`;
   box.querySelector(".far-lead").textContent = `You don't have to be on the route to be part of this. Two ways to help from ${where}:`;
   const done = f.querySelector(".done-msg [data-close]");
