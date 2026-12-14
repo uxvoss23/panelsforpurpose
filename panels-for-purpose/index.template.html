@@ -686,6 +686,8 @@ details p{color:var(--muted);padding-bottom:22px;max-width:36em}
   #name-sheet .sheet-card:has(.nf[data-step="1"]){width:min(560px,100%)}
 }
 .nf-pick b{color:var(--purple);font-weight:600}
+.nf-vinyl{margin:0;font-size:.875rem;line-height:1.5;color:var(--muted);background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.nf-vinyl b{color:var(--purple);font-weight:600}
 /* Tap hint: a hand tapping the first box until an area is picked */
 .tap-hint{pointer-events:none}
 .tap-hand{animation:tap-hand 1.6s ease-in-out infinite}
@@ -1174,6 +1176,7 @@ footer{padding-block:48px;font-size:.875rem;color:var(--muted)}
           <div class="nf-step" data-step="2" hidden>
             <h3 tabindex="-1">Where should <span class="nf-who">they</span> ride?</h3>
             <p class="muted nf-pick">Choose a side of the van, then <b>tap a dashed box</b> to place the name.</p>
+            <p class="nf-vinyl"><b>How names go on:</b> every name goes on the van as a vinyl decal, like a bumper sticker, in purple or black. There are a few handwriting fonts to choose from, and we'll go over the font and color with you right before the name goes on the van.</p>
           </div>
           <div class="nf-step" data-step="3" hidden>
             <h3 tabindex="-1">Who is <span class="nf-who">them</span> to you?</h3>
@@ -2095,7 +2098,7 @@ nfForm.addEventListener("submit", e => {
   pic.setAttribute("viewBox", "0 0 640 320");
   pic.setAttribute("role", "img");
   pic.setAttribute("aria-label", "Example: the side of the Panels for Purpose van covered in names");
-  pic.innerHTML = '<image href="img/nvn-passenger.webp?v=2" x="0" y="0" width="640" height="320" preserveAspectRatio="xMidYMid slice"/>';
+  pic.innerHTML = '<image href="img/nvn-passenger.webp?v=3" x="0" y="0" width="640" height="320" preserveAspectRatio="xMidYMid slice"/>';
   const text = ["Panels for Purpose: a name for the van", "Name: " + loved, "Area on the van: " + spotText, rel ? "Who they are: " + rel : "", "From: " + you + " " + last, "Phone: " + phone, "Address: " + address,
     "Send the photo by: " + sendBy, "Permission to share the name: yes"].filter(Boolean).join("\n");
   // Personal share: people share their own story far more than ours
