@@ -70,7 +70,7 @@ and writes `index.html`. Fonts: Inter Tight, Inter, Caveat (Google Fonts).
 | `SUBMIT_URL` | `""` | Where every form is POSTed as JSON `{kind, text, sentTo, page}`. **Empty = nothing is sent.** |
 | `PREBOOK_DEPOSIT` | `{amount:"$25", url:""}` | Out-of-town deposit. Add a Square/Stripe link and a "Pay $25 deposit" button appears. |
 | `POSTCARDS` | `{price:"$75", url:"https://square.link/u/fsRU4bPL"}` | The ride-along. Add a payment link to take payment directly. |
-| `SHIRTS` | Austin, 10 of 10 left | Free shirt for the first 10 Austin bookings. Every pre-booker gets one. |
+| `SHIRTS` | Austin, 10 of 10 left | Free tour shirt for everyone who pre-books, and the first 10 customers in each tour city. Set `city` to where the van is, lower `left` as jobs are done, reset to 10 in each new city. |
 | `TOUR.dates` | January 2027 | Shown under Austin in the tour strip. |
 | `SVC`, `WASH`, `CAR_PKG`, `MIN_JOB`, `bundleOff` | see prices below | Live quote in the booking form. |
 | `PREBOOK_STOPS` | 8 stops + months | Pre-book links `#prebook-houston-tx` etc. (claude.ai passes only a plain `#name` to the page). |

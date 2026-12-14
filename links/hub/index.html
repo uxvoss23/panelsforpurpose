@@ -151,7 +151,8 @@ const PAGES = {
   site: SITE
 };
 const NOW_BOOKING = "Now booking Austin";
-// Free tour T-shirts for the first bookings in each city. Lower "left" as jobs are done; at 0 the badge hides.
+// Free tour T-shirts: everyone who pre-books, and the first 10 customers in each tour city.
+// "city" is where the van is now. Lower "left" as jobs are done, and set it back to 10 in each new city.
 const SHIRTS = { city: "Austin", total: 10, left: 10 };
 const PHONE = "7373770010", EMAIL = "info@solarfoxservices.com";
 const SERVICES = [
@@ -169,7 +170,8 @@ const SOCIAL = [
 const $ = id => document.getElementById(id);
 document.querySelectorAll("[data-go]").forEach(a => { a.href = PAGES[a.dataset.go]; a.target = "_top"; });
 $("now").textContent = NOW_BOOKING;
-if (SHIRTS.left > 0) { $("promo").hidden = false; $("promo").textContent = `Free T-shirt for the first ${SHIRTS.total} · ${SHIRTS.left} left`; }
+$("promo").hidden = false;
+$("promo").textContent = SHIRTS.left > 0 ? `Free T-shirt · ${SHIRTS.left} left in ${SHIRTS.city}` : "Free T-shirt when you pre-book";
 SERVICES.forEach(([name, img]) => {
   const a = document.createElement("a");
   a.className = "svc"; a.href = PAGES.book; a.target = "_top";

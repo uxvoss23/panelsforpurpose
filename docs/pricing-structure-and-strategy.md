@@ -75,11 +75,11 @@ Your research puts parking lots at about $0.08 to $0.25 per sq ft, a guide for t
 | Referral | A friend books and writes your name under "Who sent you?"; your chosen name goes on the van | Nothing but van space |
 | Deposit | $25, refundable, out-of-town cities only, applied to the price. No deposit in Austin | Nothing; it's part of the job total |
 | Payment | The customer pays the balance after the job is done | Card fees, about 3% |
-| Free tour shirt | First 10 Austin bookings, and everyone who pre-books an out-of-town stop | One shirt each (cost pending the printer quotes) |
+| Free tour shirt | Everyone who pre-books, and the first 10 customers in each tour city | One shirt each (cost pending the printer quotes) |
 
 The bundle pays for itself whenever it adds a service. Adding $150 gutters to a $200 solar job costs you $12.50 in discount and still adds $62.50 to your half, plus $62.50 for families, with no extra driving.
 
-The 120 shirts cover Austin's first 10 bookings plus every pre-booker. If pre-booking goes well, one city could use more than 10, so leave room to reorder. The shirts are the tour's marketing budget: they come out of your half, never the families'.
+The 120 shirts cover the first 10 customers in each tour city plus every pre-booker. If pre-booking goes well, one city could use more than 10, so leave room to reorder. The shirts are the tour's marketing budget: they come out of your half, never the families'.
 
 ## The $75 ride-along
 
