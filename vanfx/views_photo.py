@@ -19,31 +19,31 @@ def photo(name):
 
 def passenger():
     return (photo('passenger')
-            + spot(0, 'back panel', 66, 150, 112, 42, 21, -2)
-            + spot(1, 'middle panel', 184, 150, 96, 42, 20, 2)
-            + spot(2, 'sliding door', 288, 150, 118, 42, 21, -2)
-            + spot(3, 'front door', 420, 169, 84, 27, 17, 2))
+            + spot(0, 'back panel', 66, 150, 112, 42, 16, -2)
+            + spot(1, 'middle panel', 184, 150, 96, 42, 16, 2)
+            + spot(2, 'sliding door', 288, 150, 118, 42, 16, -2)
+            + spot(3, 'front door', 420, 169, 84, 27, 14, 2))
 
 def driver():
     return (photo('driver')
-            + spot(0, 'back panel', 472, 150, 104, 42, 21, 2)
-            + spot(1, 'middle panel', 366, 150, 100, 42, 20, -2)
-            + spot(2, 'side panel', 228, 150, 122, 42, 21, 2)
-            + spot(3, "driver's door", 136, 169, 80, 27, 17, -2))
+            + spot(0, 'back panel', 472, 150, 104, 42, 16, 2)
+            + spot(1, 'middle panel', 366, 150, 100, 42, 16, -2)
+            + spot(2, 'side panel', 228, 150, 122, 42, 16, 2)
+            + spot(3, "driver's door", 136, 169, 80, 27, 14, -2))
 
 def front():
     return (photo('front')
-            + spot(0, 'roof above the windshield', 250, 30, 144, 60, 20, -3)
-            + spot(1, 'hood', 236, 174, 168, 30, 17, 2))
+            + spot(0, 'roof above the windshield', 250, 30, 144, 60, 14, -2)
+            + spot(1, 'hood', 236, 174, 168, 30, 13, 2))
 
 def rear():
     return (photo('rear')
-            + spot(0, 'left door, middle', 214, 80, 104, 92, 17, -3)
-            + spot(1, 'left door, top', 212, 51, 68, 21, 12, -2)
-            + spot(2, 'left door, bottom', 212, 182, 106, 56, 17, 2)
-            + spot(3, 'right door, top', 369, 51, 62, 21, 12, 2)
-            + spot(4, 'right door, middle', 330, 78, 100, 28, 15, -2)
-            + spot(5, 'right door, bottom', 330, 182, 102, 56, 16, -2, ty=197))
+            + spot(0, 'left door, middle', 214, 80, 104, 92, 14, -2)
+            + spot(1, 'left door, top', 212, 51, 68, 21, 11, -2)
+            + spot(2, 'left door, bottom', 212, 182, 106, 56, 14, 2)
+            + spot(3, 'right door, top', 369, 51, 62, 21, 11, 2)
+            + spot(4, 'right door, middle', 330, 78, 100, 28, 13, -2)
+            + spot(5, 'right door, bottom', 330, 182, 102, 56, 14, -2, ty=197))
 
 VIEWS = [('passenger', 'Passenger side', passenger), ('driver', 'Driver side', driver),
          ('front', 'Front', front), ('rear', 'Rear', rear)]
