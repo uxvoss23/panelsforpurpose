@@ -105,7 +105,7 @@ Tips go to the crew (they keep the tour on the road) and are not part of the hal
 ## Tour route
 
 Austin (Jan 2027, start) → San Antonio (Jan–Feb) → Houston (Feb) → Dallas (Feb) → Arizona (Mar) → Nevada (Apr)
-→ California (Apr–Jun; **June 21, the longest day**) → Utah (Jul) → Colorado (Jul, finish).
+→ California (Apr–Jun) → Utah (Jul) → Colorado (Jul, finish).
 Only the Texas cities are named; cities in other states depend on bookings.
 
 ## Booking flows (main site)
@@ -135,7 +135,7 @@ Only the Texas cities are named; cities in other states depend on bookings.
 
 ## Brand
 
-Ink `#0e1012`, purple `#7012f4`, lilac `#9b5cff`, soft `#c9b3ff`, gold `#ffd166` (June 21).
+Ink `#0e1012`, purple `#7012f4`, lilac `#9b5cff`, soft `#c9b3ff`. June 21 is no longer singled out anywhere.
 Logo vector shapes: `pfp-gen/shapes.json` (keys `pblack`, `purple`, `wm_black`, `wm_purple`) and `pfp-gen/wm_split.json`.
 Socials: Instagram, TikTok and Facebook are `panelsforpurpose`; YouTube not set up yet.
 

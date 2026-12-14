@@ -774,7 +774,7 @@ footer{padding-block:48px;font-size:.875rem;color:var(--muted)}
       <li><span class="tag"></span><span class="dot" aria-hidden="true"></span><b>Dallas, TX</b><span class="when">February</span></li>
       <li><span class="tag"></span><span class="dot" aria-hidden="true"></span><b>Arizona</b><span class="when">March</span></li>
       <li><span class="tag"></span><span class="dot" aria-hidden="true"></span><b>Nevada</b><span class="when">April</span></li>
-      <li class="mile"><span class="tag">June 21</span><span class="dot" aria-hidden="true"></span><b>California</b><span class="when">April–June</span></li>
+      <li><span class="tag"></span><span class="dot" aria-hidden="true"></span><b>California</b><span class="when">April–June</span></li>
       <li><span class="tag"></span><span class="dot" aria-hidden="true"></span><b>Utah</b><span class="when">July</span></li>
       <li class="finish"><span class="tag">Finish</span><span class="dot" aria-hidden="true"></span><b>Colorado</b><span class="when">July 2027</span></li>
     </ol>
@@ -925,7 +925,6 @@ footer{padding-block:48px;font-size:.875rem;color:var(--muted)}
       <details><summary>Where does the money go?</summary><p>Half of the service price of every completed, paid job goes to helping families facing Alzheimer's and dementia, starting with respite care for Austin caregivers. I'm finalizing our nonprofit partner, and every gift will be posted on this page with its receipt. With a bundle discount, it's half of the discounted price.</p></details>
       <details><summary>When does the name go on the van?</summary><p>As soon as one of these happens: a friend you shared this page with books a cleaning and names them under "Who sent you?", you book a cleaning yourself, or you choose the $75 ride-along. Then I'll add your loved one's name to the van, take a photo and send it to you.</p></details>
       <details><summary>Can I add a name if my loved one has passed away?</summary><p>Yes. Names of people who are living with dementia now and people we remember are both welcome. Please only add a name with your family's permission.</p></details>
-      <details><summary>Why June 21?</summary><p>It's the summer solstice, the day with the most light. For families living with dementia, many days feel dark, so we'll mark the brightest day of the year on the road in California, then finish the tour in Colorado in July.</p></details>
       <details><summary>Is cleaning really worth it?</summary><p>Pollen, dust and bird droppings block sunlight, so dirty panels make less power. In Central Texas, cedar season alone can leave a visible film. Cleaning brings output closer to what you paid for.</p></details>
       <details><summary>What if I need to cancel a pre-booking?</summary><p>Your $25 deposit holds your spot and comes off your price. You get a full refund up to 14 days before we arrive in your city. That's when we lock the stop and commit to the trip, so after that a cancellation means your $25 goes to families facing Alzheimer's and dementia. You can still switch days or pass your spot to a friend, and if we cancel a stop, your deposit comes back automatically. In Austin there's no deposit.</p></details>
       <details><summary>Can I get a refund on a ride-along?</summary><p>Ride-alongs are non-refundable once the name is on the van. Half of every ride-along goes to families facing Alzheimer's and dementia.</p></details>
@@ -1465,7 +1464,7 @@ function nameDone(form, o) {
     <p class="muted" data-k="m"></p>
     <div class="nd-pick" role="tablist" aria-label="Ways to put the name on the van">
       <button type="button" role="tab" class="is-on" aria-selected="true" data-opt="share">${ND_ICONS.share}<span>Refer a friend</span></button>
-      <button type="button" role="tab" aria-selected="false" data-opt="book">${ND_ICONS.book}<span>Book a cleaning</span></button>
+      <button type="button" role="tab" aria-selected="false" data-opt="book">${ND_ICONS.book}<span>Book a service</span></button>
       <button type="button" role="tab" aria-selected="false" data-opt="cards">${ND_ICONS.card}<span>Ride along</span></button>
     </div>
     <div class="nd-opts">
@@ -1479,9 +1478,9 @@ function nameDone(form, o) {
         </div>
       </div>
       <div class="nd-opt" data-opt="book" role="tabpanel">
-        <div class="nd-opt-h">${ND_ICONS.book}<b>Book a cleaning</b></div>
+        <div class="nd-opt-h">${ND_ICONS.book}<b>Book a service</b></div>
         <p class="nd-sub" data-k="s2"></p>
-        <div class="nd-act"><button class="btn btn-primary" type="button" data-k="book">Book a cleaning</button></div>
+        <div class="nd-act"><button class="btn btn-primary" type="button" data-k="book">Book a service</button></div>
       </div>
       <div class="nd-opt" data-opt="cards" role="tabpanel">
         <div class="nd-opt-h">${ND_ICONS.card}<b>Ride along</b></div>
@@ -1495,7 +1494,7 @@ function nameDone(form, o) {
   q("t").textContent = `We saved ${n}'s spot on the van`;
   q("m").textContent = `Thank you, ${o.you}. Here's how to bring ${n} along. Pick any one of these:`;
   q("s1").textContent = `Send this page to family, friends or neighbors. When one of them books a cleaning and writes ${n} under "Who sent you?", ${n} goes on the van.`;
-  q("s2").textContent = `Book a cleaning for your home: solar panels, windows, gutters and more. Once the job is done, ${n} goes on the van.`;
+  q("s2").textContent = `Book a service for your home: solar panels, windows, gutters and more. Once the job is done, ${n} goes on the van.`;
   { const s3 = q("s3"), lead = document.createElement("b");
     lead.textContent = `${POSTCARDS.price ? POSTCARDS.price + " · " : ""}${n} joins the adventure: `;
     s3.textContent = "";
@@ -1511,7 +1510,7 @@ function nameDone(form, o) {
   shot.appendChild(o.pic);
   q("t").after(shot);
 
-  // Out of the tour area: no "Book a cleaning"; open on the option they chose
+  // Out of the tour area: no "Book a service"; open on the option they chose
   if (FAR) {
     form.querySelector(".done-msg").classList.add("is-far");
     form.querySelectorAll('[data-opt="book"]').forEach(el => el.remove());
