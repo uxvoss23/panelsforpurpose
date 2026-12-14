@@ -83,7 +83,10 @@ h1{margin:4px 0 0;font:800 clamp(2.25rem,9vw,3rem)/1 var(--display);letter-spaci
 .go.ghost{background:transparent;border:1px solid var(--line)}
 .go.soft{background:rgba(112,18,244,.22);border:1px solid rgba(155,92,255,.6)}
 .go:hover{filter:brightness(1.1)}
-.cta{margin-top:26px;display:grid;gap:10px}
+.cta{margin-top:16px;display:grid;gap:10px}
+.help{margin-top:34px;text-align:center}
+.help h2{margin:0;font:800 1.375rem/1.2 var(--display)}
+.help p{margin:8px 0 0;color:var(--muted);font-size:.9375rem}
 .back{display:inline-block;margin-top:22px;color:var(--muted);font:600 .9375rem var(--display);text-decoration:none}
 .back:hover{color:#fff}
 @media (max-width:380px){.date{grid-template-columns:54px minmax(0,1fr);}.go{grid-column:1/-1;text-align:center}}
@@ -102,8 +105,13 @@ h1{margin:4px 0 0;font:800 clamp(2.25rem,9vw,3rem)/1 var(--display);letter-spaci
 </header>
 <ol class="dates" id="dates"></ol>
 <p class="explain">Cities in each state are set by where bookings come in, and exact dates follow. Tap <b>Pre-book</b> to save your spot with a $25 deposit that comes off your price, refundable up to 14 days before we arrive. I'll confirm your date once the schedule is set.</p>
+<section class="help" aria-labelledby="help-h">
+  <h2 id="help-h">Not on the route? You can still help.</h2>
+  <p>Put someone you love on the van, or send the tour to someone in a city we're visiting. Half of every job goes to families facing Alzheimer's and dementia.</p>
+</section>
 <div class="cta">
   <a class="btn btn-primary" id="add-name">Add a name to the van<small>Bring someone you love along for the ride</small></a>
+  <a class="btn" id="share-tour" href="#">Share the tour<small id="share-sub">Know someone on the route? Send them the dates</small></a>
 </div>
 <div style="text-align:center"><a class="back" id="back" href="#">&#8592; All links</a></div>
 <p class="foot">Panels for Purpose by Solar Fox · <a href="tel:+17373770010">737-377-0010</a></p>
@@ -114,16 +122,17 @@ h1{margin:4px 0 0;font:800 clamp(2.25rem,9vw,3rem)/1 var(--display);letter-spaci
     <button class="pop-x" type="button" data-close aria-label="Close">×</button>
     <div id="pop-form">
       <h2 id="pop-title"></h2>
-      <p class="pop-sub">I'll email you when the van is headed your way, so you can grab a spot first.</p>
+      <p class="pop-sub">Tell me where you are. Enough requests from one area can add a stop, and I'll email you when the van is headed your way.</p>
       <label class="fld" id="city-fld"><span>Your city and state</span><input id="n-city" autocomplete="address-level2" placeholder="e.g. Boise, ID" required></label>
       <label class="fld"><span>Email</span><input id="n-email" type="email" autocomplete="email" inputmode="email" placeholder="you@example.com" required></label>
-      <button class="btn btn-primary" type="submit">Notify me</button>
+      <button class="btn btn-primary" type="submit">Send my request</button>
       <p class="pop-note" id="n-note" aria-live="polite"></p>
     </div>
     <div id="pop-done" hidden>
       <span class="done-check" aria-hidden="true"></span>
       <h2 id="done-title"></h2>
       <p class="pop-sub" id="done-sub"></p>
+      <a class="btn btn-primary" id="done-add">Add a name to the van<small>Help from anywhere, even before we're near you</small></a>
       <button class="btn" type="button" data-close>Done</button>
     </div>
   </form>
@@ -165,13 +174,13 @@ TOUR.forEach(s => {
              : s.status === "planned" ? "Planned · " + s.when + cities
              : s.status === "milestone" ? s.when
              : s.status === "finish" ? "The finish line · " + s.when + cities
-             : "I'll let you know when the van is headed your way";
+             : "Request it. Enough requests from one area can add a stop.";
   // Pre-book opens the booking form on the main page, set to this stop: #prebook-houston-tx
   // (claude.ai passes only a plain #name, so no ?city= or & in the link)
   const pre = SITE + "#prebook-" + s.place.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
   const btn = s.status === "now" ? ["Book", SITE + "#book", ""]
             : s.status === "reserving" || s.status === "planned" || s.status === "finish" ? ["Pre-book", pre, " soft"]
-            : s.status === "ask" ? ["Notify me", "#notify", " ghost"] : null;
+            : s.status === "ask" ? ["Request it", "#notify", " ghost"] : null;
   const meter = s.status === "reserving" ? `<span class="meter"><i style="width:${Math.min(100, Math.round(100 * (s.reserved || 0) / s.goal))}%"></i></span><em class="dep">${DEPOSIT.amount} deposit, taken off your price. Refundable up to 14 days before we arrive.</em>` : "";
   li.innerHTML = `<div class="cal"><b></b><span></span></div><div class="where"><b></b><span></span>${meter}</div>${btn ? `<a class="go${btn[2]}"></a>` : ""}`;
   li.querySelector(".cal b").textContent = s.badge;
@@ -186,6 +195,16 @@ TOUR.forEach(s => {
   list.appendChild(li);
 });
 const add = document.getElementById("add-name"); add.href = SITE + "#add-name"; add.target = "_top";
+const doneAdd = document.getElementById("done-add"); doneAdd.href = SITE + "#add-name"; doneAdd.target = "_top";
+// Share the tour: the phone's share sheet, or copy the link
+document.getElementById("share-tour").addEventListener("click", async e => {
+  e.preventDefault();
+  const url = SITE + "tour/", sub = document.getElementById("share-sub");
+  const data = { title: "Panels for Purpose tour", text: "Solar panel cleaning from Austin to the Rockies. Half of every job goes to families facing Alzheimer's and dementia.", url };
+  if (navigator.share) { try { await navigator.share(data); } catch (_) {} return; }
+  try { await navigator.clipboard.writeText(url); sub.textContent = "Link copied. Paste it in a text or post."; }
+  catch (_) { sub.textContent = url; }
+});
 const back = document.getElementById("back");
 if (LINKS) { back.href = LINKS; back.target = "_top"; } else back.parentElement.remove();
 
@@ -194,7 +213,7 @@ const pop = document.getElementById("pop"), q = id => document.getElementById(id
 let stop = null, lastFocus = null;
 function openNotify(s) {
   stop = s; lastFocus = document.activeElement;
-  q("pop-title").textContent = "Get notified when we're near you";
+  q("pop-title").textContent = "Request your state";
   q("n-city").value = ""; q("n-email").value = ""; q("n-note").textContent = "";
   q("pop-form").hidden = false; q("pop-done").hidden = true;
   pop.hidden = false; document.body.style.overflow = "hidden";
@@ -212,8 +231,8 @@ q("notify").addEventListener("submit", e => {
   const where = city;
   if (SUBMIT_URL) fetch(SUBMIT_URL, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" },
     body: JSON.stringify({ kind: "notify", stop: stop.place, city: where, email, when: stop.when }) }).catch(() => {});
-  q("done-title").textContent = "You're on the list!";
-  q("done-sub").textContent = `I'll email you at ${email} when the van is headed to ${city}.`;
+  q("done-title").textContent = "Request sent!";
+  q("done-sub").textContent = `Thanks! I'll email you at ${email} if the van heads toward ${city}.`;
   q("pop-form").hidden = true; q("pop-done").hidden = false;
 });
 </script>
