@@ -1878,6 +1878,7 @@ $("book-form").addEventListener("submit", e => {
 const sheetState = {};
 document.querySelectorAll(".sheet").forEach(sh => { sheetState[sh.id] = { html: sh.querySelector("form").innerHTML, done: false }; });
 let lastFocus = null;
+const TOUCH = matchMedia("(pointer: coarse)").matches;
 function openSheet(id) {
   const sh = $(id), st = sheetState[id];
   const restored = st.done;
@@ -1889,6 +1890,9 @@ function openSheet(id) {
   // Booking always opens at the top, on what comes with the booking, before the form
   if (id === "book-sheet") applyPrebook();
   if (id === "book-sheet" && $("book-form").querySelector(".bk-step")) { bkGoStep(0); return; }
+  // On phones, don't jump into the first field: the keyboard would pop up while the sheet is still
+  // sliding into place and cover it. Focus the heading instead; tapping the field brings the keyboard up properly.
+  if (TOUCH) { const h = sh.querySelector("h2, h3"); if (h) { if (!h.hasAttribute("tabindex")) h.tabIndex = -1; h.focus({ preventScroll: true }); } return; }
   const first = sh.querySelector("form input");
   if (first && !(id === "name-sheet" && nf.step > 1)) first.focus();
 }
@@ -2046,7 +2050,7 @@ function nfGo(n) {
   nfRender();
   nfForm.closest(".sheet-card").scrollTop = 0;
   const sec = nfq(`.nf-step[data-step="${n}"]`);
-  (n === 1 ? $("m-loved") : sec.querySelector("h3")).focus({ preventScroll: true });
+  (n === 1 && !TOUCH ? $("m-loved") : sec.querySelector("h3")).focus({ preventScroll: true });
 }
 function nfNext() {
   const note = $("m-note");

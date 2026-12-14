@@ -43,6 +43,15 @@ a{color:inherit;text-decoration:none}
 .heartfill{position:absolute;inset:0;z-index:-2;background:radial-gradient(85% 75% at 50% 28%,#ffffff,#efe8fd 55%,#d8c9f7);display:grid;place-items:center}
 .heartfill{place-items:start center;padding-top:5%}
 .ribbon{width:30%;height:auto;filter:drop-shadow(0 8px 12px rgba(40,10,90,.32))}
+/* Book a service tile: the service cards slide slowly by, like the Services row below */
+.svcfill{position:absolute;inset:0;z-index:-2;overflow:hidden;background:#141019;padding:10px 0 0 10px}
+.svc-track{display:flex;width:max-content;animation:svc-slide 36s linear infinite}
+.svc-track span{position:relative;flex:none;width:108px;aspect-ratio:1;margin-right:8px;border-radius:16px;overflow:hidden;background:#221a33}
+.tile .svc-track img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:auto}
+.svc-track span::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 45%,rgba(8,6,16,.8))}
+.svc-track b{position:absolute;left:8px;right:8px;bottom:7px;z-index:1;font:700 .75rem/1.2 var(--display)}
+@keyframes svc-slide{to{transform:translateX(-50%)}}
+@media (prefers-reduced-motion:reduce){.svc-track{animation:none}}
 /* Tour dates tile: the stops scroll by, like a small preview of the tour dates page */
 .tourfill{position:absolute;inset:0;z-index:-2;overflow:hidden;background:#111216;padding:14px 9px 0;-webkit-mask-image:linear-gradient(180deg,transparent,#000 16%,#000 50%,rgba(0,0,0,.3) 100%);mask-image:linear-gradient(180deg,transparent,#000 16%,#000 50%,rgba(0,0,0,.3) 100%)}
 .tl{display:block;animation:tl-up 26s linear infinite}
@@ -96,7 +105,7 @@ a.fol:hover{border-color:var(--lilac)}
 
   <div class="grid">
     <a class="tile big" data-go="book">
-      <img src="img/hero-technician.webp" alt="" loading="eager">
+      <span class="svcfill" aria-hidden="true"><span class="svc-track" id="svc-track"></span></span>
       <span class="badge purple"><svg viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg></span>
       <span class="promo" id="promo" hidden></span>
       <span class="lbl">Book a service<small>Solar, windows, gutters & more · Half goes to families</small></span>
@@ -206,6 +215,13 @@ $("promo").textContent = SHIRTS.left > 0 ? `Free T-shirt · ${SHIRTS.left} left 
   i.innerHTML = "<em></em><span><b></b><small></small></span>";
   i.querySelector("em").textContent = month; i.querySelector("b").textContent = place; i.querySelector("small").textContent = note;
   $("tour-list").appendChild(i);
+}));
+// Book a service tile: the same service cards, twice over so the slide loops without a jump
+[0, 1].forEach(() => SERVICES.forEach(([name, img]) => {
+  const s = document.createElement("span");
+  s.innerHTML = '<img alt=""><b></b>';
+  s.querySelector("img").src = img; s.querySelector("b").textContent = name;
+  $("svc-track").appendChild(s);
 }));
 SERVICES.forEach(([name, img]) => {
   const a = document.createElement("a");
