@@ -16,7 +16,7 @@ def spot(i, label, x, y, w, h, th, tilt=-2, tx=None, ty=None):
 
 VER = {'rear': '?v=2', 'driver': '?v=2'}
 def photo(name):
-    return f'<image class="vimg" data-href="img/nv-{name}.webp{VER.get(name, "")}" x="0" y="0" width="640" height="320" preserveAspectRatio="xMidYMid slice"/>'
+    return f'<image class="vimg" data-names="img/nvn-{name}.webp" data-href="img/nv-{name}.webp{VER.get(name, "")}" x="0" y="0" width="640" height="320" preserveAspectRatio="xMidYMid slice"/>'
 
 # Eight sections per side, traced from the side mockup (view units).
 # (label, x, y, w, h, text size, tilt, text x, text y)
