@@ -2036,31 +2036,6 @@ function nfNext() {
   }
   nfGo(nf.step + 1);
 }
-// Thank-you picture: the van as it will look, covered in other names, zoomed in on theirs
-const NF_REAL = { passenger: 7.5, driver: 7.5, front: 7.5, rear: 11 };   // the size of the names around it
-let nfGapSeq = 0;
-function nfAmongNames(pic, claim, bb) {
-  const img = pic.querySelector("image.vimg"), t = pic.querySelector(`.spot[data-i="${claim.i}"] .nm`);
-  if (!img || !img.dataset.names || !t || !bb || !bb.width) return;
-  const clean = img.getAttribute("href") || img.dataset.href;
-  img.setAttribute("href", img.dataset.names);
-  const fs = +t.getAttribute("font-size") || 12, k = Math.min(1, (NF_REAL[claim.view] || 8) / fs);
-  t.setAttribute("font-size", (fs * k).toFixed(1));
-  const cx = bb.x + bb.width / 2, cy = bb.y + bb.height / 2, rx = bb.width * k / 2 + 13, ry = bb.height * k / 2 + 8;
-  // a clean patch of the van behind their name, so it sits in its own space among the others
-  const id = "nf-gap-" + (++nfGapSeq);
-  const defs = document.createElementNS(SVGNS, "defs");
-  defs.innerHTML = `<radialGradient id="${id}-g"><stop offset=".5" stop-color="#fff"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>`
-    + `<mask id="${id}" maskUnits="userSpaceOnUse" x="0" y="0" width="640" height="320"><ellipse cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" rx="${rx.toFixed(1)}" ry="${ry.toFixed(1)}" fill="url(#${id}-g)"/></mask>`;
-  const patch = img.cloneNode(false);
-  patch.removeAttribute("class"); patch.removeAttribute("data-names"); patch.removeAttribute("data-href");
-  patch.setAttribute("href", clean); patch.setAttribute("mask", `url(#${id})`);
-  img.after(patch);
-  pic.insertBefore(defs, pic.firstChild);
-  const Z = 2.4, vw = 640 / Z, vh = 320 / Z;
-  const x = Math.min(Math.max(cx - vw / 2, 0), 640 - vw), y = Math.min(Math.max(cy - vh / 2, 0), 320 - vh);
-  pic.setAttribute("viewBox", `${x.toFixed(1)} ${y.toFixed(1)} ${vw.toFixed(1)} ${vh.toFixed(1)}`);
-}
 // The van photos load only when someone opens the form
 function nfImages() { nfAll("image.vimg").forEach(im => { if (!im.getAttribute("href")) im.setAttribute("href", im.dataset.href); }); }
 function nfReset() { nf = { step: 1, view: "passenger", claim: null }; nfSeq++; if (nfq(".nf")) { nfGo(1); nfGetSync(); } }
@@ -2115,14 +2090,12 @@ nfForm.addEventListener("submit", e => {
   const how = f.querySelector('input[name="m-get"]:checked')?.value;
   const sendBy = how === "email" ? "Email to " + v("m-email") : "Text to " + phone;
   const spotText = nfSpotText(nf.claim);
-  // Keep a picture of their name in its spot for the thank-you screen
-  nf.view = nf.claim.view; nfRender();
-  const liveName = nfq(`.vw[data-view="${nf.claim.view}"] .spot[data-i="${nf.claim.i}"] .nm`);
-  const nameBox = liveName && liveName.getBBox ? liveName.getBBox() : null;
-  const pic = nfq(`.vw[data-view="${nf.claim.view}"] svg`).cloneNode(true);
-  pic.querySelectorAll(".spot").forEach(sp => { sp.removeAttribute("tabindex"); sp.removeAttribute("role"); sp.removeAttribute("aria-pressed"); sp.removeAttribute("aria-label"); });
-  nfAmongNames(pic, nf.claim, nameBox);
-  pic.setAttribute("aria-label", `${loved}'s name on the ${spotText}`);
+  // Thank-you picture: an example of how the names look on the side of the van
+  const pic = document.createElementNS(SVGNS, "svg");
+  pic.setAttribute("viewBox", "0 0 640 320");
+  pic.setAttribute("role", "img");
+  pic.setAttribute("aria-label", "Example: the side of the Panels for Purpose van covered in names");
+  pic.innerHTML = '<image href="img/nvn-passenger.webp" x="0" y="0" width="640" height="320" preserveAspectRatio="xMidYMid slice"/>';
   const text = ["Panels for Purpose: a name for the van", "Name: " + loved, "Area on the van: " + spotText, rel ? "Who they are: " + rel : "", "From: " + you + " " + last, "Phone: " + phone, "Address: " + address,
     "Send the photo by: " + sendBy, "Permission to share the name: yes"].filter(Boolean).join("\n");
   // Personal share: people share their own story far more than ours

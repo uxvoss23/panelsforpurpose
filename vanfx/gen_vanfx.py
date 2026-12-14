@@ -20,10 +20,10 @@ for o in wheels:
     b=o['b']
     wh.append(f'<div class="vf-wh" style="left:{pc(o["cx"]-b,W)};top:{pc(o["cy"]-b,H)};width:{pc(2*b,W)};height:{pc(2*b,H)};transform:rotate({o["ang"]}deg) scale({o["sx"]:.4f},1)"><img src="{o["uri"]}" alt=""></div>')
 html=f'''<div class="vf" id="vf">
-<img class="vf-bg" src="img/hero-van.webp?v=3" width="1206" height="648" fetchpriority="high" alt="The Panels for Purpose van, its side covered in the names of loved ones, driving a mountain road at sunset">
+<img class="vf-bg" src="img/hero-van.webp?v=4" width="1206" height="648" fetchpriority="high" alt="The Panels for Purpose van, its side covered in the names of loved ones, driving a mountain road at sunset">
 <svg class="vf-road" viewBox="0 0 1206 648" preserveAspectRatio="none" aria-hidden="true"><defs><clipPath id="vf-clip"><path clip-rule="evenodd" d="M0 0H1206V648H0Z{meta["excl"]}"/></clipPath></defs><g clip-path="url(#vf-clip)">{"".join(lines)}</g></svg>
 <div class="vf-wheels" aria-hidden="true">{"".join(wh)}</div>
-<img class="vf-body" src="img/van-body.webp?v=3" width="{bw}" height="{bh}" alt="" aria-hidden="true" style="left:{pc(bx,W)};top:{pc(by,H)};width:{pc(bw,W)}">
+<img class="vf-body" src="img/van-body.webp?v=4" width="{bw}" height="{bh}" alt="" aria-hidden="true" style="left:{pc(bx,W)};top:{pc(by,H)};width:{pc(bw,W)}">
 <svg class="vf-air" viewBox="0 0 1206 648" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="vf-fade" x1="0" x2="150" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".55" stop-color="#fff" stop-opacity=".9"/><stop offset="1" stop-color="#fff" stop-opacity=".2"/></linearGradient></defs>{"".join(air)}</svg>
 <div class="vf-sun" aria-hidden="true"></div>
 </div>'''
