@@ -452,6 +452,16 @@ fieldset{border:0;margin:0;padding:0;display:grid;gap:8px}
   .nd .share-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
   .nd > h3,.nd > p.muted{max-width:620px;justify-self:center}
   .nd .nf-done-van{max-width:520px;justify-self:center;width:100%}
+  /* the three options line up: titles, text, buttons and the small print share rows across the cards */
+  @supports (grid-template-rows:subgrid){
+    .nd-opts{grid-auto-rows:auto;row-gap:10px}
+    .nd-opt{display:grid;grid-row:1/span 4;grid-template-rows:subgrid;gap:10px}
+    .nd-opt>.nd-opt-h{grid-row:1}
+    .nd-opt>.nd-sub{grid-row:2}
+    .nd-act{display:contents}
+    .nd-act>.btn,.nd-act>.share-grid{grid-row:3;align-self:start}
+    .nd-act>.nd-link,.nd-act>.fine,.nd-act>.nd-nr{grid-row:4;align-self:start}
+  }
 }
 .nd-steps{list-style:none;margin:2px 0 0;padding:0;display:grid;gap:12px;text-align:left}
 .nd-step{display:grid;grid-template-columns:36px minmax(0,1fr);gap:12px;padding:16px;border-radius:14px;border:1.5px solid var(--line);background:#fff;opacity:.5;transition:opacity .25s,border-color .25s,box-shadow .25s}
