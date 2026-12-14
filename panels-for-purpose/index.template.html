@@ -1902,11 +1902,15 @@ function closeSheets() {
   if (lastFocus) lastFocus.focus();
 }
 document.querySelectorAll("[data-open]").forEach(b => b.addEventListener("click", e => { e.preventDefault(); FAR = null; openSheet(b.dataset.open); }));
+// Tick just the one service someone picked (a service card here, or a link like /#book-window from the links page)
+function pickService(id) {
+  document.querySelectorAll('#book-form input[name="svc"]').forEach(c => { c.checked = c.id === id; });
+  syncDetails(); updateQuote();
+}
 document.querySelectorAll("[data-book]").forEach(b => b.addEventListener("click", e => {
   e.preventDefault();
   openSheet("book-sheet");
-  document.querySelectorAll('#book-form input[name="svc"]').forEach(c => { c.checked = c.id === b.dataset.book; });
-  syncDetails(); updateQuote();
+  pickService(b.dataset.book);
 }));
 // Phone slider dots for the service cards
 (() => {
@@ -2322,7 +2326,9 @@ function applyPrebook() {
   syncDetails(); updateQuote();
 }
 if (location.hash === "#add-name") openSheet("name-sheet");
-if (location.hash === "#book" || PREBOOK) openSheet("book-sheet");
+const BOOK_SVC = /^#book-(clean|window|gutter|wash|car|conduit)$/.exec(location.hash);
+if (location.hash === "#book" || PREBOOK || BOOK_SVC) openSheet("book-sheet");
+if (BOOK_SVC) pickService("sv-" + BOOK_SVC[1]);
 if (location.hash === "#city") openSheet("city-sheet");
 backOnClose = !!BACK_TO && !!document.querySelector(".sheet:not([hidden])");
 }

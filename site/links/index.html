@@ -140,7 +140,7 @@ a.fol:hover{border-color:var(--lilac)}
       <span class="lbl">Tour dates</span>
     </a>
     <a class="tile" data-go="why">
-      <img src="img/why-photo2.webp" alt="" loading="lazy" style="object-position:50% 35%">
+      <img src="img/why-photo4.webp" alt="" loading="lazy">
       <span class="badge"><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg></span>
       <span class="lbl">Why I'm doing this</span>
     </a>
@@ -192,9 +192,10 @@ const TOUR_PREVIEW = [
   ["Jul", "Colorado",        "The finish line · July", "finish"]
 ];
 const PHONE = "7373770010", EMAIL = "info@solarfoxservices.com";
+// [name, picture, which service gets ticked on the booking form when this card is tapped]
 const SERVICES = [
-  ["Solar panels", "img/svc-solar.webp"], ["Windows", "img/svc-window.webp"], ["Gutters", "img/svc-gutter.webp"],
-  ["Pressure washing", "img/svc-wash.webp"], ["Car wash", "img/svc-car.webp"], ["Painted conduit", "img/svc-conduit.webp"]
+  ["Solar panels", "img/svc-solar.webp", "clean"], ["Windows", "img/svc-window.webp", "window"], ["Gutters", "img/svc-gutter.webp", "gutter"],
+  ["Pressure washing", "img/svc-wash.webp", "wash"], ["Car wash", "img/svc-car.webp", "car"], ["Painted conduit", "img/svc-conduit.webp", "conduit"]
 ];
 // Social pages, shown under "Follow the tour". Leave url empty and it shows "Coming soon".
 const SOCIAL = [
@@ -223,9 +224,9 @@ TOUR_PREVIEW.forEach(([month, place, note, kind]) => {
   s.querySelector("img").src = img; s.querySelector("b").textContent = name;
   $("svc-track").appendChild(s);
 }));
-SERVICES.forEach(([name, img]) => {
+SERVICES.forEach(([name, img, key]) => {
   const a = document.createElement("a");
-  a.className = "svc"; a.href = PAGES.book; a.target = "_top";
+  a.className = "svc"; a.href = PAGES.book + "-" + key; a.target = "_top";
   a.innerHTML = '<img loading="lazy" alt=""><span></span>';
   a.querySelector("img").src = img; a.querySelector("span").textContent = name;
   $("rail").appendChild(a);
