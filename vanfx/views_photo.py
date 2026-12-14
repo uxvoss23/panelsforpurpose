@@ -14,8 +14,9 @@ def spot(i, label, x, y, w, h, th, tilt=-2, tx=None, ty=None):
             f'<g class="spot-ok" transform="translate({x + w - 1} {y + 1})"><circle r="8" fill="{PURPLE}"/>'
             '<path d="M-3.6 .2l2.4 2.4 4.4-4.8" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></g></g>')
 
+VER = {'rear': '?v=2'}
 def photo(name):
-    return f'<image class="vimg" data-href="img/nv-{name}.webp" x="0" y="0" width="640" height="320" preserveAspectRatio="xMidYMid slice"/>'
+    return f'<image class="vimg" data-href="img/nv-{name}.webp{VER.get(name, "")}" x="0" y="0" width="640" height="320" preserveAspectRatio="xMidYMid slice"/>'
 
 # Eight sections per side, traced from the side mockup (view units).
 # (label, x, y, w, h, text size, tilt, text x, text y)
