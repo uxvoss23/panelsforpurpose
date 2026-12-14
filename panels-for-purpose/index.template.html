@@ -7,7 +7,7 @@
 <meta name="description" content="Panels for Purpose: solar panel cleaning across America, from Austin in January 2027 to the Rockies in July. Half of every job supports families facing Alzheimer's and dementia.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:ital,wght@0,500;0,600;0,700;1,800&family=Inter:wght@400;500&family=Caveat:wght@700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:ital,wght@0,500;0,600;0,700;1,800&family=Inter:wght@400;500&family=Caveat:wght@700&family=Kalam:wght@400&display=swap">
 <style>
 /* VOICE: a son talking to neighbors. Warm, short, plain. Hope over sorrow.
    LOOK: matches the new logo. Black, white and purple, sleek and sporty. The P beside the name.
@@ -624,7 +624,7 @@ details p{color:var(--muted);padding-bottom:22px;max-width:36em}
 .nf-views button:focus-visible{outline:2px solid var(--purple);outline-offset:1px}
 .nf-stage{position:relative;aspect-ratio:2/1;border-radius:14px;border:1px solid var(--line);background:radial-gradient(120% 80% at 50% 100%,#e9e2fa 0,#f6f3fd 55%,#fcfbff 100%);perspective:1100px;overflow:hidden}
 .nf-turn{position:absolute;inset:0}
-.vw{position:absolute;inset:3% 2%}
+.vw{position:absolute;inset:0}
 .vw[hidden]{display:none}
 .vw svg{display:block;width:100%;height:100%;overflow:visible}
 .spot{cursor:pointer;outline:none}
@@ -632,7 +632,7 @@ details p{color:var(--muted);padding-bottom:22px;max-width:36em}
 .spot:hover .spot-box{fill:rgba(155,92,255,.2)}
 .spot:focus-visible .spot-box{stroke:var(--purple);stroke-width:2.4}
 .spot-hint{font-family:var(--body);font-weight:600;fill:#7a4fd6;text-anchor:middle;pointer-events:none}
-.nm{font-family:Caveat,"Bradley Hand","Segoe Print",cursive;font-weight:700;fill:#17142a;text-anchor:middle;dominant-baseline:middle;pointer-events:none}
+.nm{font-family:Kalam,Caveat,"Bradley Hand","Segoe Print",cursive;font-weight:400;fill:#17142a;text-anchor:middle;dominant-baseline:middle;pointer-events:none}
 .spot.filled .spot-hint{display:none}
 .spot.ghost .nm{fill-opacity:.5}
 .spot.pulse .spot-box{animation:nf-pulse 1.4s ease-in-out infinite}
@@ -672,7 +672,7 @@ details p{color:var(--muted);padding-bottom:22px;max-width:36em}
 @keyframes send-glow{50%{box-shadow:0 0 0 8px rgba(112,18,244,.12),0 14px 32px rgba(112,18,244,.45)}}
 @media (prefers-reduced-motion:reduce){.book-send.is-ready{animation:none}}
 .nf-done-van{border-radius:14px;border:1px solid var(--line);background:radial-gradient(120% 80% at 50% 100%,#e9e2fa 0,#f6f3fd 55%,#fcfbff 100%);padding:10px}
-.nf-done-van svg{display:block;width:100%;height:auto}
+.nf-done-van svg{display:block;width:100%;height:auto;border-radius:10px;overflow:hidden}
 .nf-done-van .spot-box,.nf-done-van .spot-hint,.nf-done-van .spot .spot-ok,.nf-done-van .spot-hit{display:none}
 @media (min-width:780px){
   .nf{grid-template-columns:minmax(0,5fr) minmax(0,7fr);grid-template-areas:"top top" "main van" "nav van";column-gap:32px;row-gap:18px}

@@ -1,0 +1,67 @@
+"""Name picker views built on the four real van photos (2:1, full bleed).
+Spots are in view units (viewBox 640x320). th = how tall the name is drawn."""
+PURPLE = '#7012f4'
+
+def spot(i, label, x, y, w, h, th, tilt=-2, tx=None, ty=None):
+    cx, cy = x + w / 2, y + h / 2
+    tx = cx if tx is None else tx
+    ty = cy if ty is None else ty
+    return (f'<g class="spot" data-i="{i}" data-label="{label}" tabindex="0" role="button" aria-pressed="false" aria-label="Put the name on the {label}">'
+            f'<rect class="spot-hit" x="{x - 4}" y="{y - 4}" width="{w + 8}" height="{h + 8}" fill="transparent"/>'
+            f'<rect class="spot-box" x="{x}" y="{y}" width="{w}" height="{h}" rx="6"/>'
+            f'<text class="spot-hint" x="{cx}" y="{cy + 3.2:.1f}" font-size="{min(9.5, w / 5.6):.1f}">Add here</text>'
+            f'<text class="nm" x="{tx}" y="{ty + th * .06:.1f}" data-w="{w}" data-h="{th / .82:.1f}" transform="rotate({tilt} {tx} {ty})"></text>'
+            f'<g class="spot-ok" transform="translate({x + w - 1} {y + 1})"><circle r="8" fill="{PURPLE}"/>'
+            '<path d="M-3.6 .2l2.4 2.4 4.4-4.8" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></g></g>')
+
+def photo(name):
+    return f'<image class="vimg" data-href="img/nv-{name}.webp" x="0" y="0" width="640" height="320" preserveAspectRatio="xMidYMid slice"/>'
+
+def passenger():
+    return (photo('passenger')
+            + spot(0, 'back panel', 66, 150, 112, 42, 21, -2)
+            + spot(1, 'middle panel', 184, 150, 96, 42, 20, 2)
+            + spot(2, 'sliding door', 288, 150, 118, 42, 21, -2)
+            + spot(3, 'front door', 420, 169, 84, 27, 17, 2))
+
+def driver():
+    return (photo('driver')
+            + spot(0, 'back panel', 472, 150, 104, 42, 21, 2)
+            + spot(1, 'middle panel', 366, 150, 100, 42, 20, -2)
+            + spot(2, 'side panel', 228, 150, 122, 42, 21, 2)
+            + spot(3, "driver's door", 136, 169, 80, 27, 17, -2))
+
+def front():
+    return (photo('front')
+            + spot(0, 'roof above the windshield', 250, 30, 144, 60, 20, -3)
+            + spot(1, 'hood', 236, 174, 168, 30, 17, 2))
+
+def rear():
+    return (photo('rear')
+            + spot(0, 'left door, middle', 214, 80, 104, 92, 17, -3)
+            + spot(1, 'left door, top', 212, 51, 68, 21, 12, -2)
+            + spot(2, 'left door, bottom', 212, 182, 106, 56, 17, 2)
+            + spot(3, 'right door, top', 369, 51, 62, 21, 12, 2)
+            + spot(4, 'right door, middle', 330, 78, 100, 28, 15, -2)
+            + spot(5, 'right door, bottom', 330, 182, 102, 56, 16, -2, ty=197))
+
+VIEWS = [('passenger', 'Passenger side', passenger), ('driver', 'Driver side', driver),
+         ('front', 'Front', front), ('rear', 'Rear', rear)]
+TOGGLE_ORDER = ['rear', 'front', 'driver', 'passenger']
+SHORT = {'rear': ('Rear', ''), 'front': ('Front', ''), 'driver': ('Driver', ' side'), 'passenger': ('Passenger', ' side')}
+
+def block():
+    views = ''.join(
+        f'<div class="vw" data-view="{k}"{"" if k == "passenger" else " hidden"}>'
+        f'<svg viewBox="0 0 640 320" role="img" aria-label="{name} of the van">{fn()}</svg></div>'
+        for k, name, fn in VIEWS)
+    toggles = ''.join(
+        f'<button type="button" data-view="{k}" aria-pressed="{"true" if k == "passenger" else "false"}">{SHORT[k][0]}<span class="nf-x">{SHORT[k][1]}</span></button>'
+        for k in TOGGLE_ORDER)
+    return (f'<div class="nf-van"><div class="nf-views" role="group" aria-label="Choose a view of the van">{toggles}</div>'
+            f'<div class="nf-stage"><div class="nf-turn">{views}</div></div>'
+            f'<p class="nf-status" id="nf-status" aria-live="polite">Type a name, then tap a dashed spot to claim it.</p></div>')
+
+if __name__ == '__main__':
+    open('/home/claude/vanfx/namevan.html', 'w').write(block())
+    print(len(block()))
