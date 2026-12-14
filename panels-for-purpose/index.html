@@ -2043,8 +2043,21 @@ document.querySelectorAll("[data-book]").forEach(b => b.addEventListener("click"
   row.addEventListener("scroll", () => requestAnimationFrame(mark), { passive: true });
   mark();
 })();
-document.querySelectorAll(".sheet").forEach(sh => sh.addEventListener("click", e => { if (e.target.closest("[data-close]")) closeSheets(); }));
-document.addEventListener("keydown", e => { if (e.key === "Escape") closeSheets(); });
+// Came from one of our other pages (tour dates, Add a name, Why) through a link like /#add-name?
+// Then closing that form takes them back to the page they were on, not to the home page.
+const BACK_TO = (() => {
+  try { const r = new URL(document.referrer); return r.origin === location.origin && r.pathname !== location.pathname ? r.href : ""; }
+  catch (e) { return ""; }
+})();
+let backOnClose = false;
+function dismissSheets() {
+  closeSheets();
+  if (!backOnClose) return;
+  backOnClose = false;
+  if (history.length > 1) history.back(); else location.href = BACK_TO;
+}
+document.querySelectorAll(".sheet").forEach(sh => sh.addEventListener("click", e => { if (e.target.closest("[data-close]")) dismissSheets(); }));
+document.addEventListener("keydown", e => { if (e.key === "Escape") dismissSheets(); });
 
 // City request
 $("city-form").addEventListener("submit", e => {
@@ -2426,6 +2439,7 @@ function applyPrebook() {
 if (location.hash === "#add-name") openSheet("name-sheet");
 if (location.hash === "#book" || PREBOOK) openSheet("book-sheet");
 if (location.hash === "#city") openSheet("city-sheet");
+backOnClose = !!BACK_TO && !!document.querySelector(".sheet:not([hidden])");
 }
 </script>
 </body>

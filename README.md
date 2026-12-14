@@ -128,8 +128,8 @@ Only the Texas cities are named; cities in other states depend on bookings.
   and a postcard from every stop, so they can see places they may not get to visit anymore. This van will be featured
   on our social media pages and shared with news and media outlets all over the country."
 - Add a name page, ride-along bullet: "we'll put your loved one's name on the van, and they'll get a postcard from
-  every stop, so they can see places they may not get to visit anymore. This van will be featured on our social media
-  pages and shared with news and media outlets all over the country."
+  every stop. This van will be featured on our social media pages and shared with news and media outlets all over the
+  country." (The owner removed "so they can see places they may not get to visit anymore" from this bullet only.)
 - "A professional service" (not "professional cleaning"). "Book a service" on the Add a name page.
 - **Change only what's asked.** The owner dislikes unrequested design changes.
 
