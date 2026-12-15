@@ -12,7 +12,8 @@ const TABS = {
   city: "City requests",
   name: "Names on the van",
   postcards: "Ride-alongs",
-  notify: "Notify me"
+  notify: "Notify me",
+  nomination: "Nominations"
 };
 const HEADERS = ["Received", "Name", "Phone", "Email", "Address", "Services", "Price or deposit", "Full details", "Page"];
 
