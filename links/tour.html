@@ -101,7 +101,7 @@ h1{margin:4px 0 0;font:800 clamp(2.25rem,9vw,3rem)/1 var(--display);letter-spaci
     <p class="kicker">Tour dates</p>
     <h1>Austin to the Rockies.</h1>
   </div>
-  <p class="sub">One van, January to July 2027. Half of every job goes to families facing Alzheimer's.</p>
+  <p class="sub">One van, January 15 to July 2027. Half of every job goes to families facing Alzheimer's.</p>
 </header>
 <ol class="dates" id="dates"></ol>
 <p class="explain">Cities in each state are set by where bookings come in, and exact dates follow. Tap <b>Pre-book</b> to save your spot with a $25 deposit that comes off your price, refundable up to 14 days before we arrive. I'll confirm your date once the schedule is set.</p>
@@ -151,7 +151,7 @@ const DEPOSIT = { amount: "$25", url: "" };
 // States show until bookings decide the cities: then replace a state row with its cities.
 // When a stop is confirmed: put its exact dates in "when" and change status to "now".
 const TOUR = [
-  { badge: "Jan", when: "January",            place: "Austin, TX",       status: "now" },
+  { badge: "Jan", when: "Starts Jan 15",       place: "Austin, TX",       status: "now" },
   { badge: "Jan", when: "Jan–Feb",   place: "San Antonio, TX",  status: "planned" },
   { badge: "Feb", when: "February",           place: "Houston, TX",      status: "planned" },
   { badge: "Feb", when: "February",           place: "Dallas, TX",       status: "planned" },

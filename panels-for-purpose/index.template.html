@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Panels for Purpose Tour</title>
-<meta name="description" content="Panels for Purpose: solar panel cleaning across America, from Austin in January 2027 to the Rockies in July. Half of every job supports families facing Alzheimer's and dementia.">
+<meta name="description" content="Panels for Purpose: solar panel cleaning across America, from Austin on January 15, 2027 to the Rockies in July. Half of every job supports families facing Alzheimer's and dementia.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:ital,wght@0,500;0,600;0,700;1,800&family=Inter:wght@400;500&family=Caveat:wght@700&family=Kalam:wght@400&display=swap">
@@ -91,6 +91,8 @@ section.soft{background:var(--soft)}
 .facts-row div{padding:22px 6px 0;display:grid;gap:4px;text-align:center}
 .facts-row b{font:700 clamp(1.5rem,4vw,2.375rem)/1 var(--display);letter-spacing:-.03em;font-variant-numeric:tabular-nums}
 .facts-row span{font-size:.8125rem;color:var(--muted)}
+.facts-row [hidden]{display:none}
+.facts-row .fr-start{grid-column:span 2;align-content:start}
 .hero-end{padding-bottom:clamp(36px,6vw,64px)}
 @media (max-width:560px){
   .hero{padding-top:18px}
@@ -765,7 +767,7 @@ footer{padding-block:48px;font-size:.875rem;color:var(--muted)}
 
 <header class="hero dark" id="top">
   <div class="wrap">
-    <span class="status">Austin to the Rockies · 2027</span>
+    <span class="status">Austin to the Rockies · Jan 15, 2027</span>
     <h1><svg class="logo logo-w" viewBox="{{LOCK_VB}}" role="img" aria-label="Panels for Purpose"><use href="#lockup"/><line x1="484" y1="26" x2="462" y2="188" stroke="#fff" stroke-opacity=".55" stroke-width="4" stroke-linecap="round"/></svg></h1>
     <p class="tagline">Every panel brings <span class="hl">more light.</span></p>
     <p class="lede">I'm driving across America offering solar panel cleaning and other exterior services, with <strong>half of every job going to families facing Alzheimer's and dementia.</strong></p>
@@ -779,7 +781,7 @@ footer{padding-block:48px;font-size:.875rem;color:var(--muted)}
     <div class="sched-wrap">
     <button class="sched-nav prev" type="button" aria-label="Earlier stops" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
     <ol class="sched" aria-label="Tour schedule" tabindex="0">
-      <li class="now"><span class="tag">Start</span><span class="dot" aria-hidden="true"></span><b>Austin, TX</b><span class="when" data-dates>January 2027</span></li>
+      <li class="now"><span class="tag">Start</span><span class="dot" aria-hidden="true"></span><b>Austin, TX</b><span class="when" data-dates>Starts Jan 15, 2027</span></li>
       <li class="next"><span class="tag">Next</span><span class="dot" aria-hidden="true"></span><b>San Antonio, TX</b><span class="when">Jan–Feb</span></li>
       <li><span class="tag"></span><span class="dot" aria-hidden="true"></span><b>Houston, TX</b><span class="when">February</span></li>
       <li><span class="tag"></span><span class="dot" aria-hidden="true"></span><b>Dallas, TX</b><span class="when">February</span></li>
@@ -796,8 +798,9 @@ footer{padding-block:48px;font-size:.875rem;color:var(--muted)}
   <div class="wrap hero-end">
     <div class="facts-row">
       <div><b>50%</b><span>of every job given</span></div>
-      <div><b id="h-jobs">0</b><span>jobs done</span></div>
-      <div><b id="h-raised">$0</b><span>raised so far</span></div>
+      <div class="fr-start" id="h-start"><b>Starts Jan 15</b><span>the tour kicks off in Austin</span></div>
+      <div data-counter hidden><b id="h-jobs">0</b><span>jobs done</span></div>
+      <div data-counter hidden><b id="h-raised">$0</b><span>raised so far</span></div>
     </div>
   </div>
 </header>
@@ -1247,7 +1250,7 @@ footer{padding-block:48px;font-size:.875rem;color:var(--muted)}
 <script>
 {
 /* ===== EDIT THESE ===== */
-const TOUR = { dates: "January 2027" };                    // shown in the tour strip
+const TOUR = { dates: "Starts Jan 15, 2027" };                    // shown in the tour strip
 const CAMPAIGN = { raised: 0, jobs: 0 };                    // update as jobs are paid
 // Free tour T-shirts: everyone who pre-books, and the first 10 customers in each tour city.
 // "city" is where the van is now. Lower "left" as jobs are done, and set it back to 10 in each new city.
@@ -1306,6 +1309,11 @@ document.querySelectorAll("[data-dates]").forEach(el => { el.textContent = TOUR.
 // Impact tracker
 $("t-raised").textContent = $("h-raised").textContent = money(CAMPAIGN.raised);
 $("h-jobs").textContent = CAMPAIGN.jobs.toLocaleString("en-US");
+// Before the first paid job, the hero shows the start date; from the first job on, it shows the counters
+if (CAMPAIGN.jobs > 0) {
+  $("h-start").hidden = true;
+  document.querySelectorAll(".facts-row [data-counter]").forEach(el => { el.hidden = false; });
+}
 $("t-jobs").textContent = CAMPAIGN.jobs.toLocaleString("en-US");
 $("t-names").textContent = NAMES.onVan.length.toLocaleString("en-US");
 
@@ -1385,7 +1393,7 @@ document.querySelectorAll(".xp").forEach(xp => xp._draw && xp._draw());
     if (it.url) { el.href = it.url; el.target = "_blank"; el.rel = "noopener"; }
     el.innerHTML = `<span class="feed-thumb${it.cut ? " cut" : ""}">${it.img ? '<img loading="lazy" alt="">' : ""}<span class="feed-tag"></span>${it.video ? '<span class="feed-play" aria-hidden="true"></span>' : ""}</span><span class="feed-body"><b></b><span class="feed-meta"></span></span>`;
     if (it.img) el.querySelector("img").src = it.img;
-    el.querySelector(".feed-tag").textContent = it.soon ? "Coming January 2027" : (NAME[it.platform] || "");
+    el.querySelector(".feed-tag").textContent = it.soon ? "Coming Jan 15, 2027" : (NAME[it.platform] || "");
     el.querySelector("b").textContent = it.title;
     el.querySelector(".feed-meta").textContent = it.soon ? "Follow along so you don't miss it" : (it.platform === "youtube" ? "Watch on YouTube" : "View on " + (NAME[it.platform] || "social"));
     feed.appendChild(el);
