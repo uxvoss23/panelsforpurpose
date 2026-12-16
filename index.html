@@ -602,7 +602,7 @@ details p{color:var(--muted);padding-bottom:22px;max-width:36em}
 /* What you get: all four at a glance, two by two */
 .bk-intro .xp-rail{display:grid;grid-template-columns:1fr 1fr;gap:16px 12px;overflow:visible;margin:0;padding:0}
 .bk-intro .xp-card{padding:0}
-.bk-intro .xp-pic{margin-bottom:6px;border-radius:14px}
+.bk-intro .xp-pic{margin-bottom:6px;border-radius:14px;aspect-ratio:468/227;background:#0e1012}
 .bk-intro .xp-card b{font-size:.9375rem;line-height:1.25}
 .bk-intro .xp-card > span{font-size:.8125rem;line-height:1.4}
 .bk-intro .xp-dots{display:none}
@@ -989,87 +989,11 @@ footer{padding-block:48px;font-size:.875rem;color:var(--muted)}
   <div class="sheet-card" role="dialog" aria-modal="true" aria-labelledby="book-title">
     <button class="sheet-x" type="button" data-close aria-label="Close">×</button>
     <form id="book-form" novalidate>
-      <h3 id="book-title">Book your Austin visit</h3>
+      <h3 id="book-title">Book your visit</h3>
       <div class="bk-step bk-intro" data-bstep="0">
       <div class="xp">
   <p class="xp-kicker">More than a cleaning</p>
-  <ul class="xp-rail" aria-label="What you get when you book"><li class="xp-card"><div class="xp-pic"><img src="img/svc-solar.webp" alt="" loading="lazy"></div><b>A professional service</b><span>Fully insured and experienced, with professional equipment for every job.</span></li><li class="xp-card" data-shirt hidden><div class="xp-pic"><img src="img/xp-tee.webp?v=3" alt="The Panels for Purpose 2027 Tour shirt on a white tee and a black long sleeve" loading="lazy"></div><b>Free tour T-shirt</b><span>For the first <span data-shirt-total>10</span> <span data-shirt-city>Austin</span> bookings<b data-shirt-left></b></span></li><li class="xp-card"><div class="xp-pic"><svg viewBox="0 0 640 320" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The Panels for Purpose van with names on its side, and a hand peeling the backing off a new name, Grandpa Joe">
-<defs>
-<radialGradient id="xp-vp-sh"><stop offset="0" stop-color="#1a1530" stop-opacity=".34"/><stop offset=".6" stop-color="#1a1530" stop-opacity=".14"/><stop offset="1" stop-color="#1a1530" stop-opacity="0"/></radialGradient>
-<linearGradient id="xp-vp-flap" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#ddd7ea"/><stop offset="1" stop-color="#ffffff"/></linearGradient>
-<filter id="xp-vp-ds" x="-30%" y="-30%" width="160%" height="170%"><feDropShadow dx="0" dy="3" stdDeviation="3" flood-color="#1a1530" flood-opacity=".25"/></filter>
-</defs>
-<ellipse cx="277.1" cy="298.2" rx="268" ry="17" fill="url(#xp-vp-sh)" transform="rotate(3.2 277.1 298.2)"/>
-<image href="img/van-name-p.webp" x="39.5" y="6.0" width="561" height="300.2"/>
-<g font-family="Caveat, 'Bradley Hand', 'Segoe Print', cursive" font-weight="700" fill="#17142a" fill-opacity=".85" text-anchor="middle">
-<text x="107.9" y="180.9" font-size="24" transform="rotate(-3 107.9 180.9)">Rose</text>
-<text x="364.9" y="196.4" font-size="19" transform="rotate(-1 364.9 196.4)">Dad</text>
-</g>
-<g transform="rotate(-2.2 236 182)">
-<text x="234" y="191" font-family="Caveat, 'Bradley Hand', 'Segoe Print', cursive" font-weight="700" font-size="30" fill="#17142a" text-anchor="middle" textLength="124" lengthAdjust="spacingAndGlyphs">Grandpa Joe</text>
-<path d="M162 165H292L312 179V200H162Z" fill="#fff" fill-opacity=".3" stroke="#bdb5cc" stroke-width="1"/>
-<path d="M292 165L312 179Q322 160 331 146Q309 148 292 165Z" fill="url(#xp-vp-flap)" stroke="#bdb5cc" stroke-width="1" filter="url(#xp-vp-ds)"/>
-</g>
-<g transform="translate(331 146) rotate(-58) scale(.42)" filter="url(#xp-vp-ds)"><path d="M186 -40H760V34H186Z" fill="#7012f4"/><path d="M96 -40H190V34H96Z" fill="#7012f4"/><path d="M92 -42H102V36H92Z" fill="#5b0bd0"/><path d="M94 -36Q60 -40 40 -30Q30 -24 34 -16L92 -2Z" fill="#eab793" stroke="#c48a64" stroke-width="1.4" stroke-linejoin="round"/><path d="M92 -8Q60 -14 18 -10Q4 -9 3 -2Q3 5 16 5Q56 6 92 8Z" fill="#eab793" stroke="#c48a64" stroke-width="1.4" stroke-linejoin="round"/><path d="M92 6Q66 8 52 14Q42 19 48 26Q60 30 92 26Z" fill="#eab793" stroke="#c48a64" stroke-width="1.4" stroke-linejoin="round"/><path d="M92 22Q72 26 62 32Q56 38 64 40Q78 40 94 34Z" fill="#eab793" stroke="#c48a64" stroke-width="1.4" stroke-linejoin="round"/><path d="M58 -32Q30 -28 12 -20Q2 -16 6 -10Q10 -6 20 -10Q40 -18 62 -20Z" fill="#eab793" stroke="#c48a64" stroke-width="1.4" stroke-linejoin="round"/><path d="M94 -38Q110 -38 110 -2Q110 34 94 36Z" fill="#eab793"/></g>
-</svg></div><b>A name on the van</b><span>Your name, or one you're honoring, on the van.</span></li><li class="xp-card"><div class="xp-pic"><svg viewBox="0 0 600 400" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs><filter id="pc-ds" x="-10%" y="-10%" width="120%" height="130%"><feDropShadow dx="0" dy="6" stdDeviation="7" flood-color="#1a0b3a" flood-opacity=".35"/></filter><radialGradient id="pc-bg" cx=".5" cy=".4" r=".8"><stop offset="0" stop-color="#f4eeff"/><stop offset="1" stop-color="#ddd0fb"/></radialGradient></defs><rect width="600" height="400" fill="url(#pc-bg)"/><g transform="translate(-22 40) rotate(-9 160 107) scale(.6)" filter="url(#pc-ds)"><g>
-<rect width="600" height="400" rx="10" fill="#fffdf8"/>
-<clipPath id="pc-colorado-clip"><rect x="14" y="14" width="572" height="372" rx="4"/></clipPath>
-<g clip-path="url(#pc-colorado-clip)"><linearGradient id="pc-colorado-sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2f6fcf"/><stop offset="1" stop-color="#a9dbff"/></linearGradient>
-<rect width="600" height="400" fill="url(#pc-colorado-sky)"/>
-<path d="M0 270L90 170L150 230L250 120L350 240L430 160L520 230L600 190V330H0Z" fill="#8193bd"/>
-<path d="M250 120L222 150L240 146L256 160L270 144L282 152Z M90 170L72 190L88 188L100 196L110 186Z M430 160L410 182L428 178L440 190L452 180Z" fill="#fff"/>
-<path d="M0 300L120 220L210 290L330 200L450 290L540 240L600 270V330H0Z" fill="#4b5f86"/>
-<path d="M330 200L310 216L326 214L338 224L348 214Z M120 220L104 232L118 232L128 238L136 232Z" fill="#eef5ff"/>
-<g fill="#1f3d2f"><path d="M-6 332L6 296L18 332Z"/><path d="M16 332L28 296L40 332Z"/><path d="M38 332L50 296L62 332Z"/><path d="M60 332L72 296L84 332Z"/><path d="M82 332L94 296L106 332Z"/><path d="M104 332L116 296L128 332Z"/><path d="M126 332L138 296L150 332Z"/><path d="M148 332L160 296L172 332Z"/><path d="M170 332L182 296L194 332Z"/><path d="M192 332L204 296L216 332Z"/><path d="M214 332L226 296L238 332Z"/><path d="M236 332L248 296L260 332Z"/><path d="M258 332L270 296L282 332Z"/><path d="M280 332L292 296L304 332Z"/><path d="M302 332L314 296L326 332Z"/><path d="M324 332L336 296L348 332Z"/><path d="M346 332L358 296L370 332Z"/><path d="M368 332L380 296L392 332Z"/><path d="M390 332L402 296L414 332Z"/><path d="M412 332L424 296L436 332Z"/><path d="M434 332L446 296L458 332Z"/><path d="M456 332L468 296L480 332Z"/><path d="M478 332L490 296L502 332Z"/><path d="M500 332L512 296L524 332Z"/><path d="M522 332L534 296L546 332Z"/><path d="M544 332L556 296L568 332Z"/><path d="M566 332L578 296L590 332Z"/><path d="M588 332L600 296L612 332Z"/></g>
-<rect x="0" y="330" width="600" height="70" fill="#26222f"/><line x1="0" y1="364" x2="600" y2="364" stroke="#ffd27a" stroke-width="3" stroke-dasharray="22 18" opacity=".8"/>
-<image href="img/van-name-p.webp" x="150" y="190.0" width="300" height="160.5"/><text x="254.1" y="288.9" transform="rotate(-2 254.1 288.9)" font-family="Caveat,'Bradley Hand',cursive" font-weight="700" font-size="16.0" fill="#17142a" fill-opacity=".88" text-anchor="middle">Grandpa Joe</text>
-<text x="40" y="66" font-family="Caveat,'Bradley Hand',cursive" font-weight="700" font-size="32" fill="#fff">Greetings from</text>
-<text x="44" y="128" font-family="'Inter Tight','Helvetica Neue',Arial,sans-serif" font-style="italic" font-weight="800" font-size="62" fill="#2a0f63" opacity=".55">COLORADO</text>
-<text x="40" y="124" font-family="'Inter Tight','Helvetica Neue',Arial,sans-serif" font-style="italic" font-weight="800" font-size="62" fill="#fff">COLORADO</text>
-</g>
-<g transform="translate(506 28)"><rect width="62" height="74" rx="3" fill="#7012f4" stroke="#fff" stroke-width="3" stroke-dasharray="4 3"/>
-<path transform="translate(31 37) scale(.34) translate(-50 -55)" fill="#fff" fill-rule="evenodd" d="M50 3C29 3 23 26 35 43L17 101L32 106L50 66L68 106L83 101L65 43C77 26 71 3 50 3ZM50 15C62 15 64 30 57.5 40L50 52L42.5 40C36 30 38 15 50 15Z"/></g>
-<g fill="none" stroke="#2a1840" stroke-opacity=".45" stroke-width="2"><circle cx="500" cy="96" r="26"/><path d="M528 88q12 -6 24 0t24 0M528 98q12 -6 24 0t24 0M528 108q12 -6 24 0t24 0"/></g>
-</g></g><g transform="translate(70 22) rotate(-2 160 107) scale(.6)" filter="url(#pc-ds)"><g>
-<rect width="600" height="400" rx="10" fill="#fffdf8"/>
-<clipPath id="pc-arizona-clip"><rect x="14" y="14" width="572" height="372" rx="4"/></clipPath>
-<g clip-path="url(#pc-arizona-clip)"><linearGradient id="pc-arizona-sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1f2a6b"/><stop offset=".6" stop-color="#ff7a59"/><stop offset="1" stop-color="#ffc46b"/></linearGradient>
-<rect width="600" height="400" fill="url(#pc-arizona-sky)"/>
-<circle cx="180" cy="250" r="56" fill="#ffe08a"/>
-<path d="M0 250H60L72 228H150L162 250H340L352 214H470L486 250H600V340H0Z" fill="#a8472f"/>
-<path d="M0 292H120L130 276H230L240 292H600V340H0Z" fill="#6e2a22"/>
-<rect y="300" width="600" height="32" fill="#c96b3b"/>
-<g transform="translate(500 330) scale(1)" fill="#2c1a24"><rect x="-7" y="-120" width="14" height="120" rx="7"/><path d="M-7 -60H-26a6 6 0 0 1-6-6V-92a6 6 0 0 1 12 0V-72H-7Z"/><path d="M7 -78H26a6 6 0 0 0 6-6V-104a6 6 0 0 0-12 0V-90H7Z"/></g><g transform="translate(560 330) scale(0.7)" fill="#2c1a24"><rect x="-7" y="-120" width="14" height="120" rx="7"/><path d="M-7 -60H-26a6 6 0 0 1-6-6V-92a6 6 0 0 1 12 0V-72H-7Z"/><path d="M7 -78H26a6 6 0 0 0 6-6V-104a6 6 0 0 0-12 0V-90H7Z"/></g><g transform="translate(60 330) scale(0.8)" fill="#2c1a24"><rect x="-7" y="-120" width="14" height="120" rx="7"/><path d="M-7 -60H-26a6 6 0 0 1-6-6V-92a6 6 0 0 1 12 0V-72H-7Z"/><path d="M7 -78H26a6 6 0 0 0 6-6V-104a6 6 0 0 0-12 0V-90H7Z"/></g>
-<rect x="0" y="330" width="600" height="70" fill="#26222f"/><line x1="0" y1="364" x2="600" y2="364" stroke="#ffd27a" stroke-width="3" stroke-dasharray="22 18" opacity=".8"/>
-<image href="img/van-name-p.webp" x="150" y="190.0" width="300" height="160.5"/><text x="254.1" y="288.9" transform="rotate(-2 254.1 288.9)" font-family="Caveat,'Bradley Hand',cursive" font-weight="700" font-size="16.0" fill="#17142a" fill-opacity=".88" text-anchor="middle">Grandpa Joe</text>
-<text x="40" y="66" font-family="Caveat,'Bradley Hand',cursive" font-weight="700" font-size="32" fill="#fff">Greetings from</text>
-<text x="44" y="128" font-family="'Inter Tight','Helvetica Neue',Arial,sans-serif" font-style="italic" font-weight="800" font-size="62" fill="#2a0f63" opacity=".55">ARIZONA</text>
-<text x="40" y="124" font-family="'Inter Tight','Helvetica Neue',Arial,sans-serif" font-style="italic" font-weight="800" font-size="62" fill="#fff">ARIZONA</text>
-</g>
-<g transform="translate(506 28)"><rect width="62" height="74" rx="3" fill="#7012f4" stroke="#fff" stroke-width="3" stroke-dasharray="4 3"/>
-<path transform="translate(31 37) scale(.34) translate(-50 -55)" fill="#fff" fill-rule="evenodd" d="M50 3C29 3 23 26 35 43L17 101L32 106L50 66L68 106L83 101L65 43C77 26 71 3 50 3ZM50 15C62 15 64 30 57.5 40L50 52L42.5 40C36 30 38 15 50 15Z"/></g>
-<g fill="none" stroke="#2a1840" stroke-opacity=".45" stroke-width="2"><circle cx="500" cy="96" r="26"/><path d="M528 88q12 -6 24 0t24 0M528 98q12 -6 24 0t24 0M528 108q12 -6 24 0t24 0"/></g>
-</g></g><g transform="translate(168 52) rotate(7 160 107) scale(.6)" filter="url(#pc-ds)"><g>
-<rect width="600" height="400" rx="10" fill="#fffdf8"/>
-<clipPath id="pc-california-clip"><rect x="14" y="14" width="572" height="372" rx="4"/></clipPath>
-<g clip-path="url(#pc-california-clip)"><linearGradient id="pc-california-sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5cb8f5"/><stop offset=".65" stop-color="#ffc9dc"/><stop offset="1" stop-color="#ffe2a8"/></linearGradient>
-<linearGradient id="pc-california-sea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a86c2"/><stop offset="1" stop-color="#155a8a"/></linearGradient>
-<rect width="600" height="400" fill="url(#pc-california-sky)"/>
-<circle cx="430" cy="252" r="42" fill="#fff1b8"/>
-<rect y="252" width="600" height="80" fill="url(#pc-california-sea)"/>
-<g stroke="#fff6cc" stroke-width="3" opacity=".7" stroke-linecap="round"><path d="M396 266H464M408 280H452M418 294H442"/></g>
-<path d="M0 214Q40 200 70 224L120 252L150 300L170 332H0Z" fill="#3b5d3a"/>
-<g transform="translate(520 330) scale(1 1)"><path d="M0 0Q-6 -70 14 -150" stroke="#3a2a1e" stroke-width="7" fill="none" stroke-linecap="round"/><g fill="#1f4d2e" transform="translate(14 -150)"><path d="M0 0Q-40 -18 -66 8Q-36 -6 0 4Z"/><path d="M0 0Q40 -20 70 6Q38 -6 0 4Z"/><path d="M0 0Q-26 -40 -14 -64Q-10 -32 2 -2Z"/><path d="M0 0Q30 -38 22 -62Q12 -30 -2 -2Z"/><path d="M0 2Q-50 10 -58 42Q-30 14 2 6Z"/><path d="M0 2Q50 8 60 40Q30 14 -2 6Z"/></g></g><g transform="translate(565 330) scale(-1 1)"><path d="M0 0Q-6 -70 14 -150" stroke="#3a2a1e" stroke-width="7" fill="none" stroke-linecap="round"/><g fill="#1f4d2e" transform="translate(14 -150)"><path d="M0 0Q-40 -18 -66 8Q-36 -6 0 4Z"/><path d="M0 0Q40 -20 70 6Q38 -6 0 4Z"/><path d="M0 0Q-26 -40 -14 -64Q-10 -32 2 -2Z"/><path d="M0 0Q30 -38 22 -62Q12 -30 -2 -2Z"/><path d="M0 2Q-50 10 -58 42Q-30 14 2 6Z"/><path d="M0 2Q50 8 60 40Q30 14 -2 6Z"/></g></g>
-<rect x="0" y="330" width="600" height="70" fill="#26222f"/><line x1="0" y1="364" x2="600" y2="364" stroke="#ffd27a" stroke-width="3" stroke-dasharray="22 18" opacity=".8"/>
-<image href="img/van-name-p.webp" x="150" y="190.0" width="300" height="160.5"/><text x="254.1" y="288.9" transform="rotate(-2 254.1 288.9)" font-family="Caveat,'Bradley Hand',cursive" font-weight="700" font-size="16.0" fill="#17142a" fill-opacity=".88" text-anchor="middle">Grandpa Joe</text>
-<text x="40" y="66" font-family="Caveat,'Bradley Hand',cursive" font-weight="700" font-size="32" fill="#fff">Greetings from</text>
-<text x="44" y="128" font-family="'Inter Tight','Helvetica Neue',Arial,sans-serif" font-style="italic" font-weight="800" font-size="62" fill="#2a0f63" opacity=".55">CALIFORNIA</text>
-<text x="40" y="124" font-family="'Inter Tight','Helvetica Neue',Arial,sans-serif" font-style="italic" font-weight="800" font-size="62" fill="#fff">CALIFORNIA</text>
-</g>
-<g transform="translate(506 28)"><rect width="62" height="74" rx="3" fill="#7012f4" stroke="#fff" stroke-width="3" stroke-dasharray="4 3"/>
-<path transform="translate(31 37) scale(.34) translate(-50 -55)" fill="#fff" fill-rule="evenodd" d="M50 3C29 3 23 26 35 43L17 101L32 106L50 66L68 106L83 101L65 43C77 26 71 3 50 3ZM50 15C62 15 64 30 57.5 40L50 52L42.5 40C36 30 38 15 50 15Z"/></g>
-<g fill="none" stroke="#2a1840" stroke-opacity=".45" stroke-width="2"><circle cx="500" cy="96" r="26"/><path d="M528 88q12 -6 24 0t24 0M528 98q12 -6 24 0t24 0M528 108q12 -6 24 0t24 0"/></g>
-</g></g></svg></div><b>Postcards from the road</b><span>A postcard from every stop, with the name you chose on the van.</span></li></ul>
+  <ul class="xp-rail" aria-label="What you get when you book"><li class="xp-card"><div class="xp-pic"><img src="img/xp-services.webp" width="468" height="227" alt="A rotating brush cleaning solar panels" loading="lazy"></div><b>A professional service</b><span>Fully insured and experienced, with professional equipment for every job.</span></li><li class="xp-card" data-shirt hidden><div class="xp-pic"><img src="img/xp-shirt.webp" width="468" height="227" alt="The black Panels for Purpose 2027 Tour T-shirt" loading="lazy"></div><b>Free tour T-shirt</b><span>For the first <span data-shirt-total>10</span> <span data-shirt-city>Austin</span> bookings<b data-shirt-left></b></span></li><li class="xp-card"><div class="xp-pic"><img src="img/xp-van.webp" width="468" height="227" alt="The Panels for Purpose van with names on its side, and a new name, Grandpa Joe, going on" loading="lazy"></div><b>A name on the van</b><span>Your name, or one you're honoring, on the van.</span></li><li class="xp-card"><div class="xp-pic"><img src="img/xp-postcards.webp" width="468" height="227" alt="Postcards from Colorado, Arizona and California with the van on them" loading="lazy"></div><b>Postcards from the road</b><span>A postcard from every stop, with the name you chose on the van.</span></li></ul>
   <div class="xp-dots" aria-hidden="true"></div>
 </div>
       <p class="bk-half"><b>Half</b> of what you pay goes to families facing Alzheimer's and dementia.</p>
@@ -1459,7 +1383,7 @@ async function copyText(text, btn, selectEl) {
 }
 
 // Share
-const SHARE_MSG = "Solar Fox is cleaning solar panels across the country, from Austin to the Rockies, and giving half of every job to families facing Alzheimer's and dementia. You can even add a loved one's name to the van:";
+const SHARE_MSG = "Panels for Purpose is traveling the country offering home services and giving half of every job to families facing Alzheimer's and dementia. You can even add a loved one's name to the van. Check out the details:";
 const TAG = "#PanelsForPurpose";
 const SHARE_FULL = SHARE_MSG + " " + PAGE_URL + " " + TAG;
 $("share-msg").textContent = SHARE_FULL;
@@ -2383,7 +2307,7 @@ function setAutoPrebook(stop) {
 function clearAutoPrebook() {
   const f = $("book-form"); if (!f || isPrebook()) return;
   AUTO = null; f.classList.remove("is-autopre");
-  if ($("book-title")) $("book-title").textContent = "Book your Austin visit";
+  if ($("book-title")) $("book-title").textContent = "Book your visit";
   const send = f.querySelector(".book-send"); if (send) send.textContent = "Reserve my spot";
 }
 // Out of the tour area: a way to help from anywhere, which leads into "Add a name" with their details filled in
