@@ -588,7 +588,7 @@ details p{color:var(--muted);padding-bottom:22px;max-width:36em}
 /* What you get: all four at a glance, two by two */
 .bk-intro .xp-rail{display:grid;grid-template-columns:1fr 1fr;gap:16px 12px;overflow:visible;margin:0;padding:0}
 .bk-intro .xp-card{padding:0}
-.bk-intro .xp-pic{margin-bottom:6px;border-radius:14px}
+.bk-intro .xp-pic{margin-bottom:6px;border-radius:14px;aspect-ratio:468/227;background:#0e1012}
 .bk-intro .xp-card b{font-size:.9375rem;line-height:1.25}
 .bk-intro .xp-card > span{font-size:.8125rem;line-height:1.4}
 .bk-intro .xp-dots{display:none}
@@ -968,7 +968,7 @@ footer{padding-block:48px;font-size:.875rem;color:var(--muted)}
   <div class="sheet-card" role="dialog" aria-modal="true" aria-labelledby="book-title">
     <button class="sheet-x" type="button" data-close aria-label="Close">×</button>
     <form id="book-form" novalidate>
-      <h3 id="book-title">Book your Austin visit</h3>
+      <h3 id="book-title">Book your visit</h3>
       <div class="bk-step bk-intro" data-bstep="0">
       {{XP}}
       <p class="bk-half"><b>Half</b> of what you pay goes to families facing Alzheimer's and dementia.</p>
@@ -1340,7 +1340,7 @@ async function copyText(text, btn, selectEl) {
 }
 
 // Share
-const SHARE_MSG = "Solar Fox is cleaning solar panels across the country, from Austin to the Rockies, and giving half of every job to families facing Alzheimer's and dementia. You can even add a loved one's name to the van:";
+const SHARE_MSG = "Panels for Purpose is traveling the country offering home services and giving half of every job to families facing Alzheimer's and dementia. You can even add a loved one's name to the van. Check out the details:";
 const TAG = "#PanelsForPurpose";
 const SHARE_FULL = SHARE_MSG + " " + PAGE_URL + " " + TAG;
 $("share-msg").textContent = SHARE_FULL;
@@ -2264,7 +2264,7 @@ function setAutoPrebook(stop) {
 function clearAutoPrebook() {
   const f = $("book-form"); if (!f || isPrebook()) return;
   AUTO = null; f.classList.remove("is-autopre");
-  if ($("book-title")) $("book-title").textContent = "Book your Austin visit";
+  if ($("book-title")) $("book-title").textContent = "Book your visit";
   const send = f.querySelector(".book-send"); if (send) send.textContent = "Reserve my spot";
 }
 // Out of the tour area: a way to help from anywhere, which leads into "Add a name" with their details filled in

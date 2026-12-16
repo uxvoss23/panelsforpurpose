@@ -87,18 +87,18 @@ def postcard_fan():
 
 TEE = "M72 8Q100 32 128 8L170 22L198 62L172 80L160 64V212H40V64L28 80L2 62L30 22Z"
 def tee_scene():
-    # The 2027 Tour shirt as printed: white tee and black long sleeve, front print only
-    return '<img src="img/xp-tee.webp?v=3" alt="The Panels for Purpose 2027 Tour shirt on a white tee and a black long sleeve" loading="lazy">'
+    # The black 2027 Tour shirt on a purple glow (cropped from the owner's "More than a service" graphic)
+    return '<img src="img/xp-shirt.webp" width="468" height="227" alt="The black Panels for Purpose 2027 Tour T-shirt" loading="lazy">'
 
 def showcase():
     cards = [
-        ('<img src="img/hero-technician.webp" alt="" loading="lazy">', "A professional service",
+        ('<img src="img/xp-services.webp" width="468" height="227" alt="A rotating brush cleaning solar panels" loading="lazy">', "A professional service",
          "Fully insured and experienced, with professional equipment for every job.", ""),
         (tee_scene(), "Free tour T-shirt",
          'For the first <span data-shirt-total>10</span> <span data-shirt-city>Austin</span> bookings<b data-shirt-left></b>', ' data-shirt hidden'),
-        ("{{XPPEEL}}", "A name on the van",
+        ('<img src="img/xp-van.webp" width="468" height="227" alt="The Panels for Purpose van with names on its side, and a new name, Grandpa Joe, going on" loading="lazy">', "A name on the van",
          "Your name, or one you're honoring, on the van.", ""),
-        (postcard_fan(), "Postcards from the road",
+        ('<img src="img/xp-postcards.webp" width="468" height="227" alt="Postcards from Colorado, Arizona and California with the van on them" loading="lazy">', "Postcards from the road",
          "A postcard from every stop, with the name you chose on the van.", ""),
     ]
     items = "".join(f'<li class="xp-card"{extra}><div class="xp-pic">{pic}</div><b>{t}</b><span>{d}</span></li>' for pic, t, d, extra in cards)
