@@ -68,6 +68,8 @@ a{color:inherit;text-decoration:none}
 .tl span{min-width:0}
 .tl b{display:block;font:700 .6875rem/1.2 var(--display);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .tl small{display:block;font:500 .5625rem/1.25 var(--body);color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+/* Tour dates and Visit the website: a visible edge so these dark cards stand out from the page */
+.tile.edge::before{content:"";position:absolute;inset:0;z-index:3;border-radius:inherit;border:1.5px solid rgba(190,160,255,.32);box-shadow:inset 0 1px 0 rgba(255,255,255,.08);pointer-events:none}
 /* sections */
 h2{margin:30px 4px 12px;font:800 1.375rem/1.2 var(--display)}
 .rail{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -16px;padding:0 16px 4px;scroll-padding-inline:16px;scrollbar-width:none}
@@ -135,17 +137,17 @@ a.fol:hover{border-color:var(--lilac)}
       <span class="badge"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></span>
       <span class="lbl">Add a name to the van</span>
     </a>
-    <a class="tile" data-go="tour">
+    <a class="tile edge" data-go="tour">
       <span class="tourfill" aria-hidden="true"><span class="tl" id="tour-list"></span></span>
       <span class="badge"><svg viewBox="0 0 24 24"><path d="M12 21s-6.5-6-6.5-11a6.5 6.5 0 0 1 13 0c0 5-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.3"/></svg></span>
       <span class="lbl">Tour dates</span>
     </a>
     <a class="tile" data-go="why">
-      <img src="img/why-photo11.webp" alt="" loading="lazy">
+      <img src="img/why-endalz.webp" alt="" loading="lazy" style="object-position:50% 28%">
       <span class="badge"><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg></span>
       <span class="lbl">Why I'm doing this</span>
     </a>
-    <a class="tile" data-go="site">
+    <a class="tile edge" data-go="site">
       <img src="img/site.webp" alt="" loading="lazy" style="object-position:50% 20%">
       <span class="badge"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/></svg></span>
       <span class="lbl">Visit the website</span>
@@ -180,9 +182,11 @@ const NOW_BOOKING = "Now booking Austin";
 // "city" is where the van is now. Lower "left" as jobs are done, and set it back to 10 in each new city.
 const SHIRTS = { city: "Austin", total: 10, left: 10 };
 // Tour dates tile: the stops listed on it. Keep these in step with the tour dates page.
+// Only the first TOUR_TILE_ROWS show on the tile, so no stop sits under the "Tour dates" title.
+const TOUR_TILE_ROWS = 2;
 // [month, place, line under it, "now" for where we're booking, "finish" for the last stop]
 const TOUR_PREVIEW = [
-  ["Jan", "Austin, TX",      "Booking now · Starts Jan 15", "now"],
+  ["Jan", "Austin, TX",      "Booking now · Jan 15", "now"],
   ["Jan", "San Antonio, TX", "Planned · Jan–Feb"],
   ["Feb", "Houston, TX",     "Planned · February"],
   ["Feb", "Dallas, TX",      "Planned · February"],
@@ -211,7 +215,7 @@ document.querySelectorAll("[data-go]").forEach(a => { a.href = PAGES[a.dataset.g
 $("now").textContent = NOW_BOOKING;
 $("promo").hidden = false;
 $("promo").textContent = SHIRTS.left > 0 ? `Free T-shirt · ${SHIRTS.left} left in ${SHIRTS.city}` : "Free T-shirt when you pre-book";
-TOUR_PREVIEW.forEach(([month, place, note, kind]) => {
+TOUR_PREVIEW.slice(0, TOUR_TILE_ROWS).forEach(([month, place, note, kind]) => {
   const i = document.createElement("i");
   if (kind) i.className = kind;
   i.innerHTML = "<em></em><span><b></b><small></small></span>";
