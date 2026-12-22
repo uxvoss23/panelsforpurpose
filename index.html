@@ -1019,7 +1019,7 @@ footer{padding-block:48px;font-size:.875rem;color:var(--muted)}
           </ol>
         </div>
         <div class="picks">
-          <label class="pick" for="sv-clean"><input id="sv-clean" type="checkbox" name="svc" value="cleaning" checked> <span class="pick-t">Solar panel cleaning</span> <small>from $200</small></label>
+          <label class="pick" for="sv-clean"><input id="sv-clean" type="checkbox" name="svc" value="cleaning" checked> <span class="pick-t">Solar panel cleaning</span> <small>from $225</small></label>
           <label class="pick" for="sv-window"><input id="sv-window" type="checkbox" name="svc" value="window"> <span class="pick-t">Exterior window cleaning</span> <small>from $175</small></label>
           <label class="pick" for="sv-gutter"><input id="sv-gutter" type="checkbox" name="svc" value="gutter"> <span class="pick-t">Gutter cleaning</span> <small>from $150</small></label>
           <label class="pick" for="sv-wash"><input id="sv-wash" type="checkbox" name="svc" value="wash"> <span class="pick-t">Pressure washing</span> <small>from $100</small></label>
@@ -1202,7 +1202,7 @@ footer{padding-block:48px;font-size:.875rem;color:var(--muted)}
       <fieldset>
         <span class="legend">Which services do you want?</span>
         <div class="picks">
-          <label class="pick" for="c-clean"><input id="c-clean" type="checkbox" name="csvc" value="Solar panel cleaning"> <span class="pick-t">Solar panel cleaning</span> <small>from $200</small></label>
+          <label class="pick" for="c-clean"><input id="c-clean" type="checkbox" name="csvc" value="Solar panel cleaning"> <span class="pick-t">Solar panel cleaning</span> <small>from $225</small></label>
           <label class="pick" for="c-window"><input id="c-window" type="checkbox" name="csvc" value="Exterior window cleaning"> <span class="pick-t">Exterior window cleaning</span> <small>from $175</small></label>
           <label class="pick" for="c-gutter"><input id="c-gutter" type="checkbox" name="csvc" value="Gutter cleaning"> <span class="pick-t">Gutter cleaning</span> <small>from $150</small></label>
           <label class="pick" for="c-wash"><input id="c-wash" type="checkbox" name="csvc" value="Pressure washing"> <span class="pick-t">Pressure washing</span> <small>from $100</small></label>
@@ -1650,7 +1650,7 @@ const CAR_PKG = { wax: { name: "Wash & Wax", price: 115 }, ceramic: { name: "Cer
 const carCount = d => d.cars ? `${d.cars} vehicle${d.cars > 1 ? "s" : ""}` : "";
 const SVC = [
   { id: "sv-clean", name: "Solar panel cleaning", detail: d => d.p ? `${d.p} panels` : "",
-    calc: d => !d.s ? "need" : d.s > 2 ? "quote" : !d.p ? "need" : d.s === 1 ? Math.max(200, 9 * d.p) : Math.max(250, 10 * d.p) },
+    calc: d => !d.s ? "need" : d.s > 2 ? "quote" : !d.p ? "need" : d.s === 1 ? Math.max(225, 9 * d.p) : Math.max(275, 10 * d.p) },
   { id: "sv-window", name: "Exterior window cleaning", detail: d => d.win ? `${d.win} windows` : "",
     calc: d => !d.win ? "need" : d.win <= 15 ? 175 : d.win <= 25 ? 225 : 275 + 50 * Math.ceil(Math.max(0, d.win - 35) / 10) },
   { id: "sv-gutter", name: "Gutter cleaning", detail: () => "",
