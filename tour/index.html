@@ -106,17 +106,17 @@ main.wrap{position:relative}
     <p class="kicker">Tour dates</p>
     <h1>Austin to the Rockies.</h1>
   </div>
-  <p class="sub">One van, from Austin to the Rockies. Dates are still to be decided. Half of every job goes to families facing Alzheimer's.</p>
+  <p class="sub">One van, January 15 to July 2027. Half of every job goes to families facing Alzheimer's.</p>
 </header>
 <ol class="dates" id="dates"></ol>
-<p class="explain">The tour dates aren't set yet. Cities in each state are set by where bookings come in, and dates follow. Tap <b>Pre-book</b> to save your spot with a $25 deposit that comes off your price, refundable up to 14 days before we arrive. I'll confirm your date once the schedule is set.</p>
+<p class="explain">Cities in each state are set by where bookings come in, and exact dates follow. Tap <b>Pre-book</b> to save your spot with a $25 deposit that comes off your price, refundable up to 14 days before we arrive. I'll confirm your date once the schedule is set.</p>
 <section class="help" aria-labelledby="help-h">
   <h2 id="help-h">Not on the route? You can still help.</h2>
   <p>Put someone you love on the van, or send the tour to someone in a city we're visiting. Half of every job goes to families facing Alzheimer's and dementia.</p>
 </section>
 <div class="cta">
   <a class="btn btn-primary" id="add-name">Add a name to the van<small>Bring someone you love along for the ride</small></a>
-  <a class="btn" id="share-tour" href="#">Share the tour<small id="share-sub">Know someone on the route? Send them the route</small></a>
+  <a class="btn" id="share-tour" href="#">Share the tour<small id="share-sub">Know someone on the route? Send them the dates</small></a>
 </div>
 <div style="text-align:center"><a class="back" id="back" href="#">&#8592; All links</a></div>
 <p class="foot">Panels for Purpose by Solar Fox · <a href="tel:+17373770010">737-377-0010</a></p>
@@ -156,15 +156,15 @@ const DEPOSIT = { amount: "$25", url: "" };
 // States show until bookings decide the cities: then replace a state row with its cities.
 // When a stop is confirmed: put its exact dates in "when" and change status to "now".
 const TOUR = [
-  { badge: "TBD", when: "Dates TBD", place: "Austin, TX",       status: "now" },
-  { badge: "TBD", when: "Dates TBD", place: "San Antonio, TX",  status: "planned" },
-  { badge: "TBD", when: "Dates TBD", place: "Houston, TX",      status: "planned" },
-  { badge: "TBD", when: "Dates TBD", place: "Dallas, TX",       status: "planned" },
-  { badge: "TBD", when: "Dates TBD", place: "Arizona",          status: "planned", state: true },
-  { badge: "TBD", when: "Dates TBD", place: "Nevada",           status: "planned", state: true },
-  { badge: "TBD", when: "Dates TBD", place: "California",       status: "planned", state: true },
-  { badge: "TBD", when: "Dates TBD", place: "Utah",             status: "planned", state: true },
-  { badge: "TBD", when: "Dates TBD", place: "Colorado",         status: "finish",  state: true },
+  { badge: "Jan", when: "Starts Jan 15",       place: "Austin, TX",       status: "now" },
+  { badge: "Jan", when: "Jan–Feb",   place: "San Antonio, TX",  status: "planned" },
+  { badge: "Feb", when: "February",           place: "Houston, TX",      status: "planned" },
+  { badge: "Feb", when: "February",           place: "Dallas, TX",       status: "planned" },
+  { badge: "Mar", when: "March",              place: "Arizona",          status: "planned", state: true },
+  { badge: "Apr", when: "April",              place: "Nevada",           status: "planned", state: true },
+  { badge: "Apr", when: "April–June",         place: "California",       status: "planned", state: true },
+  { badge: "Jul", when: "July",               place: "Utah",             status: "planned", state: true },
+  { badge: "Jul", when: "July",               place: "Colorado",         status: "finish",  state: true },
   { badge: "?",   when: "",                   place: "Don't see your state?", status: "ask" }
 ];
 // ======================
@@ -188,7 +188,7 @@ TOUR.forEach(s => {
   const meter = s.status === "reserving" ? `<span class="meter"><i style="width:${Math.min(100, Math.round(100 * (s.reserved || 0) / s.goal))}%"></i></span><em class="dep">${DEPOSIT.amount} deposit, taken off your price. Refundable up to 14 days before we arrive.</em>` : "";
   li.innerHTML = `<div class="cal"><b></b><span></span></div><div class="where"><b></b><span></span>${meter}</div>${btn ? `<a class="go${btn[2]}"></a>` : ""}`;
   li.querySelector(".cal b").textContent = s.badge;
-  li.querySelector(".cal span").textContent = s.status === "ask" || s.badge === "TBD" ? "" : "2027";
+  li.querySelector(".cal span").textContent = s.status === "ask" ? "" : "2027";
   li.querySelector(".where b").textContent = s.place;
   li.querySelector(".where span").textContent = note;
   if (btn) {
