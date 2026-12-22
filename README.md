@@ -71,7 +71,7 @@ and writes `index.html`. Fonts: Inter Tight, Inter, Caveat (Google Fonts).
 | `PREBOOK_DEPOSIT` | `{amount:"$25", url:""}` | Out-of-town deposit. Add a Square/Stripe link and a "Pay $25 deposit" button appears. |
 | `POSTCARDS` | `{price:"$75", url:"https://square.link/u/fsRU4bPL"}` | The ride-along. Add a payment link to take payment directly. |
 | `SHIRTS` | Austin, 10 of 10 left | Free tour shirt for everyone who pre-books, and the first 10 customers in each tour city. Set `city` to where the van is, lower `left` as jobs are done, reset to 10 in each new city. |
-| `TOUR.dates` | TBD | Shown under Austin in the tour strip. |
+| `TOUR.dates` | January 2027 | Shown under Austin in the tour strip. |
 | `SVC`, `WASH`, `CAR_PKG`, `MIN_JOB`, `bundleOff` | see prices below | Live quote in the booking form. |
 | `PREBOOK_STOPS` | 8 stops + months | Pre-book links `#prebook-houston-tx` etc. (claude.ai passes only a plain `#name` to the page). |
 | `ZIP_STOPS`, `STATE_STOPS` | TX by ZIP prefix, other states by state | Routes "Book your spot" by address (below). |
@@ -103,8 +103,6 @@ Tips go to the crew (they keep the tour on the road) and are not part of the hal
 ---
 
 ## Tour route
-
-**Dates are TBD on the site as of Dec 21, 2026.** The earlier plan, saved in `docs/tour-dates-saved-2026-12-21.md`:
 
 Austin (Jan 2027, start) → San Antonio (Jan–Feb) → Houston (Feb) → Dallas (Feb) → Arizona (Mar) → Nevada (Apr)
 → California (Apr–Jun) → Utah (Jul) → Colorado (Jul, finish).

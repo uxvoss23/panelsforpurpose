@@ -26,3 +26,7 @@ These were the dates on the website before they were changed to TBD.
 
 - Branch `backup/2026-12-21-live-site`: exactly what was live
 - Branch `backup/2026-12-21-original-dates`: the whole repo
+
+## Update, December 22, 2026
+
+These original dates are back on the site. The TBD version is saved in branch `backup/2026-12-22-dates-tbd`.
