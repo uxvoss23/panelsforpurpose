@@ -84,7 +84,7 @@ Every price ends in 0 or 5, except per-unit rates. No job under $100.
 
 | Service | Price |
 | --- | --- |
-| Solar, 1 story | $9 a panel, $215 minimum |
+| Solar, 1 story | $9 a panel, $225 minimum |
 | Solar, 2 stories | $10 a panel, $275 minimum |
 | Gutters, 1 story up to 2,500 sq ft / 2 stories up to 2,500 / 2,501–3,500 (up to 2 stories) | $150 / $200 / $250; over 3,500 or "Not sure" = quoted |
 | Painted conduit, up to 40 ft (paint included) | $150 one story, $225 two stories; +$50 each extra 20 ft; over 100 ft quoted; "Not sure" priced as 40 ft |

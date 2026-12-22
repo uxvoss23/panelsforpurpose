@@ -22,8 +22,8 @@ Half means 50% of what the customer pays, after any discount, not half of profit
 
 | What the customer pays for | Goes to families | You keep |
 | --- | --- | --- |
-| A $215 solar cleaning (one story, up to 23 panels) | $107.50 | $107.50 |
-| Solar, 20 panels + gutters, 1 story ($215 + $150 − $25 bundle) | $170 | $170 |
+| A $225 solar cleaning (one story, up to 25 panels) | $112.50 | $112.50 |
+| Solar, 20 panels + gutters, 1 story ($225 + $150 − $25 bundle) | $175 | $175 |
 | The $75 ride-along | $37.50 | $37.50 |
 | A $25 deposit, once applied to the job | Counted in the job total | Counted in the job total |
 | A refunded deposit | $0 | $0 |
@@ -38,11 +38,11 @@ Rules that keep the promise clean:
 
 ## Tour price list
 
-Every price ends in 0 or 5, except per-unit rates: solar is charged exactly, so 24 panels on one story is $216. No job is under $100.
+Every price ends in 0 or 5, except per-unit rates: solar is charged exactly, so 26 panels on one story is $234. No job is under $100.
 
 | Service | Size | Price |
 | --- | --- | --- |
-| Solar panel cleaning | 1 story | $9 a panel, $215 minimum |
+| Solar panel cleaning | 1 story | $9 a panel, $225 minimum |
 | Solar panel cleaning | 2 stories | $10 a panel, $275 minimum |
 | Gutter cleaning | 1 story, up to 2,500 sq ft | $150 |
 | Gutter cleaning | 2 stories, up to 2,500 sq ft | $200 |
@@ -65,7 +65,7 @@ Every price ends in 0 or 5, except per-unit rates: solar is charged exactly, so 
 
 Car washes are outside only, at the customer's place. Wash & Wax is a full rinse, wheels and tires cleaned with their own brush, a two-bucket hand wash, a spot-free pure-water rinse, spray wax, streak-free outside glass and tire shine. Ceramic Shine adds bug and tar removal and a clay bar, with a spray ceramic sealant in place of the wax.
 
-Your research puts parking lots at about $0.08 to $0.25 per sq ft, a guide for those photo quotes. If a customer picks "Not sure" for home size, gutters are quoted from their address. "Not sure" on conduit is priced as up to 40 ft and confirmed on site. The regular Solar Fox price is $9 a panel with a $179 minimum, so the one-story tour price matches it from 24 panels up.
+Your research puts parking lots at about $0.08 to $0.25 per sq ft, a guide for those photo quotes. If a customer picks "Not sure" for home size, gutters are quoted from their address. "Not sure" on conduit is priced as up to 40 ft and confirmed on site. The regular Solar Fox price is $9 a panel with a $179 minimum, so the one-story tour price matches it from 25 panels up.
 
 ## Discounts, deposits and the free shirt
 
@@ -77,7 +77,7 @@ Your research puts parking lots at about $0.08 to $0.25 per sq ft, a guide for t
 | Payment | The customer pays the balance after the job is done | Card fees, about 3% |
 | Free tour shirt | Everyone who pre-books, and the first 10 customers in each tour city | One shirt each (cost pending the printer quotes) |
 
-The bundle pays for itself whenever it adds a service. Adding $150 gutters to a $215 solar job costs you $12.50 in discount and still adds $62.50 to your half, plus $62.50 for families, with no extra driving.
+The bundle pays for itself whenever it adds a service. Adding $150 gutters to a $225 solar job costs you $12.50 in discount and still adds $62.50 to your half, plus $62.50 for families, with no extra driving.
 
 The 120 shirts cover the first 10 customers in each tour city plus every pre-booker. If pre-booking goes well, one city could use more than 10, so leave room to reorder. The shirts are the tour's marketing budget: they come out of your half, never the families'.
 
@@ -111,7 +111,7 @@ Not counted here: insurance, the van and its wrap, a helper's pay, and the long 
 With per-panel solar and size-based prices set, the remaining risks are bad size estimates and the cost of the trip.
 
 - **Customers guess sizes.** Square footage, window counts and feet of conduit are estimates. Check on arrival, and if the job is bigger than booked, give the new price before you start.
-- **Small solar systems cost $35 more on tour.** A 20-panel home pays $215 instead of $180. That is easy to explain: half goes to families.
+- **Small solar systems cost $45 more on tour.** A 20-panel home pays $225 instead of $180. That is easy to explain: half goes to families.
 - **Your half pays for the whole trip.** At about $260 a job, a city needs roughly 12 bookings before you earn anything (see A city week in numbers).
 - **The deposit has no refund rule yet.** Decide the cancellation window before taking the first out-of-town deposit.
 
@@ -130,7 +130,7 @@ The strategy is to know a city is worth the trip before you leave: pre-bookings 
 
 ## Open decisions
 
-- [x] Solar pricing: $9 a panel with a $215 minimum for one story, and $10 a panel with a $275 minimum for two stories
+- [x] Solar pricing: $9 a panel with a $225 minimum for one story, and $10 a panel with a $275 minimum for two stories
 - [x] Set prices for windows, pressure washing and car wash
 - [ ] Deposit refund window (for example, a full refund up to 48 hours before the visit)
 - [ ] Booking minimum per city (the sample numbers say 12 to break even, 15 to go)
